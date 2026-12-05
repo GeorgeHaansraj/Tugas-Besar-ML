@@ -1,1 +1,1 @@
-# Prediksi Sisa Hari & Estimasi Tanggal Habis Token Listrik Kos
+# Simulator & Pengatur Budget Makan ("Survive Akhir Bulan")
