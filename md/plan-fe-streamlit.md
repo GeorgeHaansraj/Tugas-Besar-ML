@@ -6,6 +6,14 @@
 
 ---
 
+## Referensi Design
+
+![alt text](../assets/referensi-design-1.png)
+
+![alt text](../assets/referensi-design-2.png)
+
+![alt text](../assets/referensi-design-3.png)
+
 ## 1. Title & Description
 
 ### Title
