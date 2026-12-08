@@ -2,7 +2,7 @@
 
 > **Project:** Simulator & Pengatur Budget Makan (*"Survive Akhir Bulan"*)  
 > **Role:** Frontend & Streamlit Architecture (`Andryano`)  
-> **Target File:** `plan-fe-streamlit.md` (Repository Root)
+> **Target File:** `md/plan-fe-streamlit.md`
 
 ---
 
@@ -28,7 +28,76 @@ A Streamlit web application that serves as the interactive frontend for the **"S
 
 ---
 
-## 2. Tech Stack
+## 2. Design System & Visual Style (Berdasarkan Referensi `assets/`)
+
+### Nama Gaya Frontend
+**Fresh Nutri-Bento (Clean Light Bento Dashboard + Wellness Nutrition Tracker)**
+
+Gaya ini menggabungkan tiga referensi visual di folder `assets/`:
+1. **`referensi-design-1.png` (*Sintesa*):** Hero header bernuansa *deep forest green* dengan pola grid halus, kartu putih *elevated* bersudut membulat, tombol aksi cepat berlatar *soft sage*, serta filter chip berbentuk pil (*pill chips*).
+2. **`referensi-design-2.png` (*AKTIVATE.*):** Tata letak *Light Bento Dashboard* di atas kanvas putih bersih, sidebar kiri dengan tombol navigasi aktif berwarna *emerald green*, grid KPI 2x2 dengan kartu sudut membulat + garis tepi tipis (*hairline border*), serta grafik batang berujung membulat (*rounded bars*) dengan aksen warna lembut.
+3. **`referensi-design-3.png` (*Nutrition Tracker*):** Kartu 3 slot makan harian (*Breakfast / Lunch / Dinner* yang dipetakan langsung ke **Pagi / Siang / Malam**), *circular radial progress ring* untuk indikator gizi/kalori, serta *rounded pill tags* untuk detail makronutrisi (`Calories`, `Fat`, `Protein`, `Carbohydrate`).
+
+---
+
+### Color Palette (Token Warna)
+
+#### A. Kanvas, Permukaan & Tipografi
+| Token | Hex | Kegunaan di Streamlit UI | Referensi Asal |
+| :--- | :--- | :--- | :--- |
+| `bg-canvas` | `#F8FAF9` | Latar belakang utama aplikasi (off-white bernuansa mint lembut) | `design-2`, `design-3` |
+| `bg-surface` | `#FFFFFF` | Permukaan kartu (*card*), tabel, container grafik | `design-1`, `design-2`, `design-3` |
+| `bg-subtle` | `#F2F6F1` | Latar sidebar, *icon well*, dan *pill tag* netral | `design-1` |
+| `border-hairline` | `#E8ECEF` | Garis tepi kartu (`1px solid #E8ECEF`) | `design-2` |
+| `text-primary` | `#111827` | Judul halaman, angka KPI utama | `design-2`, `design-3` |
+| `text-secondary` | `#4B5563` | Deskripsi menu, label metrik | `design-2`, `design-3` |
+| `text-muted` | `#9CA3AF` | Sub-label, caption hari/slot, garis grid grafik | `design-2` |
+
+#### B. Warna Brand & Aksi Utama
+| Token | Hex | Kegunaan di Streamlit UI | Referensi Asal |
+| :--- | :--- | :--- | :--- |
+| `brand-emerald` | `#20B46A` | Tombol aksi utama, tab/nav aktif, status sehat (`Selamat`) | `design-2` |
+| `brand-forest` | `#1B5E3A` | Hero banner header, penekanan ringkasan bulan | `design-1` |
+| `brand-teal` | `#1F9EA8` | Seri grafik sekunder (`saldo`), highlight netral | `design-1`, `design-2` |
+| `accent-sky` | `#38B6FF` | Aksen tombol `+` / info protein / badge simulasi | `design-3` |
+
+#### C. Warna Semantik Tier & Status RL
+| Status / Tier RL | Warna Utama | Latar Lembut (*Soft Pill*) | Makna di Aplikasi |
+| :--- | :--- | :--- | :--- |
+| **Tier 0 — Mode Darurat** | `#F59E0B` / `#F6B87E` | `#FEF3C7` | Hemat ekstrem, `health_delta` negatif (`-5` s.d. `-3`) |
+| **Tier 1 — Mode Warteg** | `#20B46A` | `#DCFCE7` | Seimbang & terjangkau, `health_delta` positif (`+1` s.d. `+5`) |
+| **Tier 2 — Mode Sehat / Sultan** | `#1B5E3A` / `#5C54E8` | `#E6F4EA` / `#EEF2FF` | Tinggi protein & skor gizi (`+5` s.d. `+8`), biaya tinggi |
+| **Waspada Gizi (`< 50`) / Puasa / `Sakit`** | `#F75583` / `#F43F5E` | `#FFE4E6` | Penalti `gizi < gizi_aman`, `skipped=True`, atau `gizi <= 0` |
+| **Kalori / Energi** | `#9CE65A` | `#F0FDF4` | Indikator energi harian (*ring gauge* di kartu gizi) |
+
+---
+
+### Tipografi, Bentuk & Aturan Layout
+- **Font Family:** `Plus Jakarta Sans` atau `Inter` (dimuat via CSS di `src/ui/styles.py`, fallback `sans-serif`), dengan `font-variant-numeric: tabular-nums;` agar nominal `Rp` dan skor gizi sejajar rapi saat step berubah.
+- **Border Radius & Elevation:**
+  - Kartu utama & container: `border-radius: 16px`, `border: 1px solid #E8ECEF`, bayangan lembut `box-shadow: 0 4px 16px rgba(17, 24, 39, 0.04)`.
+  - Tombol utama, badge tier, dan tag nutrisi: *pill-shaped* (`border-radius: 9999px`).
+- **Pemetaan Komponen Referensi ke Streamlit:**
+  - **Greeting Hero Card (`design-1`):** Banner `#1B5E3A` di atas *Live Simulator* menampilkan *Hari ke-X / 30*, status *Pace Budget*, dan ringkasan target bulan.
+  - **Todays Meals 3-Slot Row (`design-3`):** 3 kartu sejajar (`Pagi`, `Siang`, `Malam`) yang terisi otomatis saat agen melangkah dalam 1 hari.
+  - **2x2 / 4-Column Bento KPI Strip (`design-2`):** Kartu ringkas untuk `Sisa Saldo`, `Skor Gizi`, `Total Puasa`, dan `Streak Darurat`.
+  - **Macro Pill Chips & Radial Gauge (`design-3`):** Chip bulat untuk `Calories`, `Protein`, `Fat`, `Carbohydrate`, `Price (Rp)` + Plotly *donut/radial gauge* untuk `Skor Gizi` (garis aman di `50`).
+  - **Rounded Bar & Trajectory Chart (`design-2`):** Grafik Plotly dengan latar transparan (`paper_bgcolor="rgba(0,0,0,0)"`), sudut bar membulat (*rounded corners* / styling bersih), dan warna konsisten per tier.
+
+### Konfigurasi Tema Streamlit (`.streamlit/config.toml`)
+```toml
+[theme]
+base = "light"
+primaryColor = "#20B46A"
+backgroundColor = "#F8FAF9"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#111827"
+font = "sans serif"
+```
+
+---
+
+## 3. Tech Stack
 
 ### Core Frontend & Visualization
 | Layer | Technology | Purpose |
@@ -48,15 +117,26 @@ A Streamlit web application that serves as the interactive frontend for the **"S
 
 ---
 
-## 3. Recommended Folder Tree
+## 4. Recommended Folder Tree
 
 Aligning the existing `main` repository skeleton (`data/`, `models/`, `notebooks/`, `src/`) with `origin/Ezra` and `origin/sandi`:
 
 ```text
 Tugas-Besar-ML/
 ├── README.md
-├── plan-fe-streamlit.md              # This frontend architecture plan
+├── LOG.md
 ├── requirements.txt                  # Unified deps (RL + streamlit + plotly)
+│
+├── .streamlit/
+│   └── config.toml                   # Fresh Nutri-Bento light theme tokens
+│
+├── assets/
+│   ├── referensi-design-1.png
+│   ├── referensi-design-2.png
+│   └── referensi-design-3.png
+│
+├── md/
+│   └── plan-fe-streamlit.md          # This frontend architecture plan
 │
 ├── data/
 │   ├── raw_dataset.csv               # Original Kaggle TKPI dataset
@@ -87,8 +167,9 @@ Tugas-Besar-ML/
     │
     └── ui/                           # Modular Streamlit view components
         ├── __init__.py
+        ├── styles.py                 # Custom CSS (Fresh Nutri-Bento cards, pill tags, hero banner, typography)
         ├── sidebar.py                # Simulation config controls (budget, gizi, policy, events, seed)
-        ├── simulator_view.py         # Live simulation, manual play buttons, meal cards, KPIs
+        ├── simulator_view.py         # Live simulation, 3-slot daily meal cards, manual play, Bento KPIs
         ├── analytics_view.py         # Saldo & Gizi trajectory charts, tier breakdown, step log table
         ├── benchmark_view.py         # RL vs Baseline comparison from results.json
         └── catalog_view.py           # Interactive Menu Catalog explorer (search & tier filter)
@@ -96,7 +177,7 @@ Tugas-Besar-ML/
 
 ---
 
-## 4. Architecture & Data Flow
+## 5. Architecture & Data Flow
 
 ### Design Principles
 1. **Strict Separation of Concerns:** `src/app.py` and `src/ui/*` never import `torch` or `sb3_contrib` directly, and never re-implement reward/nutrition math. All simulation physics stay inside `SurviveAkhirBulanEnv` (`src/env.py`).
@@ -152,7 +233,7 @@ def predict_action(policy_type: str, env: SurviveAkhirBulanEnv, obs: np.ndarray)
 
 ---
 
-## 5. UI Layout & Feature Specification
+## 6. UI Layout & Feature Specification
 
 ### Sidebar (`src/ui/sidebar.py`)
 - **Policy Selector:** `MaskablePPO (RL)`, `MonteCarlo (RL)`, `Rule Pace-Gizi (Heuristic)`, `Always Darurat / Warteg / Sultan`, `Manual Play (User)`.
@@ -200,13 +281,14 @@ def predict_action(policy_type: str, env: SurviveAkhirBulanEnv, obs: np.ndarray)
 
 ---
 
-## 6. Phased Implementation Roadmap (Fase-Fase Pengembangan)
+## 7. Phased Implementation Roadmap (Fase-Fase Pengembangan)
 
 ### Phase 1: Repository Sync & Dependency Alignment (Prerequisites)
 - [ ] Merge `origin/sandi`'s updated 331-row `menu_catalog_clean.csv` (12 columns, including `paired_with_rice`) into `data/menu_catalog_clean.csv`.
 - [ ] Merge `origin/Ezra`'s `env.py` and `train_baseline.py` into `src/env.py` and `src/train.py`, updating default `catalog_path` to `data/menu_catalog_clean.csv`.
 - [ ] Generate/commit baseline trained artifacts into `models/` (`ppo_seed0.zip`, `qtable_mc_seed0.npy`, `results.json`).
 - [ ] Create root `requirements.txt` combining RL packages (`numpy`, `pandas`, `gymnasium`, `torch`, `stable-baselines3`, `sb3-contrib`) with frontend packages (`streamlit`, `plotly`).
+- [ ] Add `.streamlit/config.toml` and `src/ui/styles.py` with the **Fresh Nutri-Bento** color palette and card tokens.
 
 ### Phase 2: Backend Adapter & State Engine (`src/backend/`)
 - [ ] Implement `src/backend/inference.py` with `@st.cache_resource` loaders for `MaskablePPO` and Monte-Carlo Q-table, reusing `Discretizer` and `safe_action_masks` logic.
@@ -216,12 +298,12 @@ def predict_action(policy_type: str, env: SurviveAkhirBulanEnv, obs: np.ndarray)
 ### Phase 3: Core Streamlit App & Interactive Simulator (`src/app.py`, `src/ui/sidebar.py`, `src/ui/simulator_view.py`)
 - [ ] Build `src/app.py` with wide page config, header, and tab navigation.
 - [ ] Build `src/ui/sidebar.py` and wire `st.session_state` reset/re-init behavior.
-- [ ] Build `src/ui/simulator_view.py` supporting both **AI Auto-Pilot** (step-by-step & full-month run) and **Manual Play** (with tier affordability indicators from `action_masks()`).
+- [ ] Build `src/ui/simulator_view.py` with the forest-green hero status card, 3-slot daily meal cards (`Pagi / Siang / Malam`), radial nutrition gauge, macro pill chips, and both **AI Auto-Pilot** + **Manual Play** (`action_masks()`).
 
 ### Phase 4: Analytics, Benchmark & Catalog Views (`src/ui/analytics_view.py`, `benchmark_view.py`, `catalog_view.py`)
-- [ ] Implement Plotly dual-axis `Saldo vs Skor Gizi` chart with `gizi_aman = 50` reference line and tier color markers.
+- [ ] Implement Plotly dual-axis `Saldo vs Skor Gizi` chart with `gizi_aman = 50` reference line and tier color markers matching the Fresh Nutri-Bento palette.
 - [ ] Implement `benchmark_view.py` consuming `models/results.json` (and handling missing `results.json` gracefully with instructions to run `train.py`).
-- [ ] Implement `catalog_view.py` for browsing `data/menu_catalog_clean.csv`.
+- [ ] Implement `catalog_view.py` for browsing `data/menu_catalog_clean.csv` with tier pill badges.
 
 ### Phase 5: Polish, Testing & Deployment Readiness
 - [ ] Test local execution via `streamlit run src/app.py` on Windows `.venv` across all policies (`MaskablePPO`, `MonteCarlo`, `rule_pace_gizi`, `Manual`).

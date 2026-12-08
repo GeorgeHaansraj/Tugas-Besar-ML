@@ -21,7 +21,7 @@ Dokumen ini mencatat riwayat pengerjaan, kontribusi setiap anggota tim, serta pe
 ### 2026-12-08 (Andryano, branch `andryano`)
 
 **Perubahan lokal belum di-commit (working tree):**
-- Memindahkan dokumen rencana frontend dari root ke [md/plan-fe-streamlit.md](md/plan-fe-streamlit.md) (file root `plan-fe-streamlit.md` berstatus `deleted`).
+- Memindahkan dokumen rencana frontend dari root ke [md/plan-fe-streamlit.md](md/plan-fe-streamlit.md) (file root `plan-fe-streamlit.md` berstatus `deleted`), lalu melengkapinya dengan bagian sistem desain **Fresh Nutri-Bento**, token palet warna, tipografi, pemetaan komponen dari `assets/`, serta konfigurasi `.streamlit/config.toml` dan `src/ui/styles.py`.
 - Menambahkan tiga berkas referensi desain antarmuka pada folder `assets/`:
   - `assets/referensi-design-1.png`
   - `assets/referensi-design-2.png`
