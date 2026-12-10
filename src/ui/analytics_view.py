@@ -265,6 +265,8 @@ def render_analytics_view(state: SimulationState) -> None:
     )
 
     st.caption(f"Menampilkan {len(export_df)} dari {len(df_hist)} langkah makan.")
+    if export_df.empty:
+        st.info("Tidak ada langkah makan yang cocok dengan filter saat ini.")
     st.dataframe(export_df, width="stretch", hide_index=True, height=360)
 
     csv_bytes = export_df.to_csv(index=False).encode("utf-8")
@@ -273,5 +275,6 @@ def render_analytics_view(state: SimulationState) -> None:
         data=csv_bytes,
         file_name="log_survive_akhir_bulan.csv",
         mime="text/csv",
+        disabled=export_df.empty,
         key="analytics_download_csv",
     )

@@ -27,47 +27,65 @@ _POLICY_DISPLAY = {
 
 
 def _build_comparison_df(results: dict) -> tuple[pd.DataFrame, str]:
-    args = results.get("args", {})
+    args = results.get("args") or {}
     rl_label = "Monte-Carlo (RL)" if args.get("algo") == "mc" else "MaskablePPO (RL)"
 
     rows = []
-    for key, metrics in results.get("baseline", {}).items():
+    for key, metrics in (results.get("baseline") or {}).items():
+        if not isinstance(metrics, dict):
+            continue
         rows.append(
             {
                 "key": key,
                 "Strategi / Policy": _POLICY_DISPLAY.get(key, key),
-                "Survival Rate (%)": float(metrics["survive"]) * 100.0,
-                "Return Rata-rata": float(metrics["return"]),
-                "Skor Gizi Akhir": float(metrics["gizi_akhir"]),
-                "Sisa Uang Akhir (Rp)": float(metrics["sisa_uang"]),
-                "Rata-rata Puasa": float(metrics["puasa"]),
-                "Darurat (%)": float(metrics["pakai_t0"]) * 100.0,
-                "Warteg (%)": float(metrics["pakai_t1"]) * 100.0,
-                "Sehat / Sultan (%)": float(metrics["pakai_t2"]) * 100.0,
+                "Survival Rate (%)": float(metrics.get("survive", 0.0)) * 100.0,
+                "Return Rata-rata": float(metrics.get("return", 0.0)),
+                "Skor Gizi Akhir": float(metrics.get("gizi_akhir", 0.0)),
+                "Sisa Uang Akhir (Rp)": float(metrics.get("sisa_uang", 0.0)),
+                "Rata-rata Puasa": float(metrics.get("puasa", 0.0)),
+                "Darurat (%)": float(metrics.get("pakai_t0", 0.0)) * 100.0,
+                "Warteg (%)": float(metrics.get("pakai_t1", 0.0)) * 100.0,
+                "Sehat / Sultan (%)": float(metrics.get("pakai_t2", 0.0)) * 100.0,
                 "is_rl": False,
             }
         )
 
     rl_mean = results.get("rl_mean")
-    if rl_mean:
+    if isinstance(rl_mean, dict) and rl_mean:
         rows.append(
             {
                 "key": "rl",
                 "Strategi / Policy": rl_label,
-                "Survival Rate (%)": float(rl_mean["survive"]) * 100.0,
-                "Return Rata-rata": float(rl_mean["return"]),
-                "Skor Gizi Akhir": float(rl_mean["gizi_akhir"]),
-                "Sisa Uang Akhir (Rp)": float(rl_mean["sisa_uang"]),
-                "Rata-rata Puasa": float(rl_mean["puasa"]),
-                "Darurat (%)": float(rl_mean["pakai_t0"]) * 100.0,
-                "Warteg (%)": float(rl_mean["pakai_t1"]) * 100.0,
-                "Sehat / Sultan (%)": float(rl_mean["pakai_t2"]) * 100.0,
+                "Survival Rate (%)": float(rl_mean.get("survive", 0.0)) * 100.0,
+                "Return Rata-rata": float(rl_mean.get("return", 0.0)),
+                "Skor Gizi Akhir": float(rl_mean.get("gizi_akhir", 0.0)),
+                "Sisa Uang Akhir (Rp)": float(rl_mean.get("sisa_uang", 0.0)),
+                "Rata-rata Puasa": float(rl_mean.get("puasa", 0.0)),
+                "Darurat (%)": float(rl_mean.get("pakai_t0", 0.0)) * 100.0,
+                "Warteg (%)": float(rl_mean.get("pakai_t1", 0.0)) * 100.0,
+                "Sehat / Sultan (%)": float(rl_mean.get("pakai_t2", 0.0)) * 100.0,
                 "is_rl": True,
             }
         )
 
+    cols = [
+        "key",
+        "Strategi / Policy",
+        "Survival Rate (%)",
+        "Return Rata-rata",
+        "Skor Gizi Akhir",
+        "Sisa Uang Akhir (Rp)",
+        "Rata-rata Puasa",
+        "Darurat (%)",
+        "Warteg (%)",
+        "Sehat / Sultan (%)",
+        "is_rl",
+    ]
+    if not rows:
+        return pd.DataFrame(columns=cols), rl_label
+
     order = ["rl", "rule_pace_gizi", "random", "always_0", "always_1", "always_2"]
-    df = pd.DataFrame(rows)
+    df = pd.DataFrame(rows, columns=cols)
     df["sort_idx"] = df["key"].map(lambda k: order.index(k) if k in order else 99)
     df = df.sort_values("sort_idx").drop(columns=["sort_idx"]).reset_index(drop=True)
     return df, rl_label
@@ -95,15 +113,19 @@ def render_benchmark_view() -> None:
         return
 
     df_comp, rl_label = _build_comparison_df(results)
-    rl_mean = results.get("rl_mean", {})
-    rl_std = results.get("rl_std", {})
-    args = results.get("args", {})
+    if df_comp.empty:
+        st.info("Berkas models/results.json belum memiliki metrik baseline maupun RL.")
+        return
+
+    rl_mean = results.get("rl_mean") or {}
+    rl_std = results.get("rl_std") or {}
+    args = results.get("args") or {}
 
     st.markdown(
         f"""
         <div class="fnb-card" style="background:{PALETTE['primary_soft']};border-radius:20px;padding:18px 22px;">
             <div style="font-size:12px;font-weight:700;color:{PALETTE['primary_text']};text-transform:uppercase;letter-spacing:0.04em;">
-                Evaluasi Offline ({int(args.get('n_eval', 300))} Episode &bull; {int(args.get('seeds', 1))} Seed &bull; Seed Uji 10.000+)
+                Evaluasi Offline ({int(args.get('n_eval') or 300)} Episode &bull; {int(args.get('seeds') or 1)} Seed &bull; Seed Uji 10.000+)
             </div>
             <div style="font-size:20px;font-weight:700;color:{PALETTE['text']};margin-top:4px;">
                 Performa {rl_label} vs Strategi Baseline
@@ -231,11 +253,11 @@ def render_benchmark_view() -> None:
             seed_rows = [
                 {
                     "Seed": i,
-                    "Survival Rate (%)": round(float(s["survive"]) * 100.0, 2),
-                    "Return": round(float(s["return"]), 2),
-                    "Skor Gizi Akhir": round(float(s["gizi_akhir"]), 2),
-                    "Sisa Uang (Rp)": int(round(float(s["sisa_uang"]))),
-                    "Rata-rata Puasa": round(float(s["puasa"]), 2),
+                    "Survival Rate (%)": round(float(s.get("survive", 0.0)) * 100.0, 2),
+                    "Return": round(float(s.get("return", 0.0)), 2),
+                    "Skor Gizi Akhir": round(float(s.get("gizi_akhir", 0.0)), 2),
+                    "Sisa Uang (Rp)": int(round(float(s.get("sisa_uang", 0.0)))),
+                    "Rata-rata Puasa": round(float(s.get("puasa", 0.0)), 2),
                 }
                 for i, s in enumerate(per_seed)
             ]

@@ -139,6 +139,14 @@ html, body, [class*="css"], .stApp {
     box-shadow: var(--shadow-raised);
 }
 
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: var(--color-surface);
+    border: none !important;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: 14px 16px;
+}
+
 .fnb-hero {
     background: var(--color-forest);
     color: var(--color-text-on-primary);

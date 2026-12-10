@@ -17,8 +17,21 @@ except ImportError:
 def render_catalog_view() -> None:
     """Render Tab 4: Searchable and filterable student meal catalog explorer."""
     df = load_catalog_df(exclude_raw=False)
-    if df.empty:
-        st.info("Katalog menu kosong.")
+    required_cols = {
+        "menu_id",
+        "name",
+        "tier_id",
+        "tier_name",
+        "estimated_price_idr",
+        "calories",
+        "proteins",
+        "fat",
+        "carbohydrate",
+        "nutrition_score",
+        "health_delta",
+    }
+    if df.empty or not required_cols.issubset(set(df.columns)):
+        st.info("Katalog menu belum tersedia, kosong, atau format kolom tidak sesuai.")
         return
 
     st.markdown("#### Ringkasan Katalog per Tier")
@@ -27,6 +40,19 @@ def render_catalog_view() -> None:
         sub = df[df["tier_id"] == tid]
         style = TIER_STYLES[tid]
         with col:
+            if sub.empty:
+                detail_html = (
+                    f"<div style='font-size:13px;color:{PALETTE['text_muted']};margin-top:6px;'>"
+                    f"Belum ada item pada tier ini.</div>"
+                )
+            else:
+                detail_html = (
+                    f"<div class='tabular-nums' style='font-size:13px;color:{PALETTE['text_muted']};margin-top:6px;line-height:20px;'>"
+                    f"Rata-rata harga: <strong style='color:{PALETTE['text']};'>{fmt_idr(sub['estimated_price_idr'].mean())}</strong><br>"
+                    f"Kalori: {sub['calories'].mean():.0f} kkal &bull; Protein: {sub['proteins'].mean():.1f} g<br>"
+                    f"dGizi: {int(sub['health_delta'].min()):+d} s.d. {int(sub['health_delta'].max()):+d}"
+                    f"</div>"
+                )
             st.markdown(
                 f"""
                 <div class="fnb-card" style="padding:16px 18px;">
@@ -36,11 +62,7 @@ def render_catalog_view() -> None:
                     <div class="tabular-nums" style="font-size:24px;font-weight:800;color:{PALETTE['text']};margin-top:10px;">
                         {len(sub)} menu
                     </div>
-                    <div class="tabular-nums" style="font-size:13px;color:{PALETTE['text_muted']};margin-top:6px;line-height:20px;">
-                        Rata-rata harga: <strong style="color:{PALETTE['text']};">{fmt_idr(sub['estimated_price_idr'].mean())}</strong><br>
-                        Kalori: {sub['calories'].mean():.0f} kkal &bull; Protein: {sub['proteins'].mean():.1f} g<br>
-                        dGizi: {int(sub['health_delta'].min()):+d} s.d. {int(sub['health_delta'].max()):+d}
-                    </div>
+                    {detail_html}
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -78,18 +100,25 @@ def render_catalog_view() -> None:
         else:
             price_range = (min_p, max_p)
     with f4:
-        min_protein = st.slider(
-            "Minimal Protein (g)",
-            min_value=0,
-            max_value=int(df["proteins"].max()),
-            value=0,
-            step=2,
-            key="cat_min_protein",
-        )
+        max_prot = int(df["proteins"].max()) if not df["proteins"].empty else 0
+        if max_prot > 0:
+            min_protein = st.slider(
+                "Minimal Protein (g)",
+                min_value=0,
+                max_value=max_prot,
+                value=0,
+                step=1 if max_prot < 4 else 2,
+                key="cat_min_protein",
+            )
+        else:
+            min_protein = 0
+            st.caption("Minimal Protein: 0 g")
 
+    has_rice_col = "paired_with_rice" in df.columns
     rice_only = st.checkbox(
         "Hanya tampilkan lauk/sayur yang dipasangkan dengan Nasi Putih (+150 g)",
         value=False,
+        disabled=not has_rice_col,
         key="cat_rice_only",
     )
 
@@ -101,17 +130,23 @@ def render_catalog_view() -> None:
     ]
     if query.strip():
         filtered = filtered[
-            filtered["name"].str.contains(query.strip(), case=False, na=False, regex=False)
+            filtered["name"].astype(str).str.contains(query.strip(), case=False, na=False, regex=False)
         ]
-    if rice_only and "paired_with_rice" in filtered.columns:
+    if rice_only and has_rice_col:
         filtered = filtered[filtered["paired_with_rice"].astype(bool)]
+
+    rice_series = (
+        filtered["paired_with_rice"].map(lambda x: "Ya" if bool(x) else "Tidak")
+        if has_rice_col
+        else pd.Series(["Tidak"] * len(filtered), index=filtered.index)
+    )
 
     display_df = pd.DataFrame(
         {
             "ID": filtered["menu_id"],
             "Nama Menu": filtered["name"],
             "Tier": filtered["tier_name"],
-            "+ Nasi Putih": filtered["paired_with_rice"].map(lambda x: "Ya" if bool(x) else "Tidak"),
+            "+ Nasi Putih": rice_series,
             "Harga (Rp)": filtered["estimated_price_idr"].astype(int),
             "Kalori (kkal)": filtered["calories"].round(1),
             "Protein (g)": filtered["proteins"].round(1),

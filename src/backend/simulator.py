@@ -470,10 +470,15 @@ def build_end_summary(state: SimulationState) -> dict:
 
 @st.cache_data(show_spinner=False)
 def load_catalog_df(exclude_raw: bool = False, catalog_path: str | None = None) -> pd.DataFrame:
-    """Load cleaned menu catalog CSV for catalog explorer view."""
+    """Load cleaned menu catalog CSV for catalog explorer view; return empty DataFrame if unreadable."""
     path = Path(catalog_path) if catalog_path else DEFAULT_CATALOG_PATH
-    df = pd.read_csv(path)
-    if exclude_raw:
+    if not path.exists():
+        return pd.DataFrame()
+    try:
+        df = pd.read_csv(path)
+    except (OSError, pd.errors.EmptyDataError, pd.errors.ParserError):
+        return pd.DataFrame()
+    if exclude_raw and "name" in df.columns:
         df = df[~df["name"].astype(str).str.contains(RAW_PATTERN, case=False, regex=True)]
     return df.reset_index(drop=True)
 

@@ -190,28 +190,33 @@ def _render_hero_section(state: SimulationState) -> None:
 
     with col_ring:
         status_text, _, status_bg = _gizi_status_meta(env.gizi, cfg.target_gizi_min, cfg.gizi_aman)
-        badge_text_color = PALETTE["primary_text"] if status_bg == PALETTE["primary_soft"] else PALETTE["text"]
-        st.markdown("<div class='fnb-card' style='padding:16px 18px;'>", unsafe_allow_html=True)
-        st.markdown(
-            f"<div style='display:flex;justify-content:space-between;align-items:center;'>"
-            f"  <span style='font-size:14px;font-weight:700;color:{PALETTE['text']};'>Skor Gizi</span>"
-            f"  <span class='fnb-pill' style='background:{status_bg};color:{badge_text_color};'>{html.escape(status_text)}</span>"
-            f"</div>",
-            unsafe_allow_html=True,
-        )
-        st.plotly_chart(
-            _nutrition_ring_figure(env.gizi, cfg.target_gizi_min, cfg.gizi_aman),
-            width="stretch",
-            config={"displayModeBar": False},
-        )
-        st.markdown(
-            f"<div style='font-size:12px;font-weight:600;color:{PALETTE['text_muted']};margin-top:-6px;'>"
-            f"Asupan makro hari ke-{day_display}"
-            f"</div>"
-            + _macro_bars_html(slots),
-            unsafe_allow_html=True,
-        )
-        st.markdown("</div>", unsafe_allow_html=True)
+        if status_bg == PALETTE["primary_soft"]:
+            badge_text_color = PALETTE["primary_text"]
+        elif status_bg == PALETTE["error_soft"]:
+            badge_text_color = STATUS_TONES["error"][1]
+        else:
+            badge_text_color = STATUS_TONES["warning"][1]
+
+        with st.container(border=True):
+            st.markdown(
+                f"<div style='display:flex;justify-content:space-between;align-items:center;'>"
+                f"  <span style='font-size:14px;font-weight:700;color:{PALETTE['text']};'>Skor Gizi</span>"
+                f"  <span class='fnb-pill' style='background:{status_bg};color:{badge_text_color};'>{html.escape(status_text)}</span>"
+                f"</div>",
+                unsafe_allow_html=True,
+            )
+            st.plotly_chart(
+                _nutrition_ring_figure(env.gizi, cfg.target_gizi_min, cfg.gizi_aman),
+                width="stretch",
+                config={"displayModeBar": False},
+            )
+            st.markdown(
+                f"<div style='font-size:12px;font-weight:600;color:{PALETTE['text_muted']};margin-top:-6px;'>"
+                f"Asupan makro hari ke-{day_display}"
+                f"</div>"
+                + _macro_bars_html(slots),
+                unsafe_allow_html=True,
+            )
 
 
 def _render_notices(state: SimulationState) -> None:
@@ -459,8 +464,8 @@ def _render_trajectory_chart(state: SimulationState, df_hist: pd.DataFrame) -> N
 
     hover_text = [
         (
-            f"Hari {int(r.day)} ({r.slot_label})<br>"
-            f"Menu: {r.name}<br>"
+            f"Hari {int(r.day)} ({html.escape(str(r.slot_label))})<br>"
+            f"Menu: {html.escape(str(r.name))}<br>"
             f"Saldo: {fmt_idr(r.saldo)}<br>"
             f"Skor Gizi: {r.gizi:.0f}/100"
         )
