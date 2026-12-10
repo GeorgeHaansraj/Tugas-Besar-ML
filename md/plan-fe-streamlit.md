@@ -439,7 +439,7 @@ def predict_action(policy_type: str, env: SurviveAkhirBulanEnv, obs: np.ndarray)
 - [x] Implement `catalog_view.py` for browsing `data/menu_catalog_clean.csv` with tier pill badges. [Pendukung]
 
 ### Phase 5: Polish, Testing & Deployment Readiness [MVP -> Final]
-- [ ] Test local execution via `streamlit run src/app.py` on Windows `.venv` across all policies (`MaskablePPO`, `MonteCarlo`, `rule_pace_gizi`, `Manual`) and both meal modes (`2x` and `3x`).
-- [ ] Audit WCAG 2.2 AA contrast (`>= 4.5:1` teks, `#12873E` untuk teks hijau kecil), `tabular-nums`, label/satuan non-warna, dan pastikan tidak ada komponen atau copy menghakimi di luar cakupan MVP + Pendukung.
-- [ ] Verify latency (ensure model caching works and full-month auto-simulation runs in < 1 second).
-- [ ] Update root `README.md` with setup & `streamlit run src/app.py` launch instructions for final project submission.
+- [x] Test local execution via `streamlit run src/app.py` on Windows `.venv` across all policies (`MaskablePPO`, `MonteCarlo`, `rule_pace_gizi`, `Manual`) and both meal modes (`2x` and `3x`).
+- [x] Audit WCAG 2.2 AA contrast (`>= 4.5:1` teks, `#12873E` tombol utama & `#0F7434` untuk teks hijau kecil), `tabular-nums`, label/satuan non-warna, dan pastikan tidak ada komponen atau copy menghakimi di luar cakupan MVP + Pendukung.
+- [x] Verify latency (ensure model caching works and full-month auto-simulation runs in < 1 second).
+- [x] Update root `README.md` with setup & `streamlit run src/app.py` launch instructions for final project submission.

@@ -8,8 +8,10 @@ import streamlit as st
 PALETTE = {
     "primary": "#1DB954",
     "primary_hover": "#17A349",
+    "primary_action": "#12873E",
+    "primary_action_hover": "#0F7434",
     "primary_soft": "#E8F8EE",
-    "primary_text": "#12873E",
+    "primary_text": "#0F7434",
     "forest": "#1B5E3A",
     "secondary": "#FF7A45",
     "secondary_soft": "#FFF1EA",
@@ -46,7 +48,7 @@ TIER_STYLES = {
     1: {
         "label": "Mode Warteg",
         "color": "#1DB954",
-        "text": "#12873E",
+        "text": "#0F7434",
         "bg": "#E8F8EE",
     },
     2: {
@@ -70,8 +72,10 @@ _CUSTOM_CSS = """
 :root {
     --color-primary: #1DB954;
     --color-primary-hover: #17A349;
+    --color-primary-action: #12873E;
+    --color-primary-action-hover: #0F7434;
     --color-primary-soft: #E8F8EE;
-    --color-primary-text: #12873E;
+    --color-primary-text: #0F7434;
     --color-forest: #1B5E3A;
     --color-secondary: #FF7A45;
     --color-secondary-soft: #FFF1EA;
@@ -175,13 +179,13 @@ html, body, [class*="css"], .stApp {
 }
 
 .stButton > button[kind="primary"] {
-    background-color: var(--color-primary);
+    background-color: var(--color-primary-action);
     color: var(--color-text-on-primary);
     border: none;
 }
 
 .stButton > button[kind="primary"]:hover {
-    background-color: var(--color-primary-hover);
+    background-color: var(--color-primary-action-hover);
 }
 
 .stButton > button:disabled {
