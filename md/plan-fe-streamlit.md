@@ -423,9 +423,9 @@ def predict_action(policy_type: str, env: SurviveAkhirBulanEnv, obs: np.ndarray)
 - [x] Add `.streamlit/config.toml` and `src/ui/styles.py` with the fused **Fresh Nutri-Bento (Yazio-inspired)** color tokens (`#1DB954`, `#F7F8F6`, `#FFFFFF`, `#1B2420`, macro tokens), `Plus Jakarta Sans` + `tabular-nums`, `radius-lg` (`20px`) cards, and `shadow-card` (tema terang minimal untuk MVP, penyempurnaan visual pada fase akhir).
 
 ### Phase 2: Backend Adapter & State Engine (`src/backend/`) [MVP]
-- [ ] Implement `src/backend/inference.py` with `@st.cache_resource` loaders for `MaskablePPO` (`ppo_anak_kos.zip` / `ppo_seed0.zip`) and Monte-Carlo Q-table, reusing `Discretizer` and `safe_action_masks` logic.
-- [ ] Implement `src/backend/simulator.py` to initialize `SurviveAkhirBulanEnv` with user overrides (`EnvConfig(meals_per_day=...)` + `options={"budget": ..., "gizi_awal": ...}`), step 1/N/full-month steps, and record structured step history plus end-of-month summary metrics (total spending, tier counts, target health graduation status).
-- [ ] Verify edge cases: `saldo == 0` (forced fasting / `skipped=True`), `gizi <= 0` early termination (`"sakit"`), `meals_per_day == 2` vs `3`, and missing `ppo` weights graceful fallback.
+- [x] Implement `src/backend/inference.py` with `@st.cache_resource` loaders for `MaskablePPO` (`ppo_anak_kos.zip` / `ppo_seed0.zip`) and Monte-Carlo Q-table, reusing `Discretizer` and `safe_action_masks` logic.
+- [x] Implement `src/backend/simulator.py` to initialize `SurviveAkhirBulanEnv` with user overrides (`EnvConfig(meals_per_day=...)` + `options={"budget": ..., "gizi_awal": ...}`), step 1/N/full-month steps, and record structured step history plus end-of-month summary metrics (total spending, tier counts, target health graduation status).
+- [x] Verify edge cases: `saldo == 0` (forced fasting / `skipped=True`), `gizi <= 0` early termination (`"sakit"`), `meals_per_day == 2` vs `3`, and missing `ppo` weights graceful fallback.
 
 ### Phase 3: Core Streamlit App & Interactive Simulator (`src/app.py`, `src/ui/sidebar.py`, `src/ui/simulator_view.py`) [MVP]
 - [ ] Build `src/app.py` with wide page config, header, and tab navigation.
