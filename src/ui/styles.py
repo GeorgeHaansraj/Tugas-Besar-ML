@@ -200,6 +200,19 @@ input:focus-visible {
 """
 
 
+STATUS_TONES = {
+    "success": (PALETTE["primary_soft"], PALETTE["primary_text"]),
+    "warning": (PALETTE["warning_soft"], "#92400E"),
+    "error": (PALETTE["error_soft"], "#B91C1C"),
+    "info": (PALETTE["info_soft"], "#1D4ED8"),
+}
+
+
+def fmt_idr(value: float) -> str:
+    """Format numeric currency in Indonesian Rupiah style without decimal clutter."""
+    return f"Rp{value:,.0f}".replace(",", ".")
+
+
 def inject_styles() -> None:
     """Inject Fresh Nutri-Bento (Yazio-inspired) CSS tokens into the Streamlit app."""
     st.markdown(_CUSTOM_CSS, unsafe_allow_html=True)

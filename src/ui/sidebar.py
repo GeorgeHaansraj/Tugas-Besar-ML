@@ -14,6 +14,7 @@ try:
         get_policy_availability,
     )
     from src.train import EVAL_SEED0
+    from src.ui.styles import fmt_idr
 except ImportError:
     from backend import (
         POLICY_LABELS,
@@ -23,6 +24,7 @@ except ImportError:
         get_policy_availability,
     )
     from train import EVAL_SEED0
+    from ui.styles import fmt_idr
 
 STATE_KEY = "survive_sim_state"
 
@@ -43,10 +45,6 @@ def _config_signature(cfg: SimulationConfig) -> tuple:
         bool(cfg.exclude_raw),
         int(cfg.seed),
     )
-
-
-def _format_idr(value: float) -> str:
-    return f"Rp{value:,.0f}".replace(",", ".")
 
 
 def render_sidebar() -> SimulationState:
@@ -82,7 +80,7 @@ def render_sidebar() -> SimulationState:
             step=50_000,
             key="sb_budget_awal",
         )
-        st.caption(f"Anggaran awal: **{_format_idr(budget_awal)}** (~{_format_idr(budget_awal / 30)}/hari)")
+        st.caption(f"Anggaran awal: **{fmt_idr(budget_awal)}** (~{fmt_idr(budget_awal / 30)}/hari)")
 
         target_gizi_min = st.slider(
             "Target Kesehatan Minimum",

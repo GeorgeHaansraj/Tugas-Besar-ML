@@ -25,7 +25,7 @@ try:
         step_once,
     )
     from src.ui.sidebar import STATE_KEY
-    from src.ui.styles import MACROS, PALETTE, TIER_STYLES
+    from src.ui.styles import MACROS, PALETTE, STATUS_TONES, TIER_STYLES, fmt_idr
 except ImportError:
     from backend import (
         POLICY_LABELS,
@@ -39,11 +39,7 @@ except ImportError:
         step_once,
     )
     from ui.sidebar import STATE_KEY
-    from ui.styles import MACROS, PALETTE, TIER_STYLES
-
-
-def _fmt_idr(value: float) -> str:
-    return f"Rp{value:,.0f}".replace(",", ".")
+    from ui.styles import MACROS, PALETTE, STATUS_TONES, TIER_STYLES, fmt_idr
 
 
 def _tier_badge_style(tier_used: Optional[int], skipped: bool, pending: bool = False) -> dict:
@@ -175,13 +171,13 @@ def _render_hero_section(state: SimulationState) -> None:
                     Hari ke-{day_display} dari {cfg.n_days} &bull; Sisa Saldo
                 </div>
                 <div class="tabular-nums" style="font-size:38px;font-weight:800;line-height:46px;letter-spacing:-0.01em;margin-top:4px;">
-                    {_fmt_idr(env.saldo)}
+                    {fmt_idr(env.saldo)}
                 </div>
                 <div style="margin-top:10px;font-size:14px;color:rgba(255,255,255,0.9);line-height:20px;max-width:65ch;">
                     {html.escape(pace_note)}
                 </div>
                 <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,0.85);">
-                    <span class="tabular-nums">Modal awal: {_fmt_idr(env.budget_awal)}</span>
+                    <span class="tabular-nums">Modal awal: {fmt_idr(env.budget_awal)}</span>
                     <span>&bull;</span>
                     <span class="tabular-nums">Target kesehatan: {cfg.target_gizi_min:.0f}/100</span>
                     <span>&bull;</span>
@@ -239,7 +235,7 @@ def _render_notices(state: SimulationState) -> None:
             notices.append(
                 (
                     "Penyesuaian Tier Otomatis",
-                    f"Agen meminta Tier {last['tier_requested']}, namun saldo menyesuaikan ke {last['tier_name']} ({_fmt_idr(last['price'])}).",
+                    f"Agen meminta Tier {last['tier_requested']}, namun saldo menyesuaikan ke {last['tier_name']} ({fmt_idr(last['price'])}).",
                     "info",
                 )
             )
@@ -257,7 +253,7 @@ def _render_notices(state: SimulationState) -> None:
             notices.append(
                 (
                     "Event Kiriman Uang",
-                    f"Saldo bertambah {_fmt_idr(last['event_kiriman'])} dari kiriman tengah bulan.",
+                    f"Saldo bertambah {fmt_idr(last['event_kiriman'])} dari kiriman tengah bulan.",
                     "success",
                 )
             )
@@ -265,19 +261,13 @@ def _render_notices(state: SimulationState) -> None:
             notices.append(
                 (
                     "Event Pengeluaran Mendadak",
-                    f"Ada pengeluaran tak terduga sebesar {_fmt_idr(last['event_pengeluaran'])}.",
+                    f"Ada pengeluaran tak terduga sebesar {fmt_idr(last['event_pengeluaran'])}.",
                     "warning",
                 )
             )
 
-    tone_map = {
-        "info": (PALETTE["info_soft"], "#1D4ED8"),
-        "warning": (PALETTE["warning_soft"], "#92400E"),
-        "error": (PALETTE["error_soft"], "#B91C1C"),
-        "success": (PALETTE["primary_soft"], PALETTE["primary_text"]),
-    }
     for title, msg, tone in notices:
-        bg, fg = tone_map[tone]
+        bg, fg = STATUS_TONES[tone]
         st.markdown(
             f"<div style='background:{bg};color:{fg};border-radius:12px;padding:10px 14px;"
             f"margin-top:10px;font-size:13px;line-height:19px;'>"
@@ -336,9 +326,9 @@ def _render_controls(state: SimulationState) -> None:
     cat = state.env.catalog
     cols = st.columns([1.2, 1.2, 1.2, 0.9], gap="small")
     tier_meta = [
-        (0, "Mode Darurat", f"{_fmt_idr(cat.min_price[0])} - {_fmt_idr(cat.max_price[0])}"),
-        (1, "Mode Warteg", f"{_fmt_idr(cat.min_price[1])} - {_fmt_idr(cat.max_price[1])}"),
-        (2, "Mode Sehat / Sultan", f"{_fmt_idr(cat.min_price[2])} - {_fmt_idr(cat.max_price[2])}"),
+        (0, "Mode Darurat", f"{fmt_idr(cat.min_price[0])} - {fmt_idr(cat.max_price[0])}"),
+        (1, "Mode Warteg", f"{fmt_idr(cat.min_price[1])} - {fmt_idr(cat.max_price[1])}"),
+        (2, "Mode Sehat / Sultan", f"{fmt_idr(cat.min_price[2])} - {fmt_idr(cat.max_price[2])}"),
     ]
 
     for idx, label, price_range in tier_meta:
@@ -355,7 +345,7 @@ def _render_controls(state: SimulationState) -> None:
                 step_once(state, manual_action=idx)
                 st.rerun()
             if not state.done and not afford[idx]:
-                st.caption(f"Saldo kurang (min {_fmt_idr(cat.min_price[idx])})")
+                st.caption(f"Saldo kurang (min {fmt_idr(cat.min_price[idx])})")
 
     with cols[3]:
         if st.button("Reset", width="stretch", key="btn_manual_reset"):
@@ -387,7 +377,7 @@ def _render_kpi_strip(state: SimulationState) -> None:
     else:
         day_val = f"Hari {last['day']} / {cfg.n_days}"
         day_delta = f"{last['slot_label']} • Langkah {last['step']}/{env.total_steps}"
-        saldo_delta = f"-{_fmt_idr(last['price'])}" if last["price"] > 0 else "Rp0 (Puasa)"
+        saldo_delta = f"-{fmt_idr(last['price'])}" if last["price"] > 0 else "Rp0 (Puasa)"
         gizi_delta = f"dGizi {last['health_delta']:+.0f} • Target {cfg.target_gizi_min:.0f}"
         streak_val = int(last["streak_darurat"])
 
@@ -395,7 +385,7 @@ def _render_kpi_strip(state: SimulationState) -> None:
     with k1:
         st.metric("Hari / Waktu Makan", day_val, delta=day_delta, delta_color="off")
     with k2:
-        st.metric("Sisa Saldo", _fmt_idr(env.saldo), delta=saldo_delta, delta_color="off")
+        st.metric("Sisa Saldo", fmt_idr(env.saldo), delta=saldo_delta, delta_color="off")
     with k3:
         st.metric("Skor Gizi", f"{env.gizi:.0f} / 100", delta=gizi_delta, delta_color="off")
     with k4:
@@ -448,7 +438,7 @@ def _render_today_slots(state: SimulationState) -> None:
                             {html.escape(str(s['name']))}
                         </div>
                         <div class="tabular-nums" style="margin-top:8px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;">
-                            <span style="color:{PALETTE['text']};">{_fmt_idr(float(s['price']))}</span>
+                            <span style="color:{PALETTE['text']};">{fmt_idr(float(s['price']))}</span>
                             <span style="color:{dg_color};">dGizi {dg:+.0f}</span>
                         </div>
                         <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
@@ -471,7 +461,7 @@ def _render_trajectory_chart(state: SimulationState, df_hist: pd.DataFrame) -> N
         (
             f"Hari {int(r.day)} ({r.slot_label})<br>"
             f"Menu: {r.name}<br>"
-            f"Saldo: {_fmt_idr(r.saldo)}<br>"
+            f"Saldo: {fmt_idr(r.saldo)}<br>"
             f"Skor Gizi: {r.gizi:.0f}/100"
         )
         for r in df_hist.itertuples()
@@ -559,13 +549,7 @@ def _render_trajectory_chart(state: SimulationState, df_hist: pd.DataFrame) -> N
 def _render_end_summary(state: SimulationState) -> None:
     summary = build_end_summary(state)
     tone = summary["status_tone"]
-    tone_colors = {
-        "success": (PALETTE["primary_soft"], PALETTE["primary_text"]),
-        "warning": (PALETTE["warning_soft"], "#92400E"),
-        "error": (PALETTE["error_soft"], "#B91C1C"),
-        "info": (PALETTE["info_soft"], "#1D4ED8"),
-    }
-    bg, fg = tone_colors.get(tone, (PALETTE["surface"], PALETTE["text"]))
+    bg, fg = STATUS_TONES.get(tone, (PALETTE["surface"], PALETTE["text"]))
 
     st.markdown(
         f"""
@@ -588,9 +572,9 @@ def _render_end_summary(state: SimulationState) -> None:
     tc = summary["tier_counts"]
     td = summary["tier_days"]
     with c1:
-        st.metric("Total Pengeluaran", _fmt_idr(summary["total_spent"]))
+        st.metric("Total Pengeluaran", fmt_idr(summary["total_spent"]))
     with c2:
-        st.metric("Sisa Uang Akhir", _fmt_idr(summary["sisa_uang"]))
+        st.metric("Sisa Uang Akhir", fmt_idr(summary["sisa_uang"]))
     with c3:
         st.metric(
             "Skor Kesehatan Akhir",

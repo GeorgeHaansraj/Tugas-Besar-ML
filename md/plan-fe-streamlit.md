@@ -434,9 +434,9 @@ def predict_action(policy_type: str, env: SurviveAkhirBulanEnv, obs: np.ndarray)
 - [x] Add supporting simulator enhancements: forest-green hero status card, 2/3-slot daily meal cards (`Pagi / Siang / Malam`), circular progress ring (`Skor Gizi`), colored macro bars (`Carbs / Protein / Fat`), step-by-step controls, and **Manual Play** (`action_masks()`). [Pendukung]
 
 ### Phase 4: Analytics, Benchmark & Catalog Views (`src/ui/analytics_view.py`, `benchmark_view.py`, `catalog_view.py`) [MVP Log + Pendukung]
-- [ ] Complete `analytics_view.py` with full filterable step log (`st.dataframe`) [MVP] plus tier breakdown, daily spending vs delta chart, and CSV export [Pendukung].
-- [ ] Implement `benchmark_view.py` consuming `models/results.json` (and handling missing `results.json` gracefully with instructions to run `train.py`). [Pendukung]
-- [ ] Implement `catalog_view.py` for browsing `data/menu_catalog_clean.csv` with tier pill badges. [Pendukung]
+- [x] Complete `analytics_view.py` with full filterable step log (`st.dataframe`) [MVP] plus tier breakdown, daily spending vs delta chart, and CSV export [Pendukung].
+- [x] Implement `benchmark_view.py` consuming `models/results.json` (and handling missing `results.json` gracefully with instructions to run `train.py`). [Pendukung]
+- [x] Implement `catalog_view.py` for browsing `data/menu_catalog_clean.csv` with tier pill badges. [Pendukung]
 
 ### Phase 5: Polish, Testing & Deployment Readiness [MVP -> Final]
 - [ ] Test local execution via `streamlit run src/app.py` on Windows `.venv` across all policies (`MaskablePPO`, `MonteCarlo`, `rule_pace_gizi`, `Manual`) and both meal modes (`2x` and `3x`).
