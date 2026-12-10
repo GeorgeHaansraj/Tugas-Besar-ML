@@ -428,10 +428,10 @@ def predict_action(policy_type: str, env: SurviveAkhirBulanEnv, obs: np.ndarray)
 - [x] Verify edge cases: `saldo == 0` (forced fasting / `skipped=True`), `gizi <= 0` early termination (`"sakit"`), `meals_per_day == 2` vs `3`, and missing `ppo` weights graceful fallback.
 
 ### Phase 3: Core Streamlit App & Interactive Simulator (`src/app.py`, `src/ui/sidebar.py`, `src/ui/simulator_view.py`) [MVP]
-- [ ] Build `src/app.py` with wide page config, header, and tab navigation.
-- [ ] Build `src/ui/sidebar.py` with `Total Uang Saku Bulanan`, `Target Kesehatan Minimum`, `Pola Makan (2x / 3x)`, model selector, and `st.session_state` reset/re-init behavior.
-- [ ] Build `src/ui/simulator_view.py` with KPI strip, real-time 30-day simulation button, `Saldo vs Skor Gizi` Plotly chart (including target threshold line), daily meal recommendation/log table, and End-of-Month summary card.
-- [ ] Add supporting simulator enhancements: forest-green hero status card, 2/3-slot daily meal cards (`Pagi / Siang / Malam`), circular progress ring (`Skor Gizi`), colored macro bars (`Carbs / Protein / Fat`), step-by-step controls, and **Manual Play** (`action_masks()`). [Pendukung]
+- [x] Build `src/app.py` with wide page config, header, and tab navigation.
+- [x] Build `src/ui/sidebar.py` with `Total Uang Saku Bulanan`, `Target Kesehatan Minimum`, `Pola Makan (2x / 3x)`, model selector, and `st.session_state` reset/re-init behavior.
+- [x] Build `src/ui/simulator_view.py` with KPI strip, real-time 30-day simulation button, `Saldo vs Skor Gizi` Plotly chart (including target threshold line), daily meal recommendation/log table, and End-of-Month summary card.
+- [x] Add supporting simulator enhancements: forest-green hero status card, 2/3-slot daily meal cards (`Pagi / Siang / Malam`), circular progress ring (`Skor Gizi`), colored macro bars (`Carbs / Protein / Fat`), step-by-step controls, and **Manual Play** (`action_masks()`). [Pendukung]
 
 ### Phase 4: Analytics, Benchmark & Catalog Views (`src/ui/analytics_view.py`, `benchmark_view.py`, `catalog_view.py`) [MVP Log + Pendukung]
 - [ ] Complete `analytics_view.py` with full filterable step log (`st.dataframe`) [MVP] plus tier breakdown, daily spending vs delta chart, and CSV export [Pendukung].
