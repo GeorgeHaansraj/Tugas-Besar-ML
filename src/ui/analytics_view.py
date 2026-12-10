@@ -17,6 +17,11 @@ try:
         daily_dataframe,
         history_dataframe,
     )
+    from src.ui.components import (
+        build_event_timeline_html,
+        render_icon_img,
+        tier_icon_name,
+    )
     from src.ui.styles import MACROS, PALETTE, STATUS_TONES, TIER_STYLES, fmt_idr
 except ImportError:
     from backend import (
@@ -24,6 +29,11 @@ except ImportError:
         build_end_summary,
         daily_dataframe,
         history_dataframe,
+    )
+    from ui.components import (
+        build_event_timeline_html,
+        render_icon_img,
+        tier_icon_name,
     )
     from ui.styles import MACROS, PALETTE, STATUS_TONES, TIER_STYLES, fmt_idr
 
@@ -62,6 +72,93 @@ def _render_tier_donut(summary: dict) -> None:
         font=dict(family="Plus Jakarta Sans, Inter, sans-serif", color=PALETTE["text"]),
     )
     st.plotly_chart(fig, width="stretch")
+
+
+def _dominant_day_tier(row: pd.Series) -> tuple[object, str]:
+    """Select the dominant tier key and short letter symbol for one simulated day."""
+    d_cnt = int(row.get("darurat_count", 0))
+    w_cnt = int(row.get("warteg_count", 0))
+    s_cnt = int(row.get("sultan_count", 0))
+    p_cnt = int(row.get("puasa_count", 0))
+    candidates = [
+        (w_cnt, 3, 1, "W"),
+        (s_cnt, 2, 2, "S"),
+        (d_cnt, 1, 0, "D"),
+        (p_cnt, 0, "skip", "P"),
+    ]
+    _, _, key, symbol = max(candidates, key=lambda item: (item[0], item[1]))
+    return key, symbol
+
+
+def _render_monthly_tier_calendar(df_daily: pd.DataFrame, n_days: int) -> None:
+    """Render 30-Day Meal Tier Grid (#5) using color + FigCraft SVG icons + short text codes."""
+    st.markdown("#### Kalender Mini 30 Hari (Tier Dominan Harian)")
+    day_lookup = {int(r["day"]): r for _, r in df_daily.iterrows()} if not df_daily.empty else {}
+
+    legend_items = [
+        ("D: Darurat", "tier-darurat", TIER_STYLES[0]),
+        ("W: Warteg", "tier-warteg", TIER_STYLES[1]),
+        ("S: Sultan", "tier-sultan", TIER_STYLES[2]),
+        ("P: Puasa", "tier-puasa", TIER_STYLES["skip"]),
+    ]
+    legend_parts = []
+    for text_lbl, icon_name, style in legend_items:
+        icon_html = render_icon_img(icon_name, size=16, alt="")
+        legend_parts.append(
+            f'<span style="display:inline-flex;align-items:center;gap:6px;">'
+            f'{icon_html}<span style="color:{style["text"]};">{html.escape(text_lbl)}</span></span>'
+        )
+    legend_parts.append(
+        f'<span style="color:{PALETTE["text_muted"]};">- : Belum disimulasikan</span>'
+    )
+
+    cells: list[str] = []
+    for day_num in range(1, int(n_days) + 1):
+        row = day_lookup.get(day_num)
+        if row is None:
+            tip = html.escape(f"Hari {day_num}: belum disimulasikan", quote=True)
+            cells.append(
+                f'<div class="fnb-cal-cell" title="{tip}" '
+                f'style="background:{PALETTE["surface_alt"]};color:{PALETTE["text_muted"]};">'
+                f'<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;">'
+                f'<span>H{day_num}</span><span>-</span></div>'
+                f'<div style="font-size:11px;">Menunggu</div></div>'
+            )
+            continue
+
+        dom_key, symbol = _dominant_day_tier(row)
+        style = TIER_STYLES[dom_key]
+        icon_name = tier_icon_name(dom_key if isinstance(dom_key, int) else None, skipped=(dom_key == "skip"))
+        icon_html = render_icon_img(icon_name, size=16, alt="") if icon_name else ""
+
+        kiriman = float(row.get("event_kiriman", 0.0) or 0.0)
+        pengeluaran = float(row.get("event_pengeluaran", 0.0) or 0.0)
+        event_tag = ""
+        if kiriman > 0:
+            event_tag = f'<span style="font-size:10px;font-weight:700;color:{PALETTE["text"]};">+Rp</span>'
+        elif pengeluaran > 0:
+            event_tag = f'<span style="font-size:10px;font-weight:700;color:{PALETTE["text"]};">-Rp</span>'
+
+        spent = float(row.get("total_spent", 0.0) or 0.0)
+        net_dg = float(row.get("net_health_delta", 0.0) or 0.0)
+        tip = html.escape(
+            f"Hari {day_num}: {style['label']} | Belanja {fmt_idr(spent)} | Net dGizi {net_dg:+.0f}",
+            quote=True,
+        )
+        cells.append(
+            f'<div class="fnb-cal-cell" title="{tip}" '
+            f'style="background:{style["bg"]};color:{style["text"]};border-color:{style["color"]};">'
+            f'<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;">'
+            f'<span>H{day_num}</span>{event_tag}</div>'
+            f'<div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;">'
+            f'{icon_html}<span>{html.escape(symbol)} &bull; {net_dg:+.0f}</span></div></div>'
+        )
+
+    st.markdown(
+        f'<div class="fnb-cal-legend">{"".join(legend_parts)}</div>'
+        f'<div class="fnb-cal-grid">{"".join(cells)}</div>',
+        unsafe_allow_html=True,
+    )
 
 
 def _render_daily_spending_chart(df_daily: pd.DataFrame) -> None:
@@ -114,6 +211,93 @@ def _render_daily_spending_chart(df_daily: pd.DataFrame) -> None:
     st.plotly_chart(fig, width="stretch")
 
 
+def _dominant_day_tier(row: pd.Series) -> tuple[object, str]:
+    """Select the dominant tier key and short letter symbol for one simulated day."""
+    d_cnt = int(row.get("darurat_count", 0))
+    w_cnt = int(row.get("warteg_count", 0))
+    s_cnt = int(row.get("sultan_count", 0))
+    p_cnt = int(row.get("puasa_count", 0))
+    candidates = [
+        (w_cnt, 3, 1, "W"),
+        (s_cnt, 2, 2, "S"),
+        (d_cnt, 1, 0, "D"),
+        (p_cnt, 0, "skip", "P"),
+    ]
+    _, _, key, symbol = max(candidates, key=lambda item: (item[0], item[1]))
+    return key, symbol
+
+
+def _render_monthly_tier_calendar(df_daily: pd.DataFrame, n_days: int) -> None:
+    """Render 30-Day Meal Tier Grid (#5) using color + FigCraft SVG icons + short text codes."""
+    st.markdown("#### Kalender Mini 30 Hari (Tier Dominan Harian)")
+    day_lookup = {int(r["day"]): r for _, r in df_daily.iterrows()} if not df_daily.empty else {}
+
+    legend_items = [
+        ("D: Darurat", "tier-darurat", TIER_STYLES[0]),
+        ("W: Warteg", "tier-warteg", TIER_STYLES[1]),
+        ("S: Sultan", "tier-sultan", TIER_STYLES[2]),
+        ("P: Puasa", "tier-puasa", TIER_STYLES["skip"]),
+    ]
+    legend_parts = []
+    for text_lbl, icon_name, style in legend_items:
+        icon_html = render_icon_img(icon_name, size=16, alt="")
+        legend_parts.append(
+            f'<span style="display:inline-flex;align-items:center;gap:6px;">'
+            f'{icon_html}<span style="color:{style["text"]};">{html.escape(text_lbl)}</span></span>'
+        )
+    legend_parts.append(
+        f'<span style="color:{PALETTE["text_muted"]};">- : Belum disimulasikan</span>'
+    )
+
+    cells: list[str] = []
+    for day_num in range(1, int(n_days) + 1):
+        row = day_lookup.get(day_num)
+        if row is None:
+            tip = html.escape(f"Hari {day_num}: belum disimulasikan", quote=True)
+            cells.append(
+                f'<div class="fnb-cal-cell" title="{tip}" '
+                f'style="background:{PALETTE["surface_alt"]};color:{PALETTE["text_muted"]};">'
+                f'<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;">'
+                f'<span>H{day_num}</span><span>-</span></div>'
+                f'<div style="font-size:11px;">Menunggu</div></div>'
+            )
+            continue
+
+        dom_key, symbol = _dominant_day_tier(row)
+        style = TIER_STYLES[dom_key]
+        icon_name = tier_icon_name(dom_key if isinstance(dom_key, int) else None, skipped=(dom_key == "skip"))
+        icon_html = render_icon_img(icon_name, size=16, alt="") if icon_name else ""
+
+        kiriman = float(row.get("event_kiriman", 0.0) or 0.0)
+        pengeluaran = float(row.get("event_pengeluaran", 0.0) or 0.0)
+        event_tag = ""
+        if kiriman > 0:
+            event_tag = f'<span style="font-size:10px;font-weight:700;color:{PALETTE["text"]};">+Rp</span>'
+        elif pengeluaran > 0:
+            event_tag = f'<span style="font-size:10px;font-weight:700;color:{PALETTE["text"]};">-Rp</span>'
+
+        spent = float(row.get("total_spent", 0.0) or 0.0)
+        net_dg = float(row.get("net_health_delta", 0.0) or 0.0)
+        tip = html.escape(
+            f"Hari {day_num}: {style['label']} | Belanja {fmt_idr(spent)} | Net dGizi {net_dg:+.0f}",
+            quote=True,
+        )
+        cells.append(
+            f'<div class="fnb-cal-cell" title="{tip}" '
+            f'style="background:{style["bg"]};color:{style["text"]};border-color:{style["color"]};">'
+            f'<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;">'
+            f'<span>H{day_num}</span>{event_tag}</div>'
+            f'<div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;">'
+            f'{icon_html}<span>{html.escape(symbol)} &bull; {net_dg:+.0f}</span></div></div>'
+        )
+
+    st.markdown(
+        f'<div class="fnb-cal-legend">{"".join(legend_parts)}</div>'
+        f'<div class="fnb-cal-grid">{"".join(cells)}</div>',
+        unsafe_allow_html=True,
+    )
+
+
 def render_analytics_view(state: SimulationState) -> None:
     """Render Tab 2: Monthly Analytics, Charts, Full Meal Log, and CSV Download."""
     df_hist = history_dataframe(state)
@@ -138,21 +322,19 @@ def render_analytics_view(state: SimulationState) -> None:
     bg, fg = STATUS_TONES.get(summary["status_tone"], (PALETTE["surface"], PALETTE["text"]))
 
     st.markdown(
-        f"""
-        <div class="fnb-card" style="background:{bg};border-radius:24px;">
-            <div style="font-size:12px;font-weight:700;letter-spacing:0.04em;color:{fg};text-transform:uppercase;">
-                Status Analitik Bulan Ini ({summary['days_completed']} dari {state.config.n_days} Hari)
-            </div>
-            <div style="font-size:22px;font-weight:700;color:{PALETTE['text']};margin-top:4px;">
-                {html.escape(summary['status_label'])}
-            </div>
-            <div style="font-size:14px;color:{PALETTE['text']};margin-top:6px;line-height:20px;max-width:70ch;">
-                {html.escape(summary['recommendation'])}
-            </div>
-        </div>
-        """,
+        f'<div class="fnb-card" style="background:{bg};border-radius:24px;">'
+        f'<div style="font-size:12px;font-weight:700;letter-spacing:0.04em;color:{fg};text-transform:uppercase;">'
+        f'Status Analitik Bulan Ini ({summary["days_completed"]} dari {state.config.n_days} Hari)</div>'
+        f'<div style="font-size:22px;font-weight:700;color:{PALETTE["text"]};margin-top:4px;">'
+        f'{html.escape(summary["status_label"])}</div>'
+        f'<div style="font-size:14px;color:{PALETTE["text"]};margin-top:6px;line-height:20px;max-width:70ch;">'
+        f'{html.escape(summary["recommendation"])}</div></div>',
         unsafe_allow_html=True,
     )
+
+    event_html = build_event_timeline_html(df_hist, state.config.enable_events)
+    if event_html:
+        st.markdown(event_html, unsafe_allow_html=True)
 
     st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
     m1, m2, m3, m4 = st.columns(4, gap="medium")
@@ -183,6 +365,10 @@ def render_analytics_view(state: SimulationState) -> None:
         df_daily = daily_dataframe(state)
         _render_daily_spending_chart(df_daily)
 
+    st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
+    _render_monthly_tier_calendar(df_daily, state.config.n_days)
+
+    st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
     st.markdown("#### Rata-rata Makronutrisi per Porsi Terkonsumsi")
     mc1, mc2, mc3 = st.columns(3, gap="medium")
     macro_cards = [

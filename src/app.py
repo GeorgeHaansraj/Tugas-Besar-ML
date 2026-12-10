@@ -42,16 +42,12 @@ def main() -> None:
     inject_styles()
 
     st.markdown(
-        f"""
-        <div style="margin-bottom:14px;">
-            <h1 style="margin:0;font-size:28px;line-height:36px;font-weight:700;letter-spacing:-0.01em;color:{PALETTE['text']};">
-                Survive Akhir Bulan
-            </h1>
-            <p style="margin:4px 0 0 0;font-size:14px;line-height:20px;color:{PALETTE['text_muted']};">
-                Simulator anggaran makan 30 hari berbasis Reinforcement Learning dan katalog menu Indonesia.
-            </p>
-        </div>
-        """,
+        f'<div style="margin-bottom:14px;">'
+        f'<h1 style="margin:0;font-size:28px;line-height:36px;font-weight:700;letter-spacing:-0.01em;color:{PALETTE["text"]};">'
+        f'Survive Akhir Bulan</h1>'
+        f'<p style="margin:4px 0 0 0;font-size:14px;line-height:20px;color:{PALETTE["text_muted"]};">'
+        f'Simulator anggaran makan 30 hari berbasis Reinforcement Learning dan katalog menu Indonesia.</p>'
+        f'</div>',
         unsafe_allow_html=True,
     )
 

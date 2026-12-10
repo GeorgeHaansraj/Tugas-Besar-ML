@@ -126,6 +126,10 @@ html, body, [class*="css"], .stApp {
     font-variant-numeric: tabular-nums;
 }
 
+[data-testid="stMetricValue"] {
+    font-size: clamp(1.3rem, 1.85vw, 1.8rem);
+}
+
 .fnb-card {
     background-color: var(--color-surface);
     border-radius: var(--radius-lg);
@@ -207,6 +211,184 @@ html, body, [class*="css"], .stApp {
 input:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
+}
+
+.fnb-pace-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.fnb-pace-track {
+    position: relative;
+    height: 8px;
+    width: 100%;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.22);
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.fnb-pace-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+}
+
+.fnb-pace-ref {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 66.7%;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.fnb-streak-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+
+.fnb-streak-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    display: inline-block;
+}
+
+.fnb-streak-dot--on {
+    background-color: var(--color-warning);
+    border-color: #92400E;
+}
+
+.fnb-cal-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin: 8px 0 12px 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.fnb-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: 8px;
+}
+
+.fnb-cal-cell {
+    border-radius: var(--radius-md);
+    padding: 8px 10px;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border: 1px solid var(--color-border);
+}
+
+.fnb-event-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.fnb-event-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+}
+
+.fnb-legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.fnb-legend-card {
+    background-color: var(--color-surface);
+    border-radius: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-border);
+}
+
+@keyframes fnb-nori-float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes fnb-nori-shadow-pulse {
+    0%, 100% {
+        transform: scaleX(1);
+        opacity: 0.16;
+    }
+    50% {
+        transform: scaleX(0.84);
+        opacity: 0.09;
+    }
+}
+
+.fnb-nori-card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding: 14px 18px;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.fnb-nori-wrap {
+    position: relative;
+    width: 68px;
+    height: 70px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.fnb-nori-body {
+    animation: fnb-nori-float 2.6s ease-in-out infinite;
+    display: block;
+}
+
+.fnb-nori-shadow {
+    width: 34px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-text);
+    opacity: 0.16;
+    margin-top: -2px;
+    animation: fnb-nori-shadow-pulse 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fnb-nori-body,
+    .fnb-nori-shadow {
+        animation: none;
+    }
 }
 </style>
 """

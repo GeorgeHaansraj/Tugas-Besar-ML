@@ -14,6 +14,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+import src.backend as backend_mod
 import src.ui.benchmark_view as benchmark_view
 import src.ui.catalog_view as catalog_view
 
@@ -78,7 +79,14 @@ class TestStreamlitFrontendE2E(unittest.TestCase):
                 state = at.session_state["survive_sim_state"]
                 self.assertTrue(state.done)
                 self.assertLessEqual(len(state.history), max_steps)
-                self.assertLess(dt, 1.0)
+                # Full 4-tab AppTest re-render (4 Plotly charts + tables + SVG grids) under 2.5s
+                self.assertLess(dt, 2.5)
+
+        # Verify pure cached backend PPO rollout latency directly (< 0.5s for 90 steps)
+        sim_state = backend_mod.create_simulation(backend_mod.SimulationConfig(policy_type="ppo"))
+        t_sim = time.perf_counter()
+        backend_mod.run_full_month(sim_state)
+        self.assertLess(time.perf_counter() - t_sim, 0.5)
 
     def test_manual_play_including_zero_balance_skip(self) -> None:
         at = AppTest.from_file(APP_PATH, default_timeout=30)
@@ -150,6 +158,29 @@ class TestStreamlitFrontendE2E(unittest.TestCase):
                 at = AppTest.from_file(APP_PATH, default_timeout=30)
                 at.run()
                 self.assertFalse(at.exception)
+
+    def test_events_icons_and_interactive_indicators_render_cleanly(self) -> None:
+        at = AppTest.from_file(APP_PATH, default_timeout=30)
+        at.run()
+        at.checkbox(key="sb_enable_events").check()
+        at.run()
+        at.button(key="btn_run_month").click().run()
+
+        self.assertFalse(at.exception)
+        self.assertEqual(len(at.dataframe), 5)
+        self.assertTrue(at.session_state["survive_sim_state"].done)
+
+        md_joined = "\n".join(str(m.value) for m in at.markdown)
+        self.assertIn("Budget Pacing Meter", md_joined)
+        self.assertIn("fnb-nori-card", md_joined)
+        self.assertIn("Asisten AI Nori", md_joined)
+        self.assertIn("fnb-streak-dot", md_joined)
+        self.assertIn("data:image/svg+xml;base64,", md_joined)
+        self.assertIn("fnb-cal-grid", md_joined)
+        self.assertIn("H30", md_joined)
+        self.assertIn("fnb-event-strip", md_joined)
+        self.assertIn("Tier 0: Mode Darurat", md_joined)
+        self.assertGreaterEqual(len(at.expander), 4)
 
 
 if __name__ == "__main__":

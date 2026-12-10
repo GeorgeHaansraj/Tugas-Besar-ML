@@ -9,9 +9,11 @@ import streamlit as st
 
 try:
     from src.backend import load_benchmark_results
+    from src.ui.components import build_agent_legend_html
     from src.ui.styles import PALETTE, TIER_STYLES, fmt_idr
 except ImportError:
     from backend import load_benchmark_results
+    from ui.components import build_agent_legend_html
     from ui.styles import PALETTE, TIER_STYLES, fmt_idr
 
 
@@ -262,3 +264,7 @@ def render_benchmark_view() -> None:
                 for i, s in enumerate(per_seed)
             ]
             st.dataframe(pd.DataFrame(seed_rows), width="stretch", hide_index=True)
+
+    st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
+    with st.expander("Panduan 3 Tier Menu & Cara Agen RL Menyeimbangkan Budget", expanded=False):
+        st.markdown(build_agent_legend_html(), unsafe_allow_html=True)

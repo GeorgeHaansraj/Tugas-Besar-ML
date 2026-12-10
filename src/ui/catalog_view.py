@@ -8,9 +8,11 @@ import streamlit as st
 
 try:
     from src.backend import load_catalog_df
+    from src.ui.components import render_icon_img, render_plus_nasi_pill, tier_icon_name
     from src.ui.styles import PALETTE, TIER_STYLES, fmt_idr
 except ImportError:
     from backend import load_catalog_df
+    from ui.components import render_icon_img, render_plus_nasi_pill, tier_icon_name
     from ui.styles import PALETTE, TIER_STYLES, fmt_idr
 
 
@@ -53,18 +55,16 @@ def render_catalog_view() -> None:
                     f"dGizi: {int(sub['health_delta'].min()):+d} s.d. {int(sub['health_delta'].max()):+d}"
                     f"</div>"
                 )
+            t_icon_key = tier_icon_name(tid, skipped=False)
+            t_icon_html = render_icon_img(t_icon_key, size=24, alt="") if t_icon_key else ""
             st.markdown(
-                f"""
-                <div class="fnb-card" style="padding:16px 18px;">
-                    <span class="fnb-pill" style="background:{style['bg']};color:{style['text']};">
-                        Tier {tid}: {style['label']}
-                    </span>
-                    <div class="tabular-nums" style="font-size:24px;font-weight:800;color:{PALETTE['text']};margin-top:10px;">
-                        {len(sub)} menu
-                    </div>
-                    {detail_html}
-                </div>
-                """,
+                f'<div class="fnb-card" style="padding:16px 18px;">'
+                f'<div style="display:flex;align-items:center;gap:8px;">{t_icon_html}'
+                f'<span class="fnb-pill" style="background:{style["bg"]};color:{style["text"]};">'
+                f'Tier {tid}: {style["label"]}</span></div>'
+                f'<div class="tabular-nums" style="font-size:24px;font-weight:800;color:{PALETTE["text"]};margin-top:10px;">'
+                f'{len(sub)} menu</div>'
+                f'{detail_html}</div>',
                 unsafe_allow_html=True,
             )
 
@@ -115,6 +115,13 @@ def render_catalog_view() -> None:
             st.caption("Minimal Protein: 0 g")
 
     has_rice_col = "paired_with_rice" in df.columns
+    st.markdown(
+        f'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 6px 0;">'
+        f'{render_plus_nasi_pill()}'
+        f'<span style="font-size:12px;color:{PALETTE["text_muted"]};">'
+        f'Menandai lauk atau sayur yang otomatis dipasangkan dengan 150 g Nasi Putih.</span></div>',
+        unsafe_allow_html=True,
+    )
     rice_only = st.checkbox(
         "Hanya tampilkan lauk/sayur yang dipasangkan dengan Nasi Putih (+150 g)",
         value=False,

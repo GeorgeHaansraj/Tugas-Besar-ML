@@ -5,10 +5,24 @@ import pathlib
 import sys
 import unittest
 
+import pandas as pd
+
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from src.ui.components import (
+    ALLOWED_ICON_NAMES,
+    ALLOWED_MASCOT_NAMES,
+    build_agent_legend_html,
+    build_event_timeline_html,
+    build_nori_assistant_card_html,
+    load_icon_data_uri,
+    load_mascot_data_uri,
+    render_plus_nasi_pill,
+    slot_icon_name,
+    tier_icon_name,
+)
 from src.ui.styles import MACROS, PALETTE, STATUS_TONES, TIER_STYLES, fmt_idr
 
 
@@ -99,6 +113,71 @@ class TestUiStylesAndGuardrails(unittest.TestCase):
         sim_view = (REPO_ROOT / "src" / "ui" / "simulator_view.py").read_text(encoding="utf-8")
         self.assertIn("with st.container(border=True):", sim_view)
         self.assertNotIn('st.markdown("<div class=\'fnb-card\'', sim_view)
+
+    def test_figcraft_icon_svgs_exist_and_use_allowlist(self) -> None:
+        icons_dir = REPO_ROOT / "assets" / "icons"
+        self.assertEqual(len(ALLOWED_ICON_NAMES), 9)
+        for name in sorted(ALLOWED_ICON_NAMES):
+            svg_path = icons_dir / f"{name}.svg"
+            self.assertTrue(svg_path.is_file(), f"Missing exported SVG: {svg_path}")
+            raw = svg_path.read_text(encoding="utf-8")
+            self.assertIn("<svg", raw)
+            self.assertNotIn("<script", raw.lower())
+            uri = load_icon_data_uri(name)
+            self.assertTrue(uri.startswith("data:image/svg+xml;base64,"))
+
+        with self.assertRaises(ValueError):
+            load_icon_data_uri("../secret")
+
+        self.assertEqual(tier_icon_name(0), "tier-darurat")
+        self.assertEqual(tier_icon_name(1), "tier-warteg")
+        self.assertEqual(tier_icon_name(2), "tier-sultan")
+        self.assertEqual(tier_icon_name(None, skipped=True), "tier-puasa")
+        self.assertIsNone(tier_icon_name(None, skipped=False))
+        self.assertEqual(slot_icon_name("Pagi"), "slot-pagi")
+        self.assertEqual(slot_icon_name("Siang"), "slot-siang")
+        self.assertEqual(slot_icon_name("Malam"), "slot-malam")
+        self.assertIn("+Nasi Putih", render_plus_nasi_pill())
+
+    def test_shared_event_timeline_and_agent_legend_html(self) -> None:
+        self.assertEqual(build_event_timeline_html(pd.DataFrame(), enable_events=False), "")
+        df_no_ev = pd.DataFrame([{"day": 1, "event_kiriman": 0.0, "event_pengeluaran": 0.0}])
+        self.assertEqual(build_event_timeline_html(df_no_ev, enable_events=False), "")
+        self.assertIn("Event Acak Aktif", build_event_timeline_html(df_no_ev, enable_events=True))
+
+        df_ev = pd.DataFrame(
+            [
+                {"day": 12, "event_kiriman": 250_000.0, "event_pengeluaran": 0.0},
+                {"day": 19, "event_kiriman": 0.0, "event_pengeluaran": 45_000.0},
+            ]
+        )
+        ev_html = build_event_timeline_html(df_ev, enable_events=True)
+        self.assertIn("+Kiriman H12: +Rp250.000", ev_html)
+        self.assertIn("-Pengeluaran H19: -Rp45.000", ev_html)
+
+        legend_html = build_agent_legend_html()
+        self.assertIn("Tier 0: Mode Darurat", legend_html)
+        self.assertIn("Tier 1: Mode Warteg", legend_html)
+        self.assertIn("Tier 2: Mode Sehat / Sultan", legend_html)
+        self.assertIn("data:image/svg+xml;base64,", legend_html)
+
+    def test_nori_ai_assistant_mascot_svgs_and_card_html(self) -> None:
+        mascot_dir = REPO_ROOT / "assets" / "mascot"
+        self.assertEqual(ALLOWED_MASCOT_NAMES, frozenset({"nori-assistant", "nori-float-body"}))
+        for name in sorted(ALLOWED_MASCOT_NAMES):
+            svg_path = mascot_dir / f"{name}.svg"
+            self.assertTrue(svg_path.is_file(), f"Missing mascot SVG: {svg_path}")
+            self.assertIn("<svg", svg_path.read_text(encoding="utf-8"))
+            self.assertTrue(load_mascot_data_uri(name).startswith("data:image/svg+xml;base64,"))
+
+        with self.assertRaises(ValueError):
+            load_mascot_data_uri("unknown-mascot")
+
+        card = build_nori_assistant_card_html("Judul <Uji>", "Saran & tips", "MaskablePPO")
+        self.assertIn("fnb-nori-card", card)
+        self.assertIn("fnb-nori-body", card)
+        self.assertIn("Judul &lt;Uji&gt;", card)
+        self.assertIn("data:image/svg+xml;base64,", card)
 
 
 if __name__ == "__main__":
