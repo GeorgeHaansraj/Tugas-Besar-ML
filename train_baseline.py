@@ -23,7 +23,6 @@ Contoh:
   pip install gymnasium stable-baselines3 sb3-contrib pandas numpy
   python train_baseline.py --algo ppo --timesteps 600000 --seeds 3
   python train_baseline.py --algo mc --episodes 30000 --seeds 3
-  python train_baseline.py --algo ppo --exclude-raw          # buang bahan mentah/minyak dari katalog
   python train_baseline.py --algo mc --demo                  # simpan 1 episode contoh ke demo_episode.txt
 """
 
@@ -39,7 +38,6 @@ import numpy as np
 from env import EnvConfig, SurviveAkhirBulanEnv, TIER_NAMES
 
 EVAL_SEED0 = 10_000  # seed evaluasi, jangan dipakai untuk training
-RAW_PATTERN = r"segar|mentah|bungkil|minyak|lemak|tepung"  # opsional --exclude-raw
 
 
 # ----------------------------------------------------------------------------
@@ -266,11 +264,6 @@ def main():
         "--n-eval", type=int, default=300, help="episode evaluasi per model"
     )
     ap.add_argument(
-        "--exclude-raw",
-        action="store_true",
-        help="buang bahan mentah/minyak dari katalog",
-    )
-    ap.add_argument(
         "--enable-events",
         action="store_true",
         help="aktifkan kiriman uang & pengeluaran mendadak",
@@ -280,7 +273,7 @@ def main():
         action="store_true",
         help="simpan 1 episode contoh dari model seed pertama",
     )
-    ap.add_argument("--out", default="models/baseline_results")
+    ap.add_argument("--out", default="models")
     args = ap.parse_args()
 
     base_dir = Path(__file__).resolve().parent
@@ -302,7 +295,6 @@ def main():
         )
     cfg = EnvConfig(
         catalog_path=catalog,
-        exclude_name_pattern=RAW_PATTERN if args.exclude_raw else None,
         enable_events=args.enable_events,
     )
     out = Path(args.out)
@@ -311,7 +303,7 @@ def main():
     eval_env = SurviveAkhirBulanEnv(cfg)
     print(
         f"Katalog: {catalog} ({len(eval_env.catalog.df)} menu) | algo={args.algo} | "
-        f"events={'on' if args.enable_events else 'off'} | exclude_raw={args.exclude_raw}"
+        f"events={'on' if args.enable_events else 'off'}"
     )
 
     # --- baseline non-RL ---
