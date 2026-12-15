@@ -203,7 +203,9 @@ def train_ppo(cfg: EnvConfig, seed: int, timesteps: int, n_envs: int = 8):
         clip_range=0.2,
         ent_coef=0.01,
         learning_rate=3e-4,
-        policy_kwargs=dict(net_arch=[64, 64]),
+        policy_kwargs=dict(
+            net_arch=[64, 64]
+        ),  # AUDIT: ubah ke net_arch=[64], karena net_arch=[64, 64] masuk ke konsep deep RL (deep learning)
     )
     model.learn(total_timesteps=timesteps, progress_bar=False)
 
