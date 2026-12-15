@@ -1,1190 +1,332 @@
-menu_id,name,calories,proteins,fat,carbohydrate,nutrition_score,tier_id,tier_name,estimated_price_idr,health_delta
-MNU_0001,Abon,280.0,9.2,28.4,0.0,49.62,1,Mode Warteg,16000,1
-MNU_0002,Abon haruwan,513.0,23.7,37.0,21.3,83.69,2,Mode Sehat / Sultan,31000,7
-MNU_0003,Akar tonjong segar,45.0,1.1,0.4,10.8,29.69,0,Mode Darurat,8000,-5
-MNU_0004,Alpukat segar,85.0,0.9,6.5,7.7,30.64,0,Mode Darurat,9000,-5
-MNU_0005,Ampas kacang hijau,96.0,3.7,0.6,19.1,37.29,0,Mode Darurat,9000,-3
-MNU_0006,Ampas Tahu,414.0,26.6,18.3,41.3,87.6,2,Mode Sehat / Sultan,33000,8
-MNU_0007,Ampas tahu kukus,75.0,4.1,2.1,10.7,35.95,0,Mode Darurat,9000,-4
-MNU_0008,Ampas tahu mentah,67.0,5.0,2.1,8.1,36.76,0,Mode Darurat,9000,-3
-MNU_0009,Anak sapi daging gemuk segar,184.0,18.8,14.0,0.0,63.65,2,Mode Sehat / Sultan,29000,5
-MNU_0010,Anak sapi daging kurus segar,174.0,19.6,10.0,0.0,64.56,2,Mode Sehat / Sultan,29000,5
-MNU_0011,Anak sapi daging sedang segar,190.0,19.1,12.0,0.0,64.41,2,Mode Sehat / Sultan,29000,5
-MNU_0012,Andaliman segar,99.0,4.6,1.0,18.0,38.77,0,Mode Darurat,9000,-3
-MNU_0013,Angsa,354.0,16.4,31.5,0.0,63.74,1,Mode Warteg,20000,3
-MNU_0014,Anyang sayur,126.0,3.4,7.9,10.3,36.89,0,Mode Darurat,9000,-3
-MNU_0015,Apel,58.0,0.3,0.4,14.9,29.45,0,Mode Darurat,9000,-5
-MNU_0016,Apel malang segar,57.0,0.5,0.4,12.8,29.46,0,Mode Darurat,9000,-5
-MNU_0017,Ares sayur,113.0,0.9,7.2,11.2,32.3,0,Mode Darurat,9000,-4
-MNU_0018,Arrowroot segar,102.0,1.0,0.2,24.1,33.72,0,Mode Darurat,9000,-4
-MNU_0019,Arwan sirsir,277.0,2.4,25.0,10.7,38.46,0,Mode Darurat,10000,-3
-MNU_0020,Asam kandis segar,75.0,0.2,1.1,16.1,30.17,0,Mode Darurat,9000,-5
-MNU_0021,Asam masak di pohon,239.0,2.8,0.6,62.5,47.66,1,Mode Warteg,16000,1
-MNU_0022,Asam payak segar,135.0,0.8,0.4,32.1,35.85,0,Mode Darurat,9000,-4
-MNU_0023,Asan kandis kering,261.0,0.9,1.6,63.3,45.53,0,Mode Darurat,10000,-3
-MNU_0024,Asinan Bogor sayuran,98.0,3.9,2.6,14.8,37.14,0,Mode Darurat,9000,-3
-MNU_0025,Ayam,302.0,18.2,25.0,0.0,66.68,2,Mode Sehat / Sultan,28000,5
-MNU_0026,Ayam  goreng Kentuckysayap,297.0,35.9,15.2,1.6,77.34,2,Mode Sehat / Sultan,37000,6
-MNU_0027,Ayam ampela goreng,270.0,32.3,11.2,9.9,77.29,2,Mode Sehat / Sultan,36000,6
-MNU_0028,Ayam dideh/darah segar,75.0,13.8,1.9,0.7,50.78,2,Mode Sehat / Sultan,26000,5
-MNU_0029,Ayam goreng church texa sayap,295.0,34.0,16.0,1.5,77.24,2,Mode Sehat / Sultan,36000,6
-MNU_0030,Ayam goreng church texas dada,338.0,35.2,20.6,0.4,78.92,2,Mode Sehat / Sultan,37000,6
-MNU_0031,Ayam goreng kalasan paha,275.0,37.4,12.2,1.3,76.36,2,Mode Sehat / Sultan,38000,5
-MNU_0032,Ayam goreng kentucky dada,298.0,34.2,16.8,0.1,77.18,2,Mode Sehat / Sultan,37000,6
-MNU_0033,Ayam goreng Kentucky paha,286.0,32.1,16.1,1.1,76.8,2,Mode Sehat / Sultan,35000,5
-MNU_0034,Ayam goreng mbok berek dada,295.0,39.2,13.6,1.0,77.17,2,Mode Sehat / Sultan,38000,6
-MNU_0035,Ayam goreng paha,287.0,31.0,15.7,1.7,76.92,2,Mode Sehat / Sultan,35000,5
-MNU_0036,Ayam goreng pasundan dada,246.0,37.9,9.0,0.7,75.05,2,Mode Sehat / Sultan,38000,5
-MNU_0037,Ayam goreng pasundan paha,245.0,33.1,11.4,0.3,74.95,2,Mode Sehat / Sultan,36000,5
-MNU_0038,Ayam goreng pioneer dada,295.0,37.4,14.7,0.6,77.12,2,Mode Sehat / Sultan,38000,6
-MNU_0039,Ayam goreng sukabumi dada,244.0,36.7,9.2,1.0,75.0,2,Mode Sehat / Sultan,38000,5
-MNU_0040,Ayam goreng sukabumi paha,283.0,35.7,14.3,0.5,76.59,2,Mode Sehat / Sultan,37000,5
-MNU_0041,Ayam hati segar,261.0,27.4,16.1,1.6,75.81,2,Mode Sehat / Sultan,33000,5
-MNU_0042,Ayam taliwang masakan,264.0,18.2,20.1,2.7,66.41,2,Mode Sehat / Sultan,28000,5
-MNU_0043,Ayam usus goreng,473.0,45.2,26.3,13.9,85.04,2,Mode Sehat / Sultan,38000,8
-MNU_0044,Babat,113.0,17.6,4.2,0.0,58.64,0,Mode Darurat,9000,-3
-MNU_0045,Babi daging gemuk segar,453.0,11.9,45.0,0.0,56.0,1,Mode Warteg,18000,2
-MNU_0046,Babi daging kurus segar,371.0,14.1,35.0,0.0,59.48,1,Mode Warteg,19000,2
-MNU_0047,Babi ginjal segar,110.0,16.3,4.6,0.8,56.45,0,Mode Darurat,9000,-3
-MNU_0048,Babi hati segar,129.0,19.7,4.8,1.7,63.04,0,Mode Darurat,9000,-3
-MNU_0049,Babi hutan masak rica masakan,491.0,24.6,16.3,0.2,85.39,2,Mode Sehat / Sultan,32000,8
-MNU_0050,Bacang,102.9,3.3,2.7,16.3,36.55,0,Mode Darurat,9000,-3
-MNU_0051,Bagea kelapa asin,450.0,3.2,13.9,78.1,58.55,1,Mode Warteg,19000,2
-MNU_0052,Bagea kelapa manis,452.0,1.3,13.8,80.6,55.13,1,Mode Warteg,18000,1
-MNU_0053,Bagea kenari asin,529.0,3.2,29.1,63.6,56.2,1,Mode Warteg,18000,2
-MNU_0054,Bagea kenari manis,523.0,3.2,28.2,64.2,56.32,1,Mode Warteg,18000,2
-MNU_0055,Bagea kw 1,416.0,6.5,9.4,76.3,62.84,1,Mode Warteg,20000,3
-MNU_0056,Bagea kw 2,382.0,0.3,3.5,87.2,49.61,1,Mode Warteg,16000,1
-MNU_0057,Baje,129.0,1.9,6.6,15.6,35.23,0,Mode Darurat,9000,-4
-MNU_0058,Bakpia kue,272.0,8.7,6.7,44.1,56.44,0,Mode Darurat,10000,-3
-MNU_0059,Bakso,76.0,4.1,2.5,9.2,35.79,0,Mode Darurat,9000,-4
-MNU_0060,Bakwan,280.0,8.2,10.2,39.0,55.27,0,Mode Darurat,10000,-3
-MNU_0061,Bantal,190.0,3.3,0.3,43.5,43.88,0,Mode Darurat,10000,-3
-MNU_0062,Barongko,159.0,3.1,5.8,23.5,39.56,0,Mode Darurat,9000,-3
-MNU_0063,Batang Tading,137.0,4.3,4.8,19.1,40.04,0,Mode Darurat,9000,-3
-MNU_0064,Batar daan,107.0,2.2,2.2,19.6,35.33,0,Mode Darurat,9000,-4
-MNU_0065,Batatas gembili segar,76.0,1.1,0.9,16.0,31.7,0,Mode Darurat,9000,-5
-MNU_0066,Batatas kelapa ubi bakar,110.0,1.4,1.1,23.4,34.63,0,Mode Darurat,9000,-4
-MNU_0067,Batatas kelapa ubi kukus,92.0,1.2,0.3,21.0,33.21,0,Mode Darurat,9000,-4
-MNU_0068,Batatas kelapa ubi segar,89.0,1.1,0.1,21.0,32.92,0,Mode Darurat,9000,-4
-MNU_0069,Batatas tali ubi rebus,182.0,2.4,0.4,42.2,41.86,0,Mode Darurat,10000,-3
-MNU_0070,Bawang Bombay,45.0,1.4,0.2,10.3,30.12,0,Mode Darurat,8000,-5
-MNU_0071,Bawang Putih,95.0,4.5,0.2,23.1,39.12,0,Mode Darurat,9000,-3
-MNU_0072,Bayam Merah,51.0,4.6,0.5,10.0,35.67,0,Mode Darurat,8000,-4
-MNU_0073,Bayam merah segar,41.0,2.2,0.8,6.3,30.75,0,Mode Darurat,8000,-5
-MNU_0074,Bayam tumis + oncom,102.0,3.7,6.7,6.9,35.92,0,Mode Darurat,9000,-4
-MNU_0075,Bayam tumis bersantan,48.0,1.4,4.2,2.6,29.22,0,Mode Darurat,8000,-5
-MNU_0076,Bebek (itik),326.0,16.0,28.6,0.0,62.84,2,Mode Sehat / Sultan,27000,5
-MNU_0077,Bebek alabio daging segar,303.0,11.3,27.0,3.7,55.05,1,Mode Warteg,18000,1
-MNU_0078,Bebek daging goreng,300.0,24.0,20.7,4.5,77.85,2,Mode Sehat / Sultan,31000,6
-MNU_0079,Beberuk,65.0,1.1,5.2,3.5,29.56,0,Mode Darurat,9000,-5
-MNU_0080,Beef burger,258.0,10.6,9.5,32.5,57.47,1,Mode Warteg,18000,2
-MNU_0081,Beef teriyaki masakan,151.0,8.6,3.1,22.3,48.22,0,Mode Darurat,9000,-3
-MNU_0082,Beef yakiniku masakan,132.0,9.8,1.1,20.7,49.2,0,Mode Darurat,9000,-3
-MNU_0083,Bekasam,116.0,11.9,4.9,6.1,50.08,0,Mode Darurat,9000,-3
-MNU_0084,Bekasang,78.0,11.4,2.0,3.6,47.3,0,Mode Darurat,9000,-3
-MNU_0085,Belibis daging segar,131.0,20.2,4.3,2.8,64.11,0,Mode Darurat,9000,-3
-MNU_0086,Belitung talas kukus,145.0,1.2,0.4,34.2,37.22,0,Mode Darurat,9000,-3
-MNU_0087,Belut goreng,417.0,25.9,19.4,32.0,86.49,2,Mode Sehat / Sultan,32000,8
-MNU_0088,Belut segar,70.0,14.6,0.8,1.0,51.94,0,Mode Darurat,9000,-3
-MNU_0089,Belutlaut segar,93.0,12.8,1.5,6.1,50.6,0,Mode Darurat,9000,-3
-MNU_0090,Bengkuang,55.0,1.4,0.2,12.8,30.88,0,Mode Darurat,8000,-5
-MNU_0091,Bentul (Komba)  talas segar,98.0,1.6,0.7,20.9,34.12,0,Mode Darurat,9000,-4
-MNU_0092,Bentul talas kukus,71.0,2.3,0.3,15.4,33.4,0,Mode Darurat,9000,-4
-MNU_0093,Beras Cerdas,350.0,2.7,1.1,82.3,52.9,1,Mode Warteg,17000,1
-MNU_0094,Beras ganyong,364.0,3.4,0.7,86.3,54.13,1,Mode Warteg,18000,1
-MNU_0095,Beras Giling,360.0,6.8,0.7,78.9,60.61,1,Mode Warteg,19000,3
-MNU_0096,Beras Giling masak (nasi),178.0,2.1,0.1,40.6,40.98,0,Mode Darurat,10000,-3
-MNU_0097,Beras giling mentah,357.0,8.4,1.7,77.1,63.39,1,Mode Warteg,20000,3
-MNU_0098,Beras giling var pelita mentah,369.0,9.5,1.4,77.1,65.74,1,Mode Warteg,21000,4
-MNU_0099,Beras giling var rojolele mentah,357.0,8.4,1.7,77.1,63.39,1,Mode Warteg,20000,3
-MNU_0100,Beras hitam mentah,351.0,8.0,1.3,76.9,62.5,1,Mode Warteg,20000,3
-MNU_0101,Beras jagung kuning kering mentah,358.0,5.5,0.1,82.7,57.86,1,Mode Warteg,19000,2
-MNU_0102,Beras jagung putih kering mentah,307.0,4.8,0.1,71.8,55.12,1,Mode Warteg,18000,1
-MNU_0103,Beras Ketan Hitam,356.0,7.0,0.7,78.0,60.9,1,Mode Warteg,19000,3
-MNU_0104,Beras Ketan Hitam kukus,181.0,4.0,1.2,37.3,43.83,0,Mode Darurat,10000,-3
-MNU_0105,Beras Ketan Hitam tape,166.0,3.8,1.0,34.4,42.48,0,Mode Darurat,9000,-3
-MNU_0106,Beras Ketan Hitam tumbuk,360.0,8.0,2.3,74.5,63.07,1,Mode Warteg,20000,3
-MNU_0107,Beras ketan hitam tumbuk mentah,360.0,8.0,2.3,74.5,63.07,1,Mode Warteg,20000,3
-MNU_0108,Beras Ketan Putih,362.0,6.7,0.7,79.4,60.46,1,Mode Warteg,19000,3
-MNU_0109,Beras Ketan Putih kukus,163.0,3.0,0.4,35.7,41.19,0,Mode Darurat,9000,-3
-MNU_0110,Beras Ketan Putih tape,172.0,3.0,0.5,37.5,41.81,0,Mode Darurat,10000,-3
-MNU_0111,Beras Ketan Putih tumbuk,361.0,7.4,0.8,78.4,61.72,1,Mode Warteg,20000,3
-MNU_0112,Beras ketan putih tumbuk mentah,361.0,7.4,0.8,78.4,61.72,1,Mode Warteg,20000,3
-MNU_0113,Beras Menir,339.0,7.7,4.4,73.0,61.47,1,Mode Warteg,20000,3
-MNU_0114,Beras menir mentah,362.0,7.7,4.4,73.0,62.45,1,Mode Warteg,20000,3
-MNU_0115,Beras Merah tumbuk,359.0,7.5,0.9,77.6,61.91,1,Mode Warteg,20000,3
-MNU_0116,Beras Parboiled,364.0,6.8,0.6,80.1,60.62,1,Mode Warteg,19000,3
-MNU_0117,Beras Pecah Kulit,335.0,7.4,1.9,76.2,60.91,1,Mode Warteg,19000,3
-MNU_0118,Beras Setengah Giling,363.0,7.6,1.1,78.3,62.15,1,Mode Warteg,20000,3
-MNU_0119,Beras Siger,344.0,1.1,0.2,28.3,44.73,0,Mode Darurat,11000,-3
-MNU_0120,Beras tumbuk mentah,354.0,7.8,0.4,79.9,61.89,1,Mode Warteg,20000,3
-MNU_0121,Beras tumbuk merah mentah,352.0,7.3,0.9,76.2,61.47,1,Mode Warteg,20000,3
-MNU_0122,Betok wadi masakan,145.0,16.3,7.0,4.1,58.38,0,Mode Darurat,9000,-3
-MNU_0123,Bihun,360.0,4.7,0.1,82.1,56.69,1,Mode Warteg,18000,2
-MNU_0124,Bihun Goreng,154.0,3.0,4.5,25.5,39.45,0,Mode Darurat,9000,-3
-MNU_0125,Bihun goreng instan,381.0,6.1,3.9,80.3,60.15,0,Mode Darurat,11000,-3
-MNU_0126,Bihun Jagung mentah,354.0,0.5,0.3,87.4,48.73,1,Mode Warteg,16000,1
-MNU_0127,Bihun mentah,348.0,4.7,0.1,82.1,56.18,1,Mode Warteg,18000,2
-MNU_0128,Biji Jambu Mete,562.0,21.2,49.6,23.6,77.76,2,Mode Sehat / Sultan,30000,6
-MNU_0129,Biji Jambu Mete goreng,629.0,21.5,56.6,19.8,75.82,2,Mode Sehat / Sultan,30000,5
-MNU_0130,Biji nangka/Biji salak,262.0,2.3,5.4,51.1,46.28,1,Mode Warteg,15000,1
-MNU_0131,Bika ambon,199.0,2.1,1.5,44.4,42.38,0,Mode Darurat,10000,-3
-MNU_0132,Bir (4% alkohol),48.0,0.6,0.0,4.4,28.13,0,Mode Darurat,8000,-5
-MNU_0133,Biskuit,458.0,6.9,14.4,75.1,65.45,0,Mode Darurat,12000,-3
-MNU_0134,Bit,42.0,1.6,0.1,9.6,30.23,0,Mode Darurat,8000,-5
-MNU_0135,Biwah segar,51.0,0.3,0.1,12.1,28.78,0,Mode Darurat,8000,-5
-MNU_0136,Bonggol Pisang,43.0,2.6,0.0,11.6,32.21,0,Mode Darurat,8000,-4
-MNU_0137,Bonggol Pisang kering,245.0,3.4,0.0,66.2,49.41,1,Mode Warteg,16000,1
-MNU_0138,Bongkrek (tempe bungkil),119.0,4.4,3.5,18.3,39.33,0,Mode Darurat,9000,-3
-MNU_0139,Botok lamtoro,186.0,11.7,9.7,13.0,53.64,0,Mode Darurat,10000,-3
-MNU_0140,Brem,249.0,3.4,0.4,58.0,48.48,1,Mode Warteg,16000,1
-MNU_0141,Brondong,400.0,4.0,0.7,95.3,55.46,1,Mode Warteg,18000,1
-MNU_0142,Brongkos,141.0,15.3,3.3,12.6,57.67,0,Mode Darurat,9000,-3
-MNU_0143,Buah kelenting segar,110.0,1.4,2.1,21.4,34.36,0,Mode Darurat,9000,-4
-MNU_0144,Buah kom segar,264.0,4.0,1.1,59.6,50.33,1,Mode Warteg,16000,1
-MNU_0145,Buah merah,87.0,2.6,2.7,13.1,34.28,0,Mode Darurat,9000,-4
-MNU_0146,Buah Naga Merah segar,71.0,1.7,3.1,9.1,31.56,0,Mode Darurat,9000,-5
-MNU_0147,Buah Naga Putih segar,56.0,0.8,1.0,10.9,29.67,0,Mode Darurat,8000,-5
-MNU_0148,Buah negri segar,55.0,1.2,0.1,12.2,30.46,0,Mode Darurat,8000,-5
-MNU_0149,Buah Nona,101.0,1.7,0.6,25.2,34.99,0,Mode Darurat,9000,-4
-MNU_0150,Buah rotan segar,78.0,0.6,0.3,18.2,31.24,0,Mode Darurat,9000,-5
-MNU_0151,Buah rukam segar,113.0,0.8,0.3,26.8,34.21,0,Mode Darurat,9000,-4
-MNU_0152,Buah tuppa segar,67.0,0.4,0.2,15.9,30.13,0,Mode Darurat,9000,-5
-MNU_0153,Buaya daging dendeng mentah,365.0,49.6,4.8,30.8,84.12,2,Mode Sehat / Sultan,38000,7
-MNU_0154,Bubur,60.0,1.0,60.0,13.0,15.66,0,Mode Darurat,9000,-8
-MNU_0155,Bubur sagu,167.0,0.2,4.0,33.0,36.33,0,Mode Darurat,9000,-3
-MNU_0156,Bubur tinotuan (Manado),156.0,2.3,0.2,15.6,37.04,0,Mode Darurat,9000,-3
-MNU_0157,Bulgogi masakan,72.0,11.4,4.9,1.4,46.75,0,Mode Darurat,9000,-3
-MNU_0158,Bulung Jajan,212.0,16.9,0.2,47.6,68.02,2,Mode Sehat / Sultan,28000,5
-MNU_0159,Bulung Sangu,237.0,14.7,0.2,56.0,66.54,1,Mode Warteg,21000,4
-MNU_0160,Buncis asam,60.0,5.1,0.5,8.5,36.68,0,Mode Darurat,9000,-3
-MNU_0161,Bunga pepaya segar,45.0,2.6,0.3,8.1,31.83,0,Mode Darurat,8000,-4
-MNU_0162,Bunga turi segar,42.0,2.0,1.1,6.1,30.43,0,Mode Darurat,8000,-5
-MNU_0163,Bungkil Biji Karet,333.0,29.3,3.3,50.0,85.32,2,Mode Sehat / Sultan,34000,8
-MNU_0164,Bungkil Kacang Tanah,336.0,37.4,13.0,30.5,82.85,2,Mode Sehat / Sultan,38000,7
-MNU_0165,Bungkil Kelapa,368.0,23.0,15.0,40.0,83.81,2,Mode Sehat / Sultan,31000,7
-MNU_0166,Buntil,106.0,4.4,6.3,7.9,37.39,0,Mode Darurat,9000,-3
-MNU_0167,Buntil daun talas,141.0,4.4,10.2,8.0,38.89,0,Mode Darurat,9000,-3
-MNU_0168,Buras,125.7,3.3,1.9,23.9,38.53,0,Mode Darurat,9000,-3
-MNU_0169,Burung sarang segar,281.0,37.5,0.3,32.1,80.72,2,Mode Sehat / Sultan,38000,6
-MNU_0170,Cabai merah kering,367.0,15.9,6.2,61.8,74.84,2,Mode Sehat / Sultan,27000,5
-MNU_0171,Cabai rawit segar,120.0,4.7,2.4,19.9,40.09,0,Mode Darurat,9000,-3
-MNU_0172,Cakalang asar (asap papua),155.0,20.1,3.8,10.2,65.95,0,Mode Darurat,9000,-3
-MNU_0173,Cake tape,323.0,4.9,11.5,50.1,53.07,1,Mode Warteg,17000,1
-MNU_0174,Cammetutu,102.0,3.2,6.0,8.7,35.33,0,Mode Darurat,9000,-4
-MNU_0175,Cantel mentah,366.0,11.0,3.3,73.0,68.12,1,Mode Warteg,21000,5
-MNU_0176,Cap cai sayur,97.0,5.8,6.3,4.2,38.85,0,Mode Darurat,9000,-3
-MNU_0177,Cassavastick,460.0,0.8,18.7,17.2,45.43,0,Mode Darurat,12000,-3
-MNU_0178,Cempedak,116.0,3.0,0.4,28.6,38.24,0,Mode Darurat,9000,-3
-MNU_0179,Cengkeh kering,330.0,5.2,8.9,57.4,54.84,1,Mode Warteg,18000,1
-MNU_0180,Centel,332.0,11.0,3.3,73.0,66.68,1,Mode Warteg,21000,4
-MNU_0181,Ceriping getuk singkong,462.0,1.2,20.7,67.7,52.91,0,Mode Darurat,12000,-3
-MNU_0182,Chicken teriyaki masakan,168.0,13.0,9.6,7.5,54.31,0,Mode Darurat,9000,-3
-MNU_0183,Chikiniku masakan,143.0,9.8,1.4,22.8,49.95,0,Mode Darurat,9000,-3
-MNU_0184,Coklat bubuk,311.0,8.0,4.0,48.9,57.57,1,Mode Warteg,19000,2
-MNU_0185,Coklat Manis batang,472.0,2.0,29.8,62.7,51.43,1,Mode Warteg,17000,1
-MNU_0186,Coklat Pahit batang,504.0,5.5,52.9,29.2,46.53,1,Mode Warteg,15000,1
-MNU_0187,Coklat Susu batang,381.0,9.0,35.0,53.6,58.55,1,Mode Warteg,19000,2
-MNU_0188,Combro,210.0,1.6,6.6,35.8,40.86,0,Mode Darurat,10000,-3
-MNU_0189,Corned Beef,241.0,16.0,25.0,0.0,60.42,1,Mode Warteg,19000,3
-MNU_0190,Coto mangkasara kuda masakan,96.0,6.8,5.9,3.8,40.42,0,Mode Darurat,9000,-3
-MNU_0191,Coto mangkasara sapi masakan,84.0,6.0,6.0,1.4,38.26,0,Mode Darurat,9000,-3
-MNU_0192,Cue Selar Kuning,145.0,27.0,2.3,0.0,70.66,2,Mode Sehat / Sultan,33000,5
-MNU_0193,Cumi-cumi goreng,265.0,40.6,10.1,0.0,75.76,2,Mode Sehat / Sultan,38000,5
-MNU_0194,Cumi-cumi segar,75.0,16.1,0.7,0.1,54.53,2,Mode Sehat / Sultan,27000,5
-MNU_0195,Daging Anak Sapi,190.0,19.1,12.0,0.0,64.41,2,Mode Sehat / Sultan,29000,5
-MNU_0196,Daging Asap,191.0,32.0,6.0,0.0,72.62,2,Mode Sehat / Sultan,35000,5
-MNU_0197,Daging Babi Gemuk,457.0,11.6,45.0,0.0,55.67,1,Mode Warteg,18000,1
-MNU_0198,Daging Babi Kurus,376.0,14.1,35.0,0.0,59.69,1,Mode Warteg,19000,2
-MNU_0199,Daging Domba,206.0,17.1,14.8,0.0,61.76,0,Mode Darurat,10000,-3
-MNU_0200,Daging Kambing,154.0,16.6,9.2,0.0,58.71,0,Mode Darurat,9000,-3
-MNU_0201,Daging Kerbau,84.0,18.7,0.5,0.0,59.24,0,Mode Darurat,9000,-3
-MNU_0202,Daging Kuda,118.0,18.1,4.1,0.9,59.8,0,Mode Darurat,9000,-3
-MNU_0203,Daging Sapi,207.0,18.8,14.0,0.0,64.63,2,Mode Sehat / Sultan,29000,5
-MNU_0204,Daun bawang  merah segar,41.0,2.0,0.3,7.8,30.62,0,Mode Darurat,8000,-5
-MNU_0205,Daun bebuas segar,41.0,2.7,1.0,7.3,31.72,0,Mode Darurat,8000,-5
-MNU_0206,Daun belem segar,50.0,4.4,1.4,7.8,35.0,0,Mode Darurat,8000,-4
-MNU_0207,Daun Beluntas,42.0,1.8,0.5,9.4,30.54,0,Mode Darurat,8000,-5
-MNU_0208,Daun Cincau,122.0,6.0,1.0,26.0,43.15,0,Mode Darurat,9000,-3
-MNU_0209,Daun Gandaria,60.0,3.1,0.3,14.0,34.08,0,Mode Darurat,9000,-4
-MNU_0210,Daun gedi besar segar,58.0,2.9,0.7,10.0,33.13,0,Mode Darurat,9000,-4
-MNU_0211,Daun gunda bali segar,50.0,4.6,0.9,7.0,35.23,0,Mode Darurat,8000,-4
-MNU_0212,Daun gunda serang segar,62.0,4.2,0.9,9.2,35.36,0,Mode Darurat,9000,-4
-MNU_0213,Daun Jambu Mete muda,73.0,4.6,0.5,16.2,37.43,0,Mode Darurat,9000,-3
-MNU_0214,Daun jawaw seluang segar,93.0,5.0,1.3,15.3,38.83,0,Mode Darurat,9000,-3
-MNU_0215,Daun Kacang Panjang kukus,40.0,3.7,0.3,8.0,33.43,0,Mode Darurat,8000,-4
-MNU_0216,Daun kasbi/singkong karet segar,92.0,4.0,3.6,10.9,36.53,0,Mode Darurat,9000,-3
-MNU_0217,Daun Katuk,59.0,4.8,1.0,11.0,36.47,0,Mode Darurat,9000,-3
-MNU_0218,Daun katuk rebus,53.0,5.3,0.9,9.1,36.8,0,Mode Darurat,8000,-3
-MNU_0219,Daun katuk segar,59.0,6.4,1.0,9.9,38.99,0,Mode Darurat,9000,-3
-MNU_0220,Daun Kecipir,47.0,5.0,0.5,8.5,35.96,0,Mode Darurat,8000,-4
-MNU_0221,Daun Kedondong,59.0,2.8,0.3,13.4,33.46,0,Mode Darurat,9000,-4
-MNU_0222,Daun Kelor,82.0,6.7,1.7,14.3,41.06,0,Mode Darurat,9000,-3
-MNU_0223,Daun Kelor rebus,61.0,6.1,0.9,10.0,38.59,0,Mode Darurat,9000,-3
-MNU_0224,Daun Kemangi,46.0,4.0,0.5,8.9,34.31,0,Mode Darurat,8000,-4
-MNU_0225,Daun kenikir segar,45.0,3.7,0.5,6.6,33.46,0,Mode Darurat,8000,-4
-MNU_0226,Daun kesum segar,48.0,4.5,0.8,9.1,35.25,0,Mode Darurat,8000,-4
-MNU_0227,Daun kubis segar,51.0,2.5,1.1,8.0,31.9,0,Mode Darurat,8000,-4
-MNU_0228,Daun Labu Siam,60.0,4.0,0.4,4.7,34.34,0,Mode Darurat,9000,-4
-MNU_0229,Daun lamtoro segar,87.0,8.3,1.8,14.4,43.95,0,Mode Darurat,9000,-3
-MNU_0230,Daun leilem segar,76.0,2.8,0.2,15.8,34.5,0,Mode Darurat,9000,-4
-MNU_0231,Daun Leunca,45.0,4.7,0.5,8.1,35.33,0,Mode Darurat,8000,-4
-MNU_0232,Daun Lompong Tales,40.0,3.0,0.8,7.4,32.19,0,Mode Darurat,8000,-4
-MNU_0233,Daun Mangkokan,54.0,3.7,0.3,11.8,34.53,0,Mode Darurat,8000,-4
-MNU_0234,Daun matel ambon segar,71.0,6.8,1.6,11.5,40.38,0,Mode Darurat,9000,-3
-MNU_0235,Daun Melinjo,99.0,5.0,1.3,21.3,39.88,0,Mode Darurat,9000,-3
-MNU_0236,Daun Mengkudu Kukus,63.0,3.8,1.5,11.5,35.04,0,Mode Darurat,9000,-4
-MNU_0237,Daun ndusuk segar,166.0,1.7,0.5,38.8,39.56,0,Mode Darurat,9000,-3
-MNU_0238,Daun pakis longgiho segar,54.0,2.2,3.6,3.1,30.88,0,Mode Darurat,8000,-5
-MNU_0239,Daun pakis wambateu segar,53.0,3.4,1.2,7.2,33.38,0,Mode Darurat,8000,-4
-MNU_0240,Daun pangisegar,104.0,3.9,0.6,17.9,37.81,0,Mode Darurat,9000,-3
-MNU_0241,Daun pare segar,49.0,2.7,1.0,8.4,32.2,0,Mode Darurat,8000,-4
-MNU_0242,Daun pepaya segar,87.0,8.0,2.0,11.9,43.12,0,Mode Darurat,9000,-3
-MNU_0243,Daun Pete Cina,128.0,12.0,6.5,12.4,51.59,0,Mode Darurat,9000,-3
-MNU_0244,Daun salam  bubuk,301.0,14.2,10.9,49.0,67.49,1,Mode Warteg,21000,4
-MNU_0245,Daun selasih segar,62.0,4.0,0.5,10.5,35.2,0,Mode Darurat,9000,-4
-MNU_0246,Daun Semanggi,45.0,4.4,8.0,0.5,33.81,0,Mode Darurat,8000,-4
-MNU_0247,Daun semanggi segar,45.0,4.4,0.5,8.5,34.88,0,Mode Darurat,8000,-4
-MNU_0248,Daun simpur segar,53.0,3.2,2.5,7.6,33.1,0,Mode Darurat,8000,-4
-MNU_0249,Daun singkil segar,68.0,2.0,1.0,15.2,32.75,0,Mode Darurat,9000,-4
-MNU_0250,Daun Singkong,73.0,6.8,1.2,13.0,40.67,0,Mode Darurat,9000,-3
-MNU_0251,Daun singkong ambon segar,144.0,12.7,1.2,25.2,55.15,0,Mode Darurat,9000,-3
-MNU_0252,Daun singkong ampenan segar,50.0,6.2,1.1,7.1,37.91,0,Mode Darurat,8000,-3
-MNU_0253,Daun singkong kopang segar,74.0,6.3,0.7,10.7,39.57,0,Mode Darurat,9000,-3
-MNU_0254,Daun Singkong lodeh,55.0,4.0,0.5,8.5,34.64,0,Mode Darurat,8000,-4
-MNU_0255,Daun singkong segar,50.0,6.2,1.1,7.1,37.91,0,Mode Darurat,8000,-3
-MNU_0256,Daun talas segar,59.0,3.0,0.4,13.5,33.81,0,Mode Darurat,9000,-4
-MNU_0257,Daun Tales,71.0,4.1,2.1,12.3,35.99,0,Mode Darurat,9000,-4
-MNU_0258,Daun tespong segar,70.0,2.9,0.3,13.9,34.16,0,Mode Darurat,9000,-4
-MNU_0259,Daun Ubi Jalar,47.0,2.8,0.4,10.4,32.55,0,Mode Darurat,8000,-4
-MNU_0260,Daun Ubi Jalar kukus,56.0,3.1,0.3,13.0,33.78,0,Mode Darurat,8000,-4
-MNU_0261,Daun ubi kuning segar,62.0,3.7,0.3,11.1,34.78,0,Mode Darurat,9000,-4
-MNU_0262,Daun ubi merah kukus,56.0,3.1,0.3,13.0,33.78,0,Mode Darurat,8000,-4
-MNU_0263,Daun ubi merah segar,48.0,3.0,0.3,10.8,32.98,0,Mode Darurat,8000,-4
-MNU_0264,Daun ubi putih segar,46.0,2.8,0.2,8.2,32.22,0,Mode Darurat,8000,-4
-MNU_0265,Daun ubi tinta segar,55.0,1.7,0.1,11.9,31.26,0,Mode Darurat,8000,-5
-MNU_0266,Deblo,260.0,2.0,15.0,53.0,45.95,0,Mode Darurat,10000,-3
-MNU_0267,Dendeng belut goreng,382.0,55.7,14.1,8.0,81.8,2,Mode Sehat / Sultan,38000,7
-MNU_0268,Dendeng Daging Sapi,433.0,55.0,9.0,0.0,82.9,2,Mode Sehat / Sultan,38000,7
-MNU_0269,Dendeng mujahir goreng,598.0,74.3,26.9,9.2,89.52,2,Mode Sehat / Sultan,38000,9
-MNU_0270,Dideh darah ayam,77.0,13.8,1.9,0.7,50.87,2,Mode Sehat / Sultan,26000,5
-MNU_0271,Dideh darah sapi,104.0,21.9,1.1,0.0,65.42,2,Mode Sehat / Sultan,30000,5
-MNU_0272,Djibokum masakan,248.0,10.0,2.3,40.9,57.16,1,Mode Warteg,18000,2
-MNU_0273,Dodol,395.0,3.0,5.7,81.2,55.46,1,Mode Warteg,18000,1
-MNU_0274,Dodol bali,298.0,3.7,2.1,65.9,52.12,1,Mode Warteg,17000,1
-MNU_0275,Dodol banjarmasin,368.0,2.6,8.6,70.0,53.81,1,Mode Warteg,17000,1
-MNU_0276,Dodol galamai,348.0,0.4,3.8,76.1,49.81,1,Mode Warteg,16000,1
-MNU_0277,Dodol kedondong,331.0,1.9,7.6,63.8,50.24,1,Mode Warteg,16000,1
-MNU_0278,Dodol manado,373.0,4.3,16.5,51.9,52.19,1,Mode Warteg,17000,1
-MNU_0279,Domba daging gemuk segar,317.0,15.7,27.7,0.0,62.26,1,Mode Warteg,20000,3
-MNU_0280,Domba daging kurus  segar,202.0,17.1,14.8,0.0,61.59,0,Mode Darurat,10000,-3
-MNU_0281,Domba ginjal segar,100.0,16.6,3.3,1.0,56.55,0,Mode Darurat,9000,-3
-MNU_0282,Duku,63.0,1.0,0.2,16.1,30.99,0,Mode Darurat,9000,-5
-MNU_0283,Durian,134.0,2.5,3.0,28.0,38.09,0,Mode Darurat,9000,-3
-MNU_0284,Duwet segar,80.0,0.5,0.6,18.2,31.16,0,Mode Darurat,9000,-5
-MNU_0285,Embacang,98.0,1.4,0.2,25.4,34.39,0,Mode Darurat,9000,-4
-MNU_0286,Empal (daging) Goreng masakan,248.0,36.2,6.9,10.1,76.39,2,Mode Sehat / Sultan,38000,5
-MNU_0287,Empal Goreng,590.0,18.5,57.0,0.0,68.86,2,Mode Sehat / Sultan,28000,5
-MNU_0288,Emping (kerupuk melinjo),345.0,12.0,1.5,71.5,68.7,1,Mode Warteg,22000,5
-MNU_0289,Emping beras,403.0,10.6,2.2,85.3,67.92,1,Mode Warteg,21000,4
-MNU_0290,Emping komak,355.0,17.8,4.6,60.7,77.35,2,Mode Sehat / Sultan,28000,6
-MNU_0291,Encung asam segar,122.0,3.5,4.5,17.5,37.85,0,Mode Darurat,9000,-3
-MNU_0292,Enting-enting gepuk hello kity,538.0,13.6,30.3,52.6,74.31,1,Mode Warteg,22000,5
-MNU_0293,Enting-enting gepuk kacang tanah,524.0,13.3,29.2,52.0,73.49,1,Mode Warteg,22000,5
-MNU_0294,Enting-enting wijen,565.0,18.2,38.4,36.8,78.34,2,Mode Sehat / Sultan,28000,6
-MNU_0295,Erbis,70.0,0.6,0.0,18.9,31.0,0,Mode Darurat,9000,-5
-MNU_0296,Es krim,210.0,4.0,12.5,20.6,42.84,0,Mode Darurat,10000,-3
-MNU_0297,Es Krim (Coconut milk),156.7,3.0,1.7,32.7,40.52,0,Mode Darurat,9000,-3
-MNU_0298,Es Mambo,152.0,0.0,0.0,37.6,35.97,0,Mode Darurat,9000,-4
-MNU_0299,Es Sirup,44.8,0.0,0.0,11.3,27.91,0,Mode Darurat,8000,-5
-MNU_0300,Fillet o-fish,270.0,12.3,15.9,19.3,59.05,1,Mode Warteg,19000,2
-MNU_0301,Gadeng/Gadung kering,322.0,2.4,0.6,76.6,51.97,1,Mode Warteg,17000,1
-MNU_0302,Gado-gado,137.0,6.1,3.2,21.0,43.29,0,Mode Darurat,9000,-3
-MNU_0303,Gadung kukus,88.0,0.8,0.3,20.9,32.36,0,Mode Darurat,9000,-4
-MNU_0304,Gadung mentah,101.0,2.1,0.2,23.2,35.39,0,Mode Darurat,9000,-4
-MNU_0305,Gadung ubi kukus,88.0,0.6,0.3,20.9,32.03,0,Mode Darurat,9000,-4
-MNU_0306,Gadung ubi segar,100.0,0.9,0.3,23.5,33.38,0,Mode Darurat,9000,-4
-MNU_0307,Gandaria,68.0,0.7,0.1,18.0,30.96,0,Mode Darurat,9000,-5
-MNU_0308,Ganyong kukus,100.0,0.8,0.2,23.8,33.26,0,Mode Darurat,9000,-4
-MNU_0309,Ganyong mentah,95.0,1.0,0.1,22.6,33.22,0,Mode Darurat,9000,-4
-MNU_0310,Ganyong rebus,100.0,0.8,0.2,23.8,33.26,0,Mode Darurat,9000,-4
-MNU_0311,Ganyong segar,77.0,0.6,0.2,18.4,31.23,0,Mode Darurat,9000,-5
-MNU_0312,Gaplek,338.0,1.5,0.7,81.3,50.52,1,Mode Warteg,17000,1
-MNU_0313,Gatep segar,191.0,4.5,1.5,39.7,45.41,0,Mode Darurat,10000,-3
-MNU_0314,Gatot,347.0,1.3,0.7,83.8,50.24,1,Mode Warteg,16000,1
-MNU_0315,Geblek,195.0,0.4,1.7,44.4,39.37,0,Mode Darurat,10000,-3
-MNU_0316,Gelatine,389.0,0.0,0.0,91.0,48.9,1,Mode Warteg,16000,1
-MNU_0317,Gembili,95.0,1.5,0.1,22.4,34.02,0,Mode Darurat,9000,-4
-MNU_0318,Gembili ubi segar,131.0,1.1,0.2,31.3,36.07,0,Mode Darurat,9000,-4
-MNU_0319,Gemblong,274.0,1.7,5.4,55.5,46.38,1,Mode Warteg,15000,1
-MNU_0320,Gendar goreng,407.0,6.4,28.2,32.0,52.43,1,Mode Warteg,17000,1
-MNU_0321,Geplak,350.0,1.4,14.4,53.6,48.85,1,Mode Warteg,16000,1
-MNU_0322,Geplak jahe,462.0,3.1,24.4,57.7,53.95,1,Mode Warteg,18000,1
-MNU_0323,Gete kuah asam masakan,75.0,8.2,2.0,6.0,42.15,0,Mode Darurat,9000,-3
-MNU_0324,Getuk goreng,360.0,1.3,6.4,74.3,51.87,1,Mode Warteg,17000,1
-MNU_0325,Getuk Lindri,171.4,4.0,4.0,32.0,42.72,0,Mode Darurat,10000,-3
-MNU_0326,Getuk pisang,144.0,1.1,0.4,34.1,37.0,0,Mode Darurat,9000,-3
-MNU_0327,Getuk singkong,204.0,0.5,1.4,47.4,40.32,0,Mode Darurat,10000,-3
-MNU_0328,Ginjal Babi,114.0,16.3,4.6,0.8,56.62,0,Mode Darurat,9000,-3
-MNU_0329,Ginjal Domba,105.0,16.6,3.3,1.0,56.76,0,Mode Darurat,9000,-3
-MNU_0330,Ginjal Sapi,141.0,15.0,8.1,0.9,55.61,2,Mode Sehat / Sultan,27000,5
-MNU_0331,Gudeg,53.0,1.6,1.6,8.8,30.59,0,Mode Darurat,8000,-5
-MNU_0332,Gudeg sayur,160.0,3.3,9.2,16.0,38.93,0,Mode Darurat,9000,-3
-MNU_0333,Gula Aren,368.0,0.0,0.0,95.0,47.47,1,Mode Warteg,16000,1
-MNU_0334,Gula Kelapa,386.0,3.0,10.0,76.0,55.77,1,Mode Warteg,18000,1
-MNU_0335,Gula Merah Tebu belum dimurnikan,356.0,0.4,0.5,90.6,48.22,1,Mode Warteg,16000,1
-MNU_0336,Gula putih,394.0,0.0,0.0,94.0,48.71,1,Mode Warteg,16000,1
-MNU_0337,Gulai asam keueung masakan,52.0,10.0,0.5,1.8,43.62,0,Mode Darurat,8000,-3
-MNU_0338,Gulai ikan masakan,106.0,16.5,3.3,2.5,56.84,2,Mode Sehat / Sultan,27000,5
-MNU_0339,Gulai ikan paya masakan,148.0,10.0,9.8,5.0,48.12,0,Mode Darurat,9000,-3
-MNU_0340,Gulai kambing,126.0,4.2,9.4,6.2,37.68,0,Mode Darurat,9000,-3
-MNU_0341,Gulai keumamah masakan,110.0,5.9,8.2,3.2,39.44,0,Mode Darurat,9000,-3
-MNU_0342,Gulai pakis,143.0,4.0,11.4,6.0,38.04,0,Mode Darurat,9000,-3
-MNU_0343,Gulai pliek,176.0,7.3,14.9,3.2,44.57,0,Mode Darurat,10000,-3
-MNU_0344,Gulai tiram masakan,132.0,9.0,7.2,7.8,46.15,0,Mode Darurat,9000,-3
-MNU_0345,Gurame asem manis masakan,192.0,12.7,10.1,12.7,55.52,2,Mode Sehat / Sultan,25000,5
-MNU_0346,Gurandil,218.0,0.5,2.5,48.5,41.06,0,Mode Darurat,10000,-3
-MNU_0347,Ham,389.0,16.9,35.0,0.3,64.95,1,Mode Warteg,21000,4
-MNU_0348,Hangop,65.0,10.0,1.0,3.5,44.4,0,Mode Darurat,9000,-3
-MNU_0349,Hati Babi,134.0,19.7,4.8,1.7,63.26,0,Mode Darurat,9000,-3
-MNU_0350,Hati Sapi,136.0,19.7,3.2,6.0,63.91,2,Mode Sehat / Sultan,29000,5
-MNU_0351,Havermout,390.0,14.2,7.4,68.2,73.84,1,Mode Warteg,22000,5
-MNU_0352,Hofa/Ubi hutan segar,127.0,1.2,0.5,29.5,35.83,0,Mode Darurat,9000,-4
-MNU_0353,Ikan asar merah masakan,146.0,17.7,5.9,5.6,60.95,2,Mode Sehat / Sultan,28000,5
-MNU_0354,Ikan Asin bilis goreng,380.0,33.6,27.5,0.0,78.84,2,Mode Sehat / Sultan,36000,6
-MNU_0355,Ikan Asin gabus goreng,456.0,46.5,24.4,0.0,83.09,2,Mode Sehat / Sultan,38000,7
-MNU_0356,Ikan Asin japuh goreng,348.0,18.7,29.5,0.0,67.98,2,Mode Sehat / Sultan,28000,5
-MNU_0357,Ikan Asin kering,193.0,42.0,1.5,0.0,72.7,2,Mode Sehat / Sultan,38000,5
-MNU_0358,Ikan Asin pari goreng,430.0,58.2,23.6,0.0,82.25,2,Mode Sehat / Sultan,38000,7
-MNU_0359,Ikan Asin pepetek goreng,652.0,40.4,54.3,0.0,77.13,2,Mode Sehat / Sultan,38000,6
-MNU_0360,Ikan Asin sirinding goreng,319.0,6.9,31.7,0.0,44.11,0,Mode Darurat,11000,-3
-MNU_0361,Ikan Asin teri goreng,430.0,33.4,32.4,0.0,79.34,2,Mode Sehat / Sultan,36000,6
-MNU_0362,Ikan Bader (Tawes),198.0,19.0,13.0,0.0,64.58,2,Mode Sehat / Sultan,29000,5
-MNU_0363,Ikan balong segar,107.0,16.5,3.9,1.5,56.75,2,Mode Sehat / Sultan,27000,5
-MNU_0364,Ikan bambangan segar,112.0,20.0,1.3,3.7,63.09,2,Mode Sehat / Sultan,29000,5
-MNU_0365,Ikan Bandeng,129.0,20.0,4.8,0.0,63.32,2,Mode Sehat / Sultan,29000,5
-MNU_0366,Ikan bandeng presto masakan,296.0,17.1,20.3,11.3,67.09,2,Mode Sehat / Sultan,28000,5
-MNU_0367,Ikan banjar segar,111.0,19.4,0.9,4.8,62.19,2,Mode Sehat / Sultan,29000,5
-MNU_0368,Ikan baronang segar,78.0,14.5,0.6,3.7,52.48,2,Mode Sehat / Sultan,26000,5
-MNU_0369,Ikan baung bakar,144.0,17.8,5.8,5.2,60.98,2,Mode Sehat / Sultan,28000,5
-MNU_0370,Ikan baung segar,123.0,15.1,5.5,3.3,55.33,2,Mode Sehat / Sultan,27000,5
-MNU_0371,Ikan Bawal,96.0,19.0,1.7,0.0,60.25,2,Mode Sehat / Sultan,29000,5
-MNU_0372,Ikan Bekasang,138.0,14.0,0.7,7.4,54.69,2,Mode Sehat / Sultan,26000,5
-MNU_0373,Ikan Belida bakar,128.0,18.0,3.0,7.2,60.9,2,Mode Sehat / Sultan,28000,5
-MNU_0374,Ikan Belida segar,80.0,14.7,1.4,2.2,52.69,2,Mode Sehat / Sultan,26000,5
-MNU_0375,Ikan Belut Segar goreng,417.0,25.9,19.4,32.0,86.49,2,Mode Sehat / Sultan,32000,8
-MNU_0376,Ikan Belut Segar mentah,82.0,6.7,1.0,10.9,40.61,0,Mode Darurat,9000,-3
-MNU_0377,Ikan Beunteur,66.0,14.0,0.0,0.0,50.64,2,Mode Sehat / Sultan,26000,5
-MNU_0378,Ikan biawan segar,90.0,14.9,2.5,2.1,53.44,2,Mode Sehat / Sultan,27000,5
-MNU_0379,Ikan bili segar,88.0,14.2,0.7,6.2,52.73,2,Mode Sehat / Sultan,26000,5
-MNU_0380,Ikan bubara segar,100.0,14.7,2.4,4.9,53.9,2,Mode Sehat / Sultan,26000,5
-MNU_0381,Ikan bulan-bulan segar,134.0,25.5,1.3,5.0,70.86,2,Mode Sehat / Sultan,32000,5
-MNU_0382,Ikan cakalang asap mentah,204.0,34.2,5.6,1.9,73.42,2,Mode Sehat / Sultan,37000,5
-MNU_0383,Ikan cakalang asin mentah,198.0,36.5,2.2,5.5,73.65,2,Mode Sehat / Sultan,38000,5
-MNU_0384,Ikan cakalang hati segar,120.0,11.3,3.9,10.0,49.77,0,Mode Darurat,9000,-3
-MNU_0385,Ikan cakalang jantung segar,116.0,11.2,1.2,10.2,49.46,0,Mode Darurat,9000,-3
-MNU_0386,Ikan cakalang perut segar,86.0,10.2,1.1,8.7,46.32,0,Mode Darurat,9000,-3
-MNU_0387,Ikan cakalang segar,107.0,19.6,0.7,5.5,62.45,2,Mode Sehat / Sultan,29000,5
-MNU_0388,Ikan calo/ peda mentah,81.0,11.4,1.9,3.8,47.45,0,Mode Darurat,9000,-3
-MNU_0389,Ikan daun segar,101.0,11.5,4.1,4.6,48.57,0,Mode Darurat,9000,-3
-MNU_0390,Ikan Ekor Kuning,109.0,17.0,4.0,0.0,57.47,2,Mode Sehat / Sultan,28000,5
-MNU_0391,Ikan Gabus asap mentah,261.0,38.1,2.3,21.9,78.51,2,Mode Sehat / Sultan,38000,6
-MNU_0392,Ikan Gabus kering,292.0,58.0,4.0,0.0,76.91,2,Mode Sehat / Sultan,38000,5
-MNU_0393,Ikan Gabus segar,74.0,25.2,1.7,0.0,67.64,2,Mode Sehat / Sultan,32000,5
-MNU_0394,Ikan gete goreng,267.0,23.1,19.4,0.2,74.37,2,Mode Sehat / Sultan,31000,5
-MNU_0395,Ikan hitam segar,101.0,10.3,3.7,6.7,46.85,0,Mode Darurat,9000,-3
-MNU_0396,Ikan hiu kering,298.0,46.3,3.6,20.2,79.86,2,Mode Sehat / Sultan,38000,6
-MNU_0397,Ikan hiu segar,57.0,10.7,0.3,2.2,45.05,0,Mode Darurat,9000,-3
-MNU_0398,Ikan kacangan segar,77.0,15.6,0.9,1.6,53.99,2,Mode Sehat / Sultan,27000,5
-MNU_0399,Ikan kakap segar,92.0,20.0,0.7,0.0,61.74,2,Mode Sehat / Sultan,29000,5
-MNU_0400,Ikan kakatua segar,82.0,11.4,1.2,6.4,47.84,0,Mode Darurat,9000,-3
-MNU_0401,Ikan kapar segar,132.0,17.0,6.7,0.8,58.55,2,Mode Sehat / Sultan,28000,5
-MNU_0402,Ikan katombo asin,162.0,31.7,2.8,0.3,71.42,2,Mode Sehat / Sultan,35000,5
-MNU_0403,Ikan kawalinya segar,110.0,12.6,4.2,5.4,50.89,2,Mode Sehat / Sultan,25000,5
-MNU_0404,Ikan kayu kering,302.0,70.7,1.9,0.4,77.39,2,Mode Sehat / Sultan,38000,6
-MNU_0405,Ikan Kembung,103.0,22.0,1.0,0.0,65.54,2,Mode Sehat / Sultan,30000,5
-MNU_0406,Ikan kima segar,70.0,10.8,0.7,5.2,46.17,0,Mode Darurat,9000,-3
-MNU_0407,Ikan Lais bakar,147.0,17.5,6.5,5.4,60.63,2,Mode Sehat / Sultan,28000,5
-MNU_0408,Ikan Layang,109.0,22.0,1.7,0.0,65.8,2,Mode Sehat / Sultan,30000,5
-MNU_0409,Ikan layur segar,82.0,18.0,1.0,0.4,58.04,2,Mode Sehat / Sultan,28000,5
-MNU_0410,Ikan lehoma segar,90.0,20.4,0.9,0.0,62.33,2,Mode Sehat / Sultan,29000,5
-MNU_0411,Ikan Lele goreng,252.0,19.9,19.1,0.0,68.38,2,Mode Sehat / Sultan,29000,5
-MNU_0412,Ikan Lemuru,112.0,20.0,3.0,0.0,62.59,2,Mode Sehat / Sultan,29000,5
-MNU_0413,Ikan lidah segar,104.0,15.6,3.2,2.0,55.19,2,Mode Sehat / Sultan,27000,5
-MNU_0414,Ikan lomak asin mentah,258.0,40.3,2.3,18.9,77.99,2,Mode Sehat / Sultan,38000,6
-MNU_0415,Ikan malalugis segar,99.0,20.6,1.4,0.9,63.16,2,Mode Sehat / Sultan,29000,5
-MNU_0416,Ikan Mas,86.0,16.0,2.0,0.0,54.82,2,Mode Sehat / Sultan,27000,5
-MNU_0417,Ikan Mas goreng,188.0,19.3,12.2,0.0,64.66,2,Mode Sehat / Sultan,29000,5
-MNU_0418,Ikan Mas pepes,209.0,15.2,11.3,11.8,60.29,2,Mode Sehat / Sultan,27000,5
-MNU_0419,Ikan mayong segar,97.0,17.9,2.0,0.4,58.51,2,Mode Sehat / Sultan,28000,5
-MNU_0420,Ikan Mujair dendeng goreng,598.0,74.3,26.9,9.2,89.52,2,Mode Sehat / Sultan,38000,9
-MNU_0421,Ikan Mujair dendeng mentah,582.0,68.3,15.2,37.2,94.19,2,Mode Sehat / Sultan,38000,10
-MNU_0422,Ikan Mujair goreng,416.0,46.9,23.9,0.0,81.55,2,Mode Sehat / Sultan,38000,7
-MNU_0423,Ikan Mujair pepes,121.0,21.7,2.8,0.8,65.92,2,Mode Sehat / Sultan,30000,5
-MNU_0424,Ikan Mujair segar,89.0,18.7,1.0,0.0,59.45,2,Mode Sehat / Sultan,28000,5
-MNU_0425,Ikan nasu metti segar,154.0,16.8,5.0,10.5,60.45,2,Mode Sehat / Sultan,27000,5
-MNU_0426,Ikan oci kembung segar,125.0,21.3,3.4,2.2,65.61,2,Mode Sehat / Sultan,30000,5
-MNU_0427,Ikan Papuyu bakar,152.0,17.6,6.1,6.7,61.19,2,Mode Sehat / Sultan,28000,5
-MNU_0428,Ikan papuyu/ betok segar,120.0,14.3,4.9,4.6,54.05,2,Mode Sehat / Sultan,26000,5
-MNU_0429,Ikan Patin bakar,144.0,17.5,6.3,4.3,60.36,2,Mode Sehat / Sultan,28000,5
-MNU_0430,Ikan Patin segar,132.0,17.0,6.6,1.1,58.59,2,Mode Sehat / Sultan,28000,5
-MNU_0431,Ikan peda banjar mentah,156.0,28.0,4.0,2.0,71.4,2,Mode Sehat / Sultan,33000,5
-MNU_0432,Ikan Pepetek,176.0,32.0,4.4,0.0,71.98,2,Mode Sehat / Sultan,35000,5
-MNU_0433,Ikan Pindang banjar mentah,157.0,28.0,4.2,1.8,71.41,2,Mode Sehat / Sultan,33000,5
-MNU_0434,Ikan Pindang benggol mentah,170.0,31.0,4.2,0.0,71.72,2,Mode Sehat / Sultan,35000,5
-MNU_0435,Ikan Pindang layang mentah,153.0,30.0,2.8,0.0,71.0,2,Mode Sehat / Sultan,34000,5
-MNU_0436,Ikan Pindang selar mentah,142.0,27.0,3.0,0.0,70.53,2,Mode Sehat / Sultan,33000,5
-MNU_0437,Ikan sale lais mentah,415.0,61.3,17.6,2.9,82.52,2,Mode Sehat / Sultan,38000,7
-MNU_0438,Ikan Sale segar,534.0,40.2,39.3,4.9,82.14,2,Mode Sehat / Sultan,38000,7
-MNU_0439,Ikan saluang kering mentah,284.0,34.1,9.9,14.6,78.52,2,Mode Sehat / Sultan,36000,6
-MNU_0440,Ikan saluang segar,113.0,13.9,4.9,3.4,52.92,2,Mode Sehat / Sultan,26000,5
-MNU_0441,Ikan sanggang masakan,240.0,21.7,7.7,20.7,73.63,2,Mode Sehat / Sultan,30000,5
-MNU_0442,Ikan sarden segar,109.0,19.9,1.8,3.4,62.75,2,Mode Sehat / Sultan,29000,5
-MNU_0443,Ikan Segar,113.0,17.0,4.5,0.0,57.64,2,Mode Sehat / Sultan,28000,5
-MNU_0444,Ikan Selar kering,194.0,38.0,3.5,0.0,72.75,2,Mode Sehat / Sultan,38000,5
-MNU_0445,Ikan selar kuning cue mentah,138.0,27.0,3.3,0.0,70.36,2,Mode Sehat / Sultan,33000,5
-MNU_0446,Ikan selar segar,100.0,18.8,2.2,0.0,60.08,2,Mode Sehat / Sultan,29000,5
-MNU_0447,Ikan Sepat kering,289.0,38.0,14.0,0.0,76.78,2,Mode Sehat / Sultan,38000,5
-MNU_0448,Ikan sepat segar,84.0,15.2,0.6,4.7,54.03,2,Mode Sehat / Sultan,27000,5
-MNU_0449,Ikan sidat segar,81.0,11.4,1.9,3.8,47.45,0,Mode Darurat,9000,-3
-MNU_0450,Ikan sunu asin mentah,199.0,34.1,3.8,7.1,73.9,2,Mode Sehat / Sultan,36000,5
-MNU_0451,Ikan sunu segar,111.0,13.3,3.4,6.7,52.28,2,Mode Sehat / Sultan,26000,5
-MNU_0452,Ikan tahuman segar,88.0,15.9,0.9,4.1,55.29,2,Mode Sehat / Sultan,27000,5
-MNU_0453,Ikan tarmon segar,96.0,19.5,1.1,2.0,61.35,2,Mode Sehat / Sultan,29000,5
-MNU_0454,Ikan telan segar,95.0,15.8,0.7,6.5,55.74,2,Mode Sehat / Sultan,27000,5
-MNU_0455,Ikan telur asin mentah,358.0,20.7,26.4,9.4,74.02,2,Mode Sehat / Sultan,30000,5
-MNU_0456,Ikan Tembang,204.0,16.0,15.0,0.0,59.84,2,Mode Sehat / Sultan,27000,5
-MNU_0457,Ikan tempahas segar,101.0,15.1,4.1,1.0,54.09,2,Mode Sehat / Sultan,27000,5
-MNU_0458,Ikan tepung mentah,316.0,60.1,6.5,22.4,80.92,2,Mode Sehat / Sultan,38000,6
-MNU_0459,Ikan terbang segar,98.0,19.6,1.7,1.0,61.47,2,Mode Sehat / Sultan,29000,5
-MNU_0460,Ikan Teri bubuk,277.0,60.0,2.3,1.8,76.51,2,Mode Sehat / Sultan,38000,5
-MNU_0461,Ikan Teri kering,170.0,33.4,3.0,0.0,71.72,2,Mode Sehat / Sultan,36000,5
-MNU_0462,Ikan Teri Kering tawar,331.0,68.7,4.2,0.0,78.57,2,Mode Sehat / Sultan,38000,6
-MNU_0463,Ikan Teri Nasi kering,144.0,32.5,0.6,0.0,70.62,2,Mode Sehat / Sultan,36000,5
-MNU_0464,Ikan teri segar,74.0,10.3,1.4,4.1,45.36,0,Mode Darurat,9000,-3
-MNU_0465,Ikan Teri tepung,347.0,48.8,6.4,19.6,81.86,2,Mode Sehat / Sultan,38000,7
-MNU_0466,Ikan titang segar,82.0,17.4,0.4,2.3,57.29,2,Mode Sehat / Sultan,28000,5
-MNU_0467,Ikan tongkol segar,100.0,13.7,1.5,8.0,52.65,2,Mode Sehat / Sultan,26000,5
-MNU_0468,Ikan turi segar,96.0,19.2,2.0,0.2,60.61,2,Mode Sehat / Sultan,29000,5
-MNU_0469,Intip goreng,474.0,7.6,21.6,62.3,63.37,1,Mode Warteg,20000,3
-MNU_0470,Itik alabio daging dendeng mentah,496.0,30.3,33.5,18.4,84.24,2,Mode Sehat / Sultan,35000,7
-MNU_0471,Jagung grontol,156.0,2.7,1.3,33.3,40.07,0,Mode Darurat,9000,-3
-MNU_0472,Jagung Kuning giling,361.0,8.7,4.5,72.4,64.0,1,Mode Warteg,20000,4
-MNU_0473,Jagung Kuning muda,129.0,4.1,1.3,30.3,40.86,0,Mode Darurat,9000,-3
-MNU_0474,Jagung Kuning pipil baru,307.0,7.9,3.4,63.6,59.19,1,Mode Warteg,19000,2
-MNU_0475,Jagung kuning pipil kering mentah,366.0,9.8,7.3,69.1,65.6,1,Mode Warteg,21000,4
-MNU_0476,Jagung Kuning pipil lama,355.0,9.2,3.9,73.7,64.75,1,Mode Warteg,21000,4
-MNU_0477,Jagung kuning pipil rebus,154.0,3.8,3.5,28.4,41.16,0,Mode Darurat,9000,-3
-MNU_0478,Jagung Kuning segar,140.0,4.7,1.3,33.1,42.7,0,Mode Darurat,9000,-3
-MNU_0479,Jagung kuning tepung,355.0,9.2,3.9,73.7,64.75,1,Mode Warteg,21000,4
-MNU_0480,Jagung muda kuning mentah,147.0,5.1,0.7,31.5,43.45,0,Mode Darurat,9000,-3
-MNU_0481,Jagung muda rebus,142.0,5.0,0.7,30.3,42.91,0,Mode Darurat,9000,-3
-MNU_0482,Jagung pipil var. harapan kering,367.0,6.2,5.1,76.2,60.27,1,Mode Warteg,19000,3
-MNU_0483,Jagung pipil var. metro kering,368.0,5.5,4.6,78.0,58.91,1,Mode Warteg,19000,2
-MNU_0484,Jagung Putih giling,361.0,8.7,4.5,72.4,64.0,1,Mode Warteg,20000,4
-MNU_0485,Jagung Putih muda,129.0,4.1,1.3,30.3,40.86,0,Mode Darurat,9000,-3
-MNU_0486,Jagung Putih pipil baru,307.0,7.9,3.4,63.6,59.19,1,Mode Warteg,19000,2
-MNU_0487,Jagung Putih pipil lama,355.0,9.2,3.9,73.7,64.75,1,Mode Warteg,21000,4
-MNU_0488,Jagung Putih segar,140.0,4.7,1.3,33.1,42.7,0,Mode Darurat,9000,-3
-MNU_0489,Jagung Rebus,175.0,1.8,1.8,35.0,39.6,0,Mode Darurat,10000,-3
-MNU_0490,Jagung Sayur (tumis),148.9,10.4,10.4,20.1,50.84,0,Mode Darurat,9000,-3
-MNU_0491,Jagung titi,374.0,9.4,2.2,79.1,65.52,1,Mode Warteg,21000,4
-MNU_0492,Jahe,51.0,1.5,1.0,10.1,30.51,0,Mode Darurat,8000,-5
-MNU_0493,Jali,289.0,11.0,4.0,61.0,63.25,1,Mode Warteg,20000,3
-MNU_0494,Jam selai,239.0,0.5,0.6,64.5,44.09,0,Mode Darurat,10000,-3
-MNU_0495,Jambal goreng,286.0,48.5,9.2,2.3,76.96,2,Mode Sehat / Sultan,38000,5
-MNU_0496,Jambu Air,46.0,0.6,0.0,11.8,29.03,0,Mode Darurat,8000,-5
-MNU_0497,Jambu Biji,49.0,0.9,0.3,12.2,29.71,0,Mode Darurat,8000,-5
-MNU_0498,Jambu biji putih tidak berbiji,61.0,0.9,0.3,15.4,30.65,0,Mode Darurat,9000,-5
-MNU_0499,Jambu Bol,56.0,0.6,0.3,14.2,29.77,0,Mode Darurat,8000,-5
-MNU_0500,Jambu Monyet buah,64.0,0.7,0.6,15.8,30.49,0,Mode Darurat,9000,-5
-MNU_0501,Jampang huma mentah,350.0,6.2,1.4,78.2,59.28,1,Mode Warteg,19000,2
-MNU_0502,Jamur Coklat (kulat siau),45.0,2.5,3.9,0.0,30.58,0,Mode Darurat,8000,-5
-MNU_0503,Jamur encik,296.0,9.4,1.1,62.0,61.01,1,Mode Warteg,19000,3
-MNU_0504,Jamur kuping kering,294.0,16.0,0.9,64.6,72.28,2,Mode Sehat / Sultan,27000,5
-MNU_0505,Jamur Putih (kulat putih),48.0,2.8,4.1,2.9,31.59,0,Mode Darurat,8000,-5
-MNU_0506,Jamur sagu,48.0,1.9,3.2,2.8,30.08,0,Mode Darurat,8000,-5
-MNU_0507,Jangang bintatoeng masakan,107.0,5.3,2.2,16.5,40.08,0,Mode Darurat,9000,-3
-MNU_0508,Japilus,500.0,1.2,25.1,67.3,53.45,1,Mode Warteg,17000,1
-MNU_0509,Jaruk Tigarun,48.0,2.5,4.2,0.0,30.71,0,Mode Darurat,8000,-5
-MNU_0510,Jawawut,334.0,9.7,3.5,73.4,64.65,1,Mode Warteg,21000,4
-MNU_0511,Jenang,381.7,9.5,9.5,65.8,65.33,1,Mode Warteg,21000,4
-MNU_0512,Jengkol segar,192.0,5.4,0.3,40.7,47.09,0,Mode Darurat,10000,-3
-MNU_0513,Jeruk Bali,48.0,0.6,0.2,12.4,29.19,0,Mode Darurat,8000,-5
-MNU_0514,Jeruk banjar segar,61.0,0.8,0.2,14.1,30.31,0,Mode Darurat,9000,-5
-MNU_0515,Jeruk Garut,44.0,0.8,0.3,10.9,29.16,0,Mode Darurat,8000,-5
-MNU_0516,Jeruk Manis,45.0,0.9,0.2,11.2,29.41,0,Mode Darurat,8000,-5
-MNU_0517,Kabau segar,130.0,6.7,0.3,25.2,44.55,0,Mode Darurat,9000,-3
-MNU_0518,Kaburan ubi segar,133.0,1.0,0.2,32.2,36.11,0,Mode Darurat,9000,-4
-MNU_0519,Kabuto,250.0,2.6,2.5,35.4,44.18,0,Mode Darurat,10000,-3
-MNU_0520,Kacang Andong,356.0,20.5,4.1,61.6,82.01,2,Mode Sehat / Sultan,29000,7
-MNU_0521,Kacang Arab,330.0,23.8,1.4,60.2,86.22,2,Mode Sehat / Sultan,31000,8
-MNU_0522,Kacang atom,533.0,27.8,38.1,28.8,85.68,2,Mode Sehat / Sultan,33000,8
-MNU_0523,Kacang babi kering,341.0,30.4,3.2,51.3,85.83,2,Mode Sehat / Sultan,35000,8
-MNU_0524,Kacang belimbing (kecipir) kering,400.0,34.4,16.9,34.1,86.05,2,Mode Sehat / Sultan,37000,8
-MNU_0525,Kacang Belimbing rebus,204.0,16.9,8.8,17.5,63.67,0,Mode Darurat,10000,-3
-MNU_0526,Kacang Belimbing tempe,212.0,17.5,10.0,12.9,64.4,0,Mode Darurat,10000,-3
-MNU_0527,Kacang beracun segar,118.0,4.4,1.5,21.6,39.73,0,Mode Darurat,9000,-3
-MNU_0528,Kacang Bogor goreng,479.0,12.7,23.2,58.9,73.48,1,Mode Warteg,22000,5
-MNU_0529,Kacang bogor kering,370.0,16.0,6.0,65.0,75.56,2,Mode Sehat / Sultan,27000,5
-MNU_0530,Kacang Bogor rebus,161.0,7.7,2.8,27.1,47.79,0,Mode Darurat,9000,-3
-MNU_0531,Kacang bogor segar,165.0,7.7,3.1,27.4,48.0,0,Mode Darurat,9000,-3
-MNU_0532,Kacang Endel biji,331.0,25.0,1.0,58.0,86.3,2,Mode Sehat / Sultan,32000,8
-MNU_0533,Kacang ercis segar,129.0,12.4,0.7,18.3,53.09,0,Mode Darurat,9000,-3
-MNU_0534,kacang galing segar,336.0,23.1,1.7,59.5,85.21,2,Mode Sehat / Sultan,31000,8
-MNU_0535,Kacang goyang,516.0,14.7,31.1,44.4,73.85,1,Mode Warteg,22000,5
-MNU_0536,Kacang Gude biji,336.0,20.7,1.4,62.0,81.55,2,Mode Sehat / Sultan,30000,7
-MNU_0537,Kacang gude biji kering,316.0,20.7,1.0,58.0,80.16,2,Mode Sehat / Sultan,30000,6
-MNU_0538,Kacang Gude biji muda,114.0,7.0,0.6,20.8,43.78,0,Mode Darurat,9000,-3
-MNU_0539,Kacang Gude muda,123.0,8.4,0.6,1.8,43.97,0,Mode Darurat,9000,-3
-MNU_0540,Kacang gude rebus,147.0,9.0,0.5,27.5,49.41,0,Mode Darurat,9000,-3
-MNU_0541,Kacang hijau kering,323.0,22.9,1.5,56.8,83.97,2,Mode Sehat / Sultan,31000,7
-MNU_0542,kacang hijau rebus,109.0,8.7,0.5,18.3,46.07,0,Mode Darurat,9000,-3
-MNU_0543,Kacang hijau var. bakti kering,350.0,17.1,1.8,70.7,77.3,2,Mode Sehat / Sultan,28000,6
-MNU_0544,Kacang hijau var. siwalik kering,339.0,20.8,2.1,64.6,82.19,2,Mode Sehat / Sultan,30000,7
-MNU_0545,Kacang hitam kering,346.0,16.6,1.7,66.1,75.69,2,Mode Sehat / Sultan,27000,5
-MNU_0546,Kacang Ijo,345.0,22.2,1.2,62.9,84.55,2,Mode Sehat / Sultan,30000,7
-MNU_0547,Kacang Kapri Goreng,445.0,11.0,11.0,65.5,70.48,1,Mode Warteg,22000,5
-MNU_0548,Kacang Kapri muda,98.0,6.7,0.4,17.7,42.19,0,Mode Darurat,9000,-3
-MNU_0549,Kacang Kedelai basah,286.0,30.2,15.6,30.1,80.67,2,Mode Sehat / Sultan,34000,6
-MNU_0550,Kacang kedelai goreng,521.0,32.2,37.7,22.9,84.51,2,Mode Sehat / Sultan,36000,7
-MNU_0551,Kacang kedelai kering,381.0,40.4,16.7,24.9,84.01,2,Mode Sehat / Sultan,38000,7
-MNU_0552,Kacang Kedelai kukus,75.0,4.1,2.1,10.7,35.95,0,Mode Darurat,9000,-4
-MNU_0553,Kacang kedelai rebus,189.0,20.2,8.2,12.7,67.89,0,Mode Darurat,10000,-3
-MNU_0554,Kacang kedelai segar,286.0,30.2,15.6,30.1,80.67,2,Mode Sehat / Sultan,34000,6
-MNU_0555,Kacang komak segar,327.0,16.4,4.3,55.8,73.17,2,Mode Sehat / Sultan,27000,5
-MNU_0556,Kacang kuning kering,355.0,17.0,2.5,66.0,76.72,2,Mode Sehat / Sultan,28000,5
-MNU_0557,Kacang lebui /iris kering,346.0,16.5,1.5,66.6,75.58,2,Mode Sehat / Sultan,27000,5
-MNU_0558,Kacang mentega kering,344.0,16.7,2.1,64.6,75.57,2,Mode Sehat / Sultan,27000,5
-MNU_0559,Kacang Merah,336.0,23.1,1.7,59.5,85.21,2,Mode Sehat / Sultan,31000,8
-MNU_0560,Kacang merah /banda kering,350.0,13.9,3.0,66.9,71.46,1,Mode Warteg,22000,5
-MNU_0561,Kacang merah kering,314.0,22.1,1.1,56.2,82.17,2,Mode Sehat / Sultan,30000,7
-MNU_0562,Kacang Merah kering rebus,158.0,10.3,0.9,28.2,52.14,0,Mode Darurat,9000,-3
-MNU_0563,Kacang merah segar,171.0,11.0,2.2,28.0,53.83,0,Mode Darurat,10000,-3
-MNU_0564,Kacang Merah segar rebus,144.0,10.0,1.0,24.7,50.58,0,Mode Darurat,9000,-3
-MNU_0565,Kacang merah tua kering,280.0,16.7,1.6,63.2,72.66,2,Mode Sehat / Sultan,27000,5
-MNU_0566,Kacang mete/biji jambu monyet goreng,629.0,20.4,56.3,19.8,74.09,2,Mode Sehat / Sultan,29000,5
-MNU_0567,Kacang mete/biji jambu monyet segar,616.0,16.3,48.4,28.7,71.6,2,Mode Sehat / Sultan,27000,5
-MNU_0568,Kacang negara,480.0,18.4,19.1,58.5,83.37,2,Mode Sehat / Sultan,28000,7
-MNU_0569,Kacang Panjang,44.0,2.7,0.3,7.8,31.91,0,Mode Darurat,8000,-4
-MNU_0570,Kacang Panjang biji,357.0,17.3,1.5,70.0,77.84,2,Mode Sehat / Sultan,28000,6
-MNU_0571,Kacang Panjang tumis,150.0,2.5,12.5,7.0,35.98,0,Mode Darurat,9000,-4
-MNU_0572,Kacang sukro,484.0,8.8,26.1,57.7,66.08,1,Mode Warteg,21000,4
-MNU_0573,Kacang Sukro Putih,488.0,25.6,25.6,59.6,92.0,2,Mode Sehat / Sultan,32000,9
-MNU_0574,Kacang Tanah atom,535.0,27.8,38.1,28.8,85.76,2,Mode Sehat / Sultan,33000,8
-MNU_0575,Kacang tanah goreng,564.0,25.5,44.4,25.5,84.48,2,Mode Sehat / Sultan,32000,7
-MNU_0576,Kacang Tanah kacang sari,561.0,25.5,43.8,26.0,84.62,2,Mode Sehat / Sultan,32000,7
-MNU_0577,Kacang tanah kering,525.0,27.9,42.7,17.4,82.3,2,Mode Sehat / Sultan,33000,7
-MNU_0578,Kacang Tanah Rebus,385.0,14.0,31.0,13.0,62.96,1,Mode Warteg,20000,3
-MNU_0579,Kacang Tanah rebus berkulit,360.0,13.5,31.2,12.8,60.97,1,Mode Warteg,19000,3
-MNU_0580,Kacang Tanah rempeyek,513.0,17.5,32.5,44.3,77.91,2,Mode Sehat / Sultan,28000,6
-MNU_0581,Kacang Tanah sangan berselaput,569.0,28.8,48.4,15.8,82.08,2,Mode Sehat / Sultan,34000,7
-MNU_0582,Kacang tanah sangan tanpa selaput,559.0,26.9,44.2,23.6,84.08,2,Mode Sehat / Sultan,33000,7
-MNU_0583,Kacang tanah sari,561.0,25.5,43.8,26.0,84.62,2,Mode Sehat / Sultan,32000,7
-MNU_0584,Kacang Telur,748.0,20.8,20.8,124.8,81.74,2,Mode Sehat / Sultan,30000,7
-MNU_0585,Kacang tolo / tunggak kering,331.0,24.4,1.9,56.6,86.11,2,Mode Sehat / Sultan,31000,8
-MNU_0586,Kacang tolo rebus,138.0,10.7,1.1,22.6,51.21,0,Mode Darurat,9000,-3
-MNU_0587,Kacang Tunggak (tolo),342.0,22.9,1.4,61.6,85.42,2,Mode Sehat / Sultan,31000,8
-MNU_0588,Kacang Tunggak rebus,138.0,10.7,1.1,22.6,51.21,0,Mode Darurat,9000,-3
-MNU_0589,Kacang Tunggak rempeyek,451.0,11.2,20.2,59.7,70.29,1,Mode Warteg,22000,5
-MNU_0590,Kacang tunis kering,351.0,12.2,1.2,72.9,69.47,1,Mode Warteg,22000,5
-MNU_0591,Kacang uci kering,358.0,23.4,2.4,60.6,86.8,2,Mode Sehat / Sultan,31000,8
-MNU_0592,Kacang urei kering,354.0,12.8,1.8,69.3,70.12,1,Mode Warteg,22000,5
-MNU_0593,Kadada katembe,110.0,4.5,6.9,7.1,37.62,0,Mode Darurat,9000,-3
-MNU_0594,Kaholeo masakan,413.0,28.7,19.8,29.8,86.03,2,Mode Sehat / Sultan,34000,8
-MNU_0595,Kakap,92.0,20.0,0.7,0.0,61.74,2,Mode Sehat / Sultan,29000,5
-MNU_0596,Kalakai,66.0,2.8,6.8,3.4,32.42,0,Mode Darurat,9000,-4
-MNU_0597,Kalio jeroan masakan,163.0,16.5,9.0,4.1,59.47,0,Mode Darurat,9000,-3
-MNU_0598,Kalio kikil (tunjang) masakan,122.0,13.8,5.7,3.9,53.21,0,Mode Darurat,9000,-3
-MNU_0599,Kalio otak masakan,157.0,8.1,8.8,11.4,46.19,0,Mode Darurat,9000,-3
-MNU_0600,Kalio telur masakan,193.0,10.6,12.4,9.7,51.66,0,Mode Darurat,10000,-3
-MNU_0601,Kambing daging segar,149.0,16.6,9.2,0.0,58.5,0,Mode Darurat,9000,-3
-MNU_0602,Kambose,164.0,3.0,2.4,32.6,40.82,0,Mode Darurat,9000,-3
-MNU_0603,Kangkung tondano,43.0,1.8,0.2,8.4,30.45,0,Mode Darurat,8000,-5
-MNU_0604,Kangkung tumis,52.0,1.8,3.6,3.0,30.11,0,Mode Darurat,8000,-5
-MNU_0605,Kapri Muda,42.0,3.3,0.2,9.6,33.06,0,Mode Darurat,8000,-4
-MNU_0606,Kapurung,41.0,2.0,0.3,7.8,30.62,0,Mode Darurat,8000,-5
-MNU_0607,Kapusa,158.0,4.4,3.2,27.8,42.26,0,Mode Darurat,9000,-3
-MNU_0608,Karedok,146.7,5.9,5.9,19.7,43.19,0,Mode Darurat,9000,-3
-MNU_0609,Karedok sayur,92.0,2.2,3.3,14.1,33.96,0,Mode Darurat,9000,-4
-MNU_0610,Karoket,292.0,11.2,11.2,2.8,55.95,1,Mode Warteg,18000,1
-MNU_0611,Katak,73.0,16.4,0.3,0.0,54.94,0,Mode Darurat,9000,-3
-MNU_0612,Katul Beras,275.0,12.6,14.8,54.6,64.47,1,Mode Warteg,20000,4
-MNU_0613,Katul Jagung,356.0,9.0,8.5,64.5,63.23,1,Mode Warteg,20000,3
-MNU_0614,Kawista segar,120.0,3.5,2.5,20.8,38.21,0,Mode Darurat,9000,-3
-MNU_0615,Kecap,46.0,5.7,1.3,9.0,37.16,0,Mode Darurat,8000,-3
-MNU_0616,Kecimpring singkong goreng,464.0,1.2,18.6,73.0,53.7,0,Mode Darurat,12000,-3
-MNU_0617,Kecipir biji,405.0,32.8,17.0,36.5,86.58,2,Mode Sehat / Sultan,36000,8
-MNU_0618,Kedondong segar,47.0,0.5,0.2,10.4,28.72,0,Mode Darurat,8000,-5
-MNU_0619,Keju,326.0,22.8,20.3,13.1,78.1,2,Mode Sehat / Sultan,31000,6
-MNU_0620,Keju Kacang Tanah,590.0,27.0,49.0,20.9,83.45,2,Mode Sehat / Sultan,33000,7
-MNU_0621,Kelapa hutan kering,623.0,2.0,52.1,36.5,45.04,0,Mode Darurat,12000,-3
-MNU_0622,Kelapa Muda daging,68.0,1.0,0.9,14.0,30.92,0,Mode Darurat,9000,-5
-MNU_0623,Kelapa Setengah Tua daging,180.0,4.0,15.0,10.0,40.15,0,Mode Darurat,10000,-3
-MNU_0624,Kelapa Tua daging,359.0,3.4,34.7,14.0,40.85,0,Mode Darurat,11000,-3
-MNU_0625,Kelepon,214.0,5.4,5.4,40.2,47.95,0,Mode Darurat,10000,-3
-MNU_0626,Kelewih,111.0,1.5,0.3,27.2,35.34,0,Mode Darurat,9000,-4
-MNU_0627,Kelinci daging segar,142.0,16.9,7.8,0.0,58.7,0,Mode Darurat,9000,-3
-MNU_0628,Kemang,48.0,1.0,0.2,11.9,29.79,0,Mode Darurat,8000,-5
-MNU_0629,Kembang tahu,380.0,48.9,13.8,23.3,83.76,2,Mode Sehat / Sultan,38000,7
-MNU_0630,Kembang Turi,44.0,1.8,0.6,9.6,30.65,0,Mode Darurat,8000,-5
-MNU_0631,Kemiri,636.0,19.0,63.0,8.0,67.67,1,Mode Warteg,21000,4
-MNU_0632,Kenari,657.0,15.0,66.0,13.0,59.79,1,Mode Warteg,19000,2
-MNU_0633,Kenari banda kering,616.0,13.9,56.2,13.7,63.03,1,Mode Warteg,20000,3
-MNU_0634,Kentang,83.0,2.0,0.1,19.1,33.91,0,Mode Darurat,9000,-4
-MNU_0635,Kentang Hitam,142.0,0.9,0.4,33.7,36.53,0,Mode Darurat,9000,-3
-MNU_0636,Keong,64.0,12.0,1.0,2.0,47.49,0,Mode Darurat,9000,-3
-MNU_0637,Kepala Susu (Krim),204.0,2.6,20.0,4.0,35.79,0,Mode Darurat,10000,-4
-MNU_0638,Kepiting,151.0,13.8,3.8,14.1,55.8,2,Mode Sehat / Sultan,26000,5
-MNU_0639,Kerang,59.0,18.0,1.1,3.6,57.49,0,Mode Darurat,9000,-3
-MNU_0640,Kerang asap mentah,393.0,38.9,13.3,29.4,85.12,2,Mode Sehat / Sultan,38000,8
-MNU_0641,Kerang dendeng mentah,357.0,41.1,10.0,25.6,83.09,2,Mode Sehat / Sultan,38000,7
-MNU_0642,Kerbau daging segar,79.0,18.7,0.5,0.0,59.02,0,Mode Darurat,9000,-3
-MNU_0643,Keremes,475.0,1.6,25.5,64.4,52.54,1,Mode Warteg,17000,1
-MNU_0644,Keribang ubi segar,137.0,1.3,1.1,29.8,36.46,0,Mode Darurat,9000,-3
-MNU_0645,Keripik bayam,586.0,4.9,40.6,50.2,55.88,1,Mode Warteg,18000,1
-MNU_0646,Keripik gadung,446.0,2.8,14.5,76.0,57.99,1,Mode Warteg,19000,2
-MNU_0647,Keripik kentang,448.0,2.7,18.8,67.1,54.74,1,Mode Warteg,18000,1
-MNU_0648,Keripik lampung,485.0,1.7,22.2,69.7,54.92,1,Mode Warteg,18000,1
-MNU_0649,Keripik oncom,598.0,8.3,43.8,42.6,62.23,1,Mode Warteg,20000,3
-MNU_0650,Keripik singkong,478.0,0.9,20.7,72.0,53.66,0,Mode Darurat,12000,-3
-MNU_0651,Keripik tempe,581.0,12.1,40.6,41.7,68.78,1,Mode Warteg,22000,5
-MNU_0652,Keripik tempe abadi murni,542.0,40.3,42.4,11.6,82.35,2,Mode Sehat / Sultan,38000,7
-MNU_0653,Keripik tempe abadi sedang,510.0,12.3,27.9,52.4,71.71,1,Mode Warteg,22000,5
-MNU_0654,Keripik tempe abadi telur,529.0,20.8,31.7,40.2,83.81,2,Mode Sehat / Sultan,30000,7
-MNU_0655,Keripik ubi,486.0,0.2,23.9,67.6,51.62,0,Mode Darurat,12000,-3
-MNU_0656,Kerupuk Aci,350.0,0.5,0.2,85.9,48.75,0,Mode Darurat,11000,-3
-MNU_0657,Kerupuk cumi goreng,444.0,6.9,14.6,71.3,64.38,0,Mode Darurat,12000,-3
-MNU_0658,Kerupuk Ikan berpati,342.0,16.0,0.4,65.6,74.45,2,Mode Sehat / Sultan,27000,5
-MNU_0659,Kerupuk kemplang  (ikan) mentah,325.0,1.8,0.4,78.5,50.85,0,Mode Darurat,11000,-3
-MNU_0660,Kerupuk kemplang goreng,504.0,5.6,28.1,57.1,58.6,0,Mode Darurat,12000,-3
-MNU_0661,Kerupuk kemplang panggang,356.0,9.7,1.1,76.9,65.54,0,Mode Darurat,11000,-3
-MNU_0662,Kerupuk Kulit kerbau,422.0,83.0,4.0,0.0,82.44,2,Mode Sehat / Sultan,38000,7
-MNU_0663,Kerupuk Melinjo mentah,345.0,12.0,1.5,71.5,68.7,1,Mode Warteg,22000,5
-MNU_0664,Kerupuk Melinjo tebal goreng asin,431.0,11.1,16.2,63.0,69.72,1,Mode Warteg,22000,5
-MNU_0665,Kerupuk Melinjo tebal goreng manis,439.0,10.0,16.4,65.7,68.58,1,Mode Warteg,22000,5
-MNU_0666,Kerupuk Melinjo tipis goreng,485.0,11.5,24.5,59.1,71.33,1,Mode Warteg,22000,5
-MNU_0667,Kerupuk mie kuning goreng,476.0,0.1,21.1,71.3,52.15,0,Mode Darurat,12000,-3
-MNU_0668,Kerupuk Sayong,46.7,17.3,17.3,81.3,64.48,0,Mode Darurat,8000,-3
-MNU_0669,Kerupuk Udang,340.0,30.0,30.0,52.0,83.24,2,Mode Sehat / Sultan,34000,7
-MNU_0670,Kerupuk Udang berpati,359.0,17.2,68.2,332.0,48.42,2,Mode Sehat / Sultan,28000,5
-MNU_0671,Kerupuk udang goreng,477.0,4.7,20.5,68.5,59.49,0,Mode Darurat,12000,-3
-MNU_0672,Kerupuk urat,588.0,53.7,40.9,1.2,83.41,2,Mode Sehat / Sultan,38000,7
-MNU_0673,Kesemek,78.0,0.8,0.4,20.0,31.81,0,Mode Darurat,9000,-4
-MNU_0674,Ketan hitam matang,181.0,4.0,1.2,37.3,43.83,0,Mode Darurat,10000,-3
-MNU_0675,Ketan putih matang,163.0,3.0,0.4,35.7,41.19,0,Mode Darurat,9000,-3
-MNU_0676,Ketapang,340.0,11.0,11.0,54.0,64.48,1,Mode Warteg,20000,4
-MNU_0677,Ketela Pohon Kuning,157.0,0.8,0.3,37.9,37.56,0,Mode Darurat,9000,-3
-MNU_0678,Ketela singkong segar,154.0,1.0,0.3,36.8,37.62,0,Mode Darurat,9000,-3
-MNU_0679,Ketela pohon/singkong kukus,153.0,1.2,0.3,36.4,37.86,0,Mode Darurat,9000,-3
-MNU_0680,Ketoprak,153.0,7.9,7.7,13.0,45.9,0,Mode Darurat,9000,-3
-MNU_0681,Ketumbar,404.0,14.1,16.1,54.2,72.4,1,Mode Warteg,22000,5
-MNU_0682,Ketupat ketan,212.0,4.0,4.6,38.6,45.32,0,Mode Darurat,10000,-3
-MNU_0683,Ketupat Tahu,109.6,2.6,2.6,18.6,35.97,0,Mode Darurat,9000,-4
-MNU_0684,Kluwek,310.0,10.0,24.0,13.5,55.48,1,Mode Warteg,18000,1
-MNU_0685,Kodok segar,73.0,16.4,0.3,0.0,54.94,0,Mode Darurat,9000,-3
-MNU_0686,Kokosan,86.0,1.6,0.2,13.0,32.55,0,Mode Darurat,9000,-4
-MNU_0687,Komak polong segar,99.0,3.3,0.1,21.2,37.03,0,Mode Darurat,9000,-3
-MNU_0688,Kopi bagian yang larut,352.0,17.4,1.3,69.0,77.66,2,Mode Sehat / Sultan,28000,6
-MNU_0689,Kopi bubuk instant,129.0,12.3,0.5,35.0,55.15,0,Mode Darurat,9000,-3
-MNU_0690,Koro andong kering,356.0,20.5,4.1,61.6,82.01,2,Mode Sehat / Sultan,29000,7
-MNU_0691,Koro Benguk biji,332.0,24.0,3.0,55.0,85.94,2,Mode Sehat / Sultan,31000,8
-MNU_0692,Koro Benguk tempe,141.0,10.2,1.3,23.2,50.59,0,Mode Darurat,9000,-3
-MNU_0693,Koro Kerupuk biji,125.0,8.3,0.7,22.1,46.59,0,Mode Darurat,9000,-3
-MNU_0694,Koro Roway biji,344.0,12.5,2.1,69.4,69.21,1,Mode Warteg,22000,5
-MNU_0695,Koro Wedus biji,338.0,22.2,1.5,61.0,84.0,2,Mode Sehat / Sultan,30000,7
-MNU_0696,Koro wedus polong,46.0,3.0,0.3,7.9,32.51,0,Mode Darurat,8000,-4
-MNU_0697,Kotiu hinela tawang nggole,46.0,2.2,1.5,6.0,30.92,0,Mode Darurat,8000,-5
-MNU_0698,Koya,366.0,4.2,4.3,77.5,56.72,1,Mode Warteg,18000,2
-MNU_0699,Koya mirasa,370.0,8.0,1.0,82.2,62.6,1,Mode Warteg,20000,3
-MNU_0700,Kranji segar,315.0,2.1,1.4,73.5,51.19,1,Mode Warteg,17000,1
-MNU_0701,Kripik Tempe Goreng,542.0,40.3,42.4,11.5,82.34,2,Mode Sehat / Sultan,38000,7
-MNU_0702,Kucai,45.0,2.2,0.3,10.3,31.45,0,Mode Darurat,8000,-5
-MNU_0703,Kucai Muda (Lokio),42.0,3.8,0.6,7.8,33.66,0,Mode Darurat,8000,-4
-MNU_0704,Kuda daging segar,113.0,18.1,4.1,0.9,59.59,0,Mode Darurat,9000,-3
-MNU_0705,Kue ali,440.0,3.8,18.5,64.5,55.88,0,Mode Darurat,12000,-3
-MNU_0706,Kue Apem,186.7,1.6,1.6,39.6,40.38,0,Mode Darurat,10000,-3
-MNU_0707,Kue bangket,338.0,1.5,1.2,80.3,50.66,0,Mode Darurat,11000,-3
-MNU_0708,Kue Bugis,240.0,1.0,4.0,54.0,43.57,0,Mode Darurat,10000,-3
-MNU_0709,Kue jahe,425.0,1.6,8.8,84.6,53.95,0,Mode Darurat,12000,-3
-MNU_0710,Kue kelapa,591.0,5.6,42.1,47.5,56.4,0,Mode Darurat,12000,-3
-MNU_0711,Kue Koya,366.0,4.2,4.3,7.9,48.11,0,Mode Darurat,11000,-3
-MNU_0712,Kue lumpur,291.0,3.6,11.1,44.1,48.75,0,Mode Darurat,11000,-3
-MNU_0713,Kue mangkok,182.0,1.0,1.0,40.4,39.29,0,Mode Darurat,10000,-3
-MNU_0714,Kue Pacar Cina,126.7,0.7,0.7,57.3,38.69,0,Mode Darurat,9000,-3
-MNU_0715,Kue Pia,296.0,1.4,1.4,66.4,48.27,0,Mode Darurat,11000,-3
-MNU_0716,Kue putu cangkir,304.0,5.3,7.0,54.9,53.57,0,Mode Darurat,11000,-3
-MNU_0717,Kue putu singkong,217.0,1.2,0.5,53.2,42.82,0,Mode Darurat,10000,-3
-MNU_0718,Kue Satu,393.3,2.7,2.7,79.3,55.14,0,Mode Darurat,11000,-3
-MNU_0719,Kue Semprong,380.0,1.0,1.0,92.0,50.05,0,Mode Darurat,11000,-3
-MNU_0720,Kue sus,221.0,7.5,10.2,24.8,49.7,0,Mode Darurat,10000,-3
-MNU_0721,Kue Talam,180.0,5.0,5.0,32.0,44.75,0,Mode Darurat,10000,-3
-MNU_0722,Kue Tambang,512.0,26.0,26.0,60.4,92.99,2,Mode Sehat / Sultan,32000,9
-MNU_0723,Kue thipan,247.0,2.9,4.2,49.5,46.43,0,Mode Darurat,10000,-3
-MNU_0724,Kulit melinjo,111.0,4.5,1.1,20.7,39.48,0,Mode Darurat,9000,-3
-MNU_0725,Kunyit,63.0,2.0,2.7,9.1,31.72,0,Mode Darurat,9000,-5
-MNU_0726,Kura-kura,83.0,19.1,0.2,0.0,59.86,0,Mode Darurat,9000,-3
-MNU_0727,Kwaci,515.0,30.6,42.1,13.8,81.59,2,Mode Sehat / Sultan,35000,7
-MNU_0728,Kwark (Quark),242.0,19.0,17.0,3.0,66.85,1,Mode Warteg,21000,4
-MNU_0729,Labu kuning segar,51.0,1.7,0.5,10.0,30.83,0,Mode Darurat,8000,-5
-MNU_0730,Laksa,166.3,2.7,3.9,29.5,40.0,0,Mode Darurat,9000,-3
-MNU_0731,Lamtoro (pete cina) biji muda,85.0,5.7,0.3,15.4,39.67,0,Mode Darurat,9000,-3
-MNU_0732,Lamtoro biji tua,148.0,10.6,0.5,26.2,51.95,0,Mode Darurat,9000,-3
-MNU_0733,Lamtoro tempe,142.0,11.0,2.5,20.4,51.59,0,Mode Darurat,9000,-3
-MNU_0734,Lamtoro var. gung tanpa kulit,367.0,46.4,5.4,32.5,84.43,2,Mode Sehat / Sultan,38000,7
-MNU_0735,Lamtoro var. lokal dengan kulit,336.0,23.8,1.2,59.7,86.41,2,Mode Sehat / Sultan,31000,8
-MNU_0736,Langsat,56.0,0.9,0.2,14.3,30.29,0,Mode Darurat,8000,-5
-MNU_0737,Lanting getuk,422.0,0.9,10.8,80.4,53.21,1,Mode Warteg,17000,1
-MNU_0738,Lapis legit,389.0,6.6,15.7,55.5,57.18,1,Mode Warteg,18000,2
-MNU_0739,Lawar babi masakan,174.0,17.0,10.0,3.0,60.63,0,Mode Darurat,10000,-3
-MNU_0740,Lawar penyu masakan,141.0,23.0,1.5,7.6,69.84,2,Mode Sehat / Sultan,31000,5
-MNU_0741,Lawara jangang masakan,159.0,5.0,10.9,10.1,40.94,0,Mode Darurat,9000,-3
-MNU_0742,Lawara penjah masakan,207.0,7.4,15.4,9.6,44.66,0,Mode Darurat,10000,-3
-MNU_0743,Ledre pisang,405.0,4.8,5.1,84.9,58.39,1,Mode Warteg,19000,2
-MNU_0744,Lemak Babi,902.0,0.0,100.0,0.0,22.16,0,Mode Darurat,12000,-7
-MNU_0745,Lemak Babi (Bacon),630.0,9.1,65.0,1.1,49.85,1,Mode Warteg,16000,1
-MNU_0746,Lemak ikan,372.0,12.0,29.4,14.4,59.79,2,Mode Sehat / Sultan,25000,5
-MNU_0747,Lemak Kerbau,818.0,1.5,90.0,0.0,28.24,0,Mode Darurat,12000,-5
-MNU_0748,Lemper,221.3,3.8,3.6,43.4,46.03,1,Mode Warteg,15000,1
-MNU_0749,Lempog durian,320.0,3.5,5.7,63.7,52.43,1,Mode Warteg,17000,1
-MNU_0750,Lepok/Ubi rumput,181.0,2.8,1.2,39.8,42.17,0,Mode Darurat,10000,-3
-MNU_0751,Leupeut Ketan,240.0,7.8,0.5,51.3,54.54,1,Mode Warteg,18000,1
-MNU_0752,Leverwost (sosis hati),387.0,16.0,22.0,3.0,68.01,2,Mode Sehat / Sultan,27000,5
-MNU_0753,Lilin bungkus gedi,79.0,2.3,5.2,5.8,32.46,0,Mode Darurat,9000,-4
-MNU_0754,Lokan segar,217.0,11.0,1.7,5.1,52.74,0,Mode Darurat,10000,-3
-MNU_0755,Lopis,163.3,2.8,2.2,33.0,40.51,0,Mode Darurat,9000,-3
-MNU_0756,Lupis ketan,164.0,1.8,2.1,34.5,39.07,0,Mode Darurat,9000,-3
-MNU_0757,Madu,294.0,0.3,0.0,79.5,46.89,1,Mode Warteg,16000,1
-MNU_0758,Maizena tepung,341.0,0.3,0.0,85.0,48.16,1,Mode Warteg,16000,1
-MNU_0759,Makaroni,363.0,8.7,0.4,78.7,63.93,1,Mode Warteg,20000,3
-MNU_0760,Mangga benggala segar,63.0,2.4,0.4,12.4,32.83,0,Mode Darurat,9000,-4
-MNU_0761,Mangga Gedong,44.0,0.7,0.2,11.2,29.03,0,Mode Darurat,8000,-5
-MNU_0762,Mangga Golek,63.0,0.5,0.2,16.7,30.24,0,Mode Darurat,9000,-5
-MNU_0763,Mangga Harum Manis,46.0,0.4,0.2,11.9,28.71,0,Mode Darurat,8000,-5
-MNU_0764,Mangga Indramayu,72.0,0.8,0.2,18.7,31.39,0,Mode Darurat,9000,-5
-MNU_0765,Mangga Kopek,56.0,0.4,0.2,14.6,29.49,0,Mode Darurat,8000,-5
-MNU_0766,Mangga kwini segar,86.0,0.7,0.5,19.8,31.96,0,Mode Darurat,9000,-4
-MNU_0767,Mangga manalagi segar,133.0,1.0,0.1,32.1,36.1,0,Mode Darurat,9000,-4
-MNU_0768,Mangga Muda,59.0,0.5,0.4,15.1,29.85,0,Mode Darurat,9000,-5
-MNU_0769,Mangga segar,52.0,0.7,0.0,12.3,29.52,0,Mode Darurat,8000,-5
-MNU_0770,Manggis,63.0,0.6,0.6,15.6,30.26,0,Mode Darurat,9000,-5
-MNU_0771,Margarin,720.0,0.6,81.0,0.4,30.95,0,Mode Darurat,12000,-5
-MNU_0772,Markisa segar,144.0,3.5,1.2,29.8,40.43,0,Mode Darurat,9000,-3
-MNU_0773,Markisa squash,217.0,2.5,1.0,49.6,44.5,0,Mode Darurat,10000,-3
-MNU_0774,Markisa squash BD,104.0,1.2,0.5,23.7,34.08,0,Mode Darurat,9000,-4
-MNU_0775,Martabak  manis,265.3,4.7,5.5,49.3,50.18,1,Mode Warteg,16000,1
-MNU_0776,Martabak india,153.0,4.5,4.2,24.3,41.74,0,Mode Darurat,9000,-3
-MNU_0777,Martabak mesir,278.0,5.1,8.6,45.0,50.82,1,Mode Warteg,17000,1
-MNU_0778,Martabak Telur,200.0,8.9,5.1,29.5,51.77,0,Mode Darurat,10000,-3
-MNU_0779,Masekat,369.0,2.1,7.0,74.1,53.56,1,Mode Warteg,17000,1
-MNU_0780,Matoa segar,90.0,1.2,0.1,21.1,33.14,0,Mode Darurat,9000,-4
-MNU_0781,Melase,276.0,0.0,0.1,71.0,45.7,0,Mode Darurat,10000,-3
-MNU_0782,Melinjo,66.0,5.0,0.7,13.3,37.41,0,Mode Darurat,9000,-3
-MNU_0783,Menjangan daging dendeng mentah,322.0,55.8,2.0,22.7,81.21,2,Mode Sehat / Sultan,38000,7
-MNU_0784,Mentega,725.0,0.5,81.6,1.4,30.71,0,Mode Darurat,12000,-5
-MNU_0785,Menteng,65.0,1.7,0.2,16.1,32.24,0,Mode Darurat,9000,-4
-MNU_0786,Mi basah,88.0,0.6,3.3,14.0,31.11,0,Mode Darurat,9000,-5
-MNU_0787,Mi golosor,71.0,0.2,0.8,15.9,29.97,0,Mode Darurat,9000,-5
-MNU_0788,Mi kering,339.0,10.0,1.7,6.3,56.41,1,Mode Warteg,18000,2
-MNU_0789,Mie aceh rebus,113.0,3.0,3.2,18.1,36.72,0,Mode Darurat,9000,-3
-MNU_0790,Mie ayam,102.0,6.2,3.9,10.5,40.57,0,Mode Darurat,9000,-3
-MNU_0791,Mie bakso,114.0,5.3,3.0,16.4,40.36,0,Mode Darurat,9000,-3
-MNU_0792,Mie basah,86.0,0.6,3.3,14.0,31.02,0,Mode Darurat,9000,-5
-MNU_0793,Mie Bendo,353.0,0.3,0.0,88.0,48.27,0,Mode Darurat,11000,-3
-MNU_0794,Mie celon,102.0,3.0,2.1,17.8,36.21,0,Mode Darurat,9000,-4
-MNU_0795,Mie Goreng,468.0,7.6,20.4,62.4,63.13,0,Mode Darurat,12000,-3
-MNU_0796,Mie kering,337.0,7.9,11.8,50.0,58.66,0,Mode Darurat,11000,-3
-MNU_0797,Mie pangsit basah,105.0,5.9,4.9,9.4,40.05,0,Mode Darurat,9000,-3
-MNU_0798,Mie Sagu,190.0,0.2,0.4,46.5,39.11,0,Mode Darurat,10000,-3
-MNU_0799,Minyak Hati Hiu (Eulamia),902.0,0.0,100.0,0.0,22.16,0,Mode Darurat,12000,-7
-MNU_0800,Minyak Ikan,902.0,0.0,100.0,0.0,22.16,0,Mode Darurat,12000,-7
-MNU_0801,Minyak Kacang Tanah,902.0,0.0,100.0,0.0,22.16,0,Mode Darurat,12000,-7
-MNU_0802,Minyak kedelai,883.0,0.0,99.9,0.0,22.97,0,Mode Darurat,12000,-6
-MNU_0803,Minyak Kelapa,870.0,1.0,98.0,0.0,25.19,0,Mode Darurat,12000,-6
-MNU_0804,Minyak Kelapa Sawit,902.0,0.0,100.0,0.0,22.16,0,Mode Darurat,12000,-7
-MNU_0805,Minyak Wijen,902.0,0.0,100.0,0.0,22.16,0,Mode Darurat,12000,-7
-MNU_0806,Minyak Zaitun,884.0,0.0,100.0,0.0,22.93,0,Mode Darurat,12000,-6
-MNU_0807,Misoa,345.0,8.5,2.2,78.0,62.93,1,Mode Warteg,20000,3
-MNU_0808,Misro,218.0,0.8,16.0,50.2,39.54,0,Mode Darurat,10000,-3
-MNU_0809,Moon tahu,128.0,8.0,10.0,1.3,43.45,0,Mode Darurat,9000,-3
-MNU_0810,Mujahir acar kuning masakan,330.0,17.8,23.4,12.1,69.34,2,Mode Sehat / Sultan,28000,5
-MNU_0811,Naan maran sapi masakan,478.0,38.3,33.9,5.1,81.57,2,Mode Sehat / Sultan,38000,7
-MNU_0812,Nanas,52.0,0.4,0.2,13.7,29.2,0,Mode Darurat,8000,-5
-MNU_0813,Nanas palembang segar,58.0,0.7,0.2,13.3,29.91,0,Mode Darurat,9000,-5
-MNU_0814,Nangka biji,165.0,4.2,0.1,36.7,43.41,0,Mode Darurat,9000,-3
-MNU_0815,Nangka masak di pohon,106.0,1.2,0.3,27.6,34.69,0,Mode Darurat,9000,-4
-MNU_0816,Nangka Muda,51.0,2.0,0.4,11.3,31.51,0,Mode Darurat,8000,-5
-MNU_0817,Nasi,180.0,3.0,0.3,39.8,42.46,0,Mode Darurat,10000,-3
-MNU_0818,Nasi beras merah,149.0,2.8,0.4,32.5,39.83,0,Mode Darurat,9000,-3
-MNU_0819,Nasi gemuk,192.0,3.8,8.8,24.4,42.25,0,Mode Darurat,10000,-3
-MNU_0820,Nasi Goreng,276.0,3.2,3.2,30.2,45.59,0,Mode Darurat,10000,-3
-MNU_0821,Nasi gurih,190.0,4.7,7.5,26.0,43.88,0,Mode Darurat,10000,-3
-MNU_0822,Nasi jagung,357.0,8.8,0.5,79.5,63.74,1,Mode Warteg,20000,3
-MNU_0823,Nasi minyak,207.0,3.5,5.0,37.1,44.08,0,Mode Darurat,10000,-3
-MNU_0824,Nasi rames,155.0,10.3,4.2,19.1,50.8,0,Mode Darurat,9000,-3
-MNU_0825,Nasi tim,120.0,2.4,0.4,26.0,37.07,0,Mode Darurat,9000,-3
-MNU_0826,Nasi Uduk,253.3,4.3,21.0,11.7,41.74,0,Mode Darurat,10000,-3
-MNU_0827,Nasu likku masakan,196.0,14.5,8.3,15.9,59.12,0,Mode Darurat,10000,-3
-MNU_0828,Noga Kacang Tanah,600.0,14.0,41.7,42.0,72.43,1,Mode Warteg,22000,5
-MNU_0829,Nopia spesial,387.0,5.3,7.6,74.3,59.69,1,Mode Warteg,19000,2
-MNU_0830,Oncom,187.0,13.0,6.0,22.6,57.13,0,Mode Darurat,10000,-3
-MNU_0831,Oncom ampas kacang hijau,376.0,14.9,6.0,65.7,74.07,1,Mode Warteg,22000,5
-MNU_0832,Oncom Goreng,363.3,19.3,19.3,40.3,77.48,2,Mode Sehat / Sultan,29000,6
-MNU_0833,Oncom Hitam Goreng,284.0,12.0,14.4,13.6,58.38,1,Mode Warteg,19000,2
-MNU_0834,Oncom Hitam Goreng bertepung,306.7,9.0,18.0,27.0,56.13,1,Mode Warteg,18000,2
-MNU_0835,Oncom kacang hijau + singkong,351.0,11.0,5.3,65.9,66.54,1,Mode Warteg,21000,4
-MNU_0836,Oncom Kacang Tanah pepes,132.0,12.7,3.8,13.7,53.1,0,Mode Darurat,9000,-3
-MNU_0837,Oncom Kedele,187.0,13.0,6.0,22.6,57.13,0,Mode Darurat,10000,-3
-MNU_0838,Oncom Merah Goreng,368.0,6.8,32.0,13.2,47.68,1,Mode Warteg,16000,1
-MNU_0839,Oncom Merah Goreng bertepung,320.0,7.3,18.7,31.0,52.15,1,Mode Warteg,17000,1
-MNU_0840,Oncom Merah Sayur (tumis),40.0,2.0,2.0,3.0,29.93,0,Mode Darurat,8000,-5
-MNU_0841,Oncom pepes,76.0,5.2,1.8,10.6,37.81,0,Mode Darurat,9000,-3
-MNU_0842,Onde-onde,288.6,8.3,8.9,44.3,56.51,1,Mode Warteg,18000,2
-MNU_0843,Ongol-ongol,115.0,1.5,6.0,14.0,33.75,0,Mode Darurat,9000,-4
-MNU_0844,Ongol-ongol sagu,111.0,0.3,2.7,21.2,32.54,0,Mode Darurat,9000,-4
-MNU_0845,Opak Singkong,940.0,36.0,42.0,104.0,75.08,2,Mode Sehat / Sultan,37000,5
-MNU_0846,Oramu ninahu ndawa olaho masakan,117.0,13.7,5.0,4.3,52.88,0,Mode Darurat,9000,-3
-MNU_0847,Otak,125.0,10.4,8.6,0.8,47.25,0,Mode Darurat,9000,-3
-MNU_0848,Oyek,351.0,0.9,0.9,84.9,49.6,1,Mode Warteg,16000,1
-MNU_0849,Oyek (dari singkong),342.0,2.3,0.1,83.1,51.79,0,Mode Darurat,11000,-3
-MNU_0850,Paku hinela wulelenggapaya,77.0,3.5,4.6,5.4,34.33,0,Mode Darurat,9000,-4
-MNU_0851,Pala biji,494.0,7.5,36.4,40.1,56.34,1,Mode Warteg,18000,2
-MNU_0852,Pala daging,42.0,0.3,0.2,10.9,28.24,0,Mode Darurat,8000,-5
-MNU_0853,Paniki masak santan masakan,460.0,28.5,35.2,7.2,80.65,2,Mode Sehat / Sultan,34000,6
-MNU_0854,Papais,133.8,3.0,1.6,27.0,38.79,0,Mode Darurat,9000,-3
-MNU_0855,Papeda,61.0,0.2,0.1,14.9,29.41,0,Mode Darurat,9000,-5
-MNU_0856,Parede baleh masakan,87.0,10.5,2.5,5.5,46.43,0,Mode Darurat,9000,-3
-MNU_0857,Pastel,307.0,4.5,13.3,42.4,50.7,1,Mode Warteg,17000,1
-MNU_0858,Pati Singkong (tapioka),362.0,0.5,0.3,86.9,49.13,0,Mode Darurat,11000,-3
-MNU_0859,Peda Ikan Banjar,156.0,28.0,4.0,0.0,71.13,2,Mode Sehat / Sultan,33000,5
-MNU_0860,Pelecing kangkung,75.0,2.5,2.8,10.0,33.19,0,Mode Darurat,9000,-4
-MNU_0861,Pelepah manuk masakan,219.0,19.7,13.6,4.4,67.23,0,Mode Darurat,10000,-3
-MNU_0862,Pempek adaan,162.0,4.9,3.0,27.8,43.26,0,Mode Darurat,9000,-3
-MNU_0863,Pempek belida,156.0,4.2,1.4,31.6,42.34,0,Mode Darurat,9000,-3
-MNU_0864,Pempek kapal selam,152.0,4.5,2.3,28.2,42.22,0,Mode Darurat,9000,-3
-MNU_0865,Pempek kelesan,211.0,12.3,6.1,26.6,57.51,0,Mode Darurat,10000,-3
-MNU_0866,Pempek kulit,243.0,5.2,7.3,39.1,48.71,1,Mode Warteg,16000,1
-MNU_0867,Pempek tenggiri,173.0,7.2,1.2,33.4,48.31,0,Mode Darurat,10000,-3
-MNU_0868,Pencok lele masakan,372.0,7.8,36.3,3.5,46.81,1,Mode Warteg,16000,1
-MNU_0869,Penyu serapah masakan,174.0,13.1,12.2,2.2,54.02,0,Mode Darurat,10000,-3
-MNU_0870,Pepaya lodeh,275.0,11.6,11.6,30.2,59.55,1,Mode Warteg,19000,2
-MNU_0871,Pepaya segar,46.0,0.5,12.0,12.2,28.91,0,Mode Darurat,8000,-5
-MNU_0872,Pepea oncom ampas tahu,76.0,5.2,1.8,10.6,37.81,0,Mode Darurat,9000,-3
-MNU_0873,Permen,400.0,0.0,0.0,95.0,48.83,1,Mode Warteg,16000,1
-MNU_0874,Pete Segar,142.0,10.4,2.0,22.0,50.8,0,Mode Darurat,9000,-3
-MNU_0875,Peterseli,50.0,3.7,1.0,9.0,33.99,0,Mode Darurat,8000,-4
-MNU_0876,Petis Ikan,161.0,20.0,0.2,24.0,67.88,2,Mode Sehat / Sultan,29000,5
-MNU_0877,Petis Udang,220.0,15.0,0.1,40.0,64.18,2,Mode Sehat / Sultan,27000,5
-MNU_0878,Petis udang kering,345.0,23.8,1.4,59.3,86.74,2,Mode Sehat / Sultan,31000,8
-MNU_0879,Petis udang pasta,220.0,15.0,0.9,38.0,63.92,2,Mode Sehat / Sultan,27000,5
-MNU_0880,Pilus,514.0,1.0,27.8,647.0,38.85,0,Mode Darurat,12000,-3
-MNU_0881,Pinda masakan,107.0,15.9,0.6,0.4,55.6,0,Mode Darurat,9000,-3
-MNU_0882,Pindang Ikan Banjar,157.0,28.0,4.2,0.0,71.17,2,Mode Sehat / Sultan,33000,5
-MNU_0883,Pindang Ikan Benggol,170.0,31.0,4.2,0.0,71.72,2,Mode Sehat / Sultan,35000,5
-MNU_0884,Pindang Ikan Layang,153.0,30.0,2.8,0.0,71.0,2,Mode Sehat / Sultan,34000,5
-MNU_0885,Pindang Ikan Selar Kecil,142.0,27.0,3.0,0.0,70.53,2,Mode Sehat / Sultan,33000,5
-MNU_0886,Pindang kenari masakan,124.0,9.5,9.6,0.0,45.6,0,Mode Darurat,9000,-3
-MNU_0887,Pisang Ambon,99.0,1.2,0.2,25.8,34.15,0,Mode Darurat,9000,-4
-MNU_0888,Pisang angleng (pisang ampyang) segar,68.0,1.3,0.2,17.2,31.85,0,Mode Darurat,9000,-4
-MNU_0889,Pisang ayam segar,120.0,1.1,0.2,26.8,35.01,0,Mode Darurat,9000,-4
-MNU_0890,Pisang gapi segar,127.0,2.1,0.3,31.1,37.54,0,Mode Darurat,9000,-3
-MNU_0891,Pisang Goreng,220.0,2.3,2.3,6.3,38.52,0,Mode Darurat,10000,-3
-MNU_0892,Pisang goroho segar,115.0,1.9,0.2,27.9,36.27,0,Mode Darurat,9000,-3
-MNU_0893,Pisang hijau segar,117.0,2.0,0.3,28.9,36.66,0,Mode Darurat,9000,-3
-MNU_0894,Pisang kayu segar,100.0,1.4,0.5,23.6,34.23,0,Mode Darurat,9000,-4
-MNU_0895,Pisang kepok segar,109.0,0.8,0.5,26.3,33.97,0,Mode Darurat,9000,-4
-MNU_0896,Pisang ketip segar,145.0,1.1,0.3,34.5,37.1,0,Mode Darurat,9000,-3
-MNU_0897,Pisang kidang segar,96.0,1.0,0.2,22.5,33.25,0,Mode Darurat,9000,-4
-MNU_0898,Pisang Lampung,99.0,1.3,0.2,25.6,34.29,0,Mode Darurat,9000,-4
-MNU_0899,Pisang Mas,127.0,1.4,0.2,33.6,36.71,0,Mode Darurat,9000,-3
-MNU_0900,Pisang mas bali,127.0,1.4,0.2,31.8,36.47,0,Mode Darurat,9000,-3
-MNU_0901,Pisang Oli,134.0,1.1,0.5,35.5,36.76,0,Mode Darurat,9000,-3
-MNU_0902,Pisang Raja,120.0,1.2,0.2,31.8,35.84,0,Mode Darurat,9000,-4
-MNU_0903,Pisang Raja Sere (Susu),118.0,1.2,0.2,31.1,35.66,0,Mode Darurat,9000,-4
-MNU_0904,Pisang rotan segar,98.0,1.3,1.2,20.5,33.56,0,Mode Darurat,9000,-4
-MNU_0905,Pisang Siam goreng,625.0,1.0,0.0,8.1,51.68,1,Mode Warteg,17000,1
-MNU_0906,Pisang talas segar,113.0,1.2,0.2,26.7,34.86,0,Mode Darurat,9000,-4
-MNU_0907,Prey (bawang daun),45.0,2.2,0.3,10.3,31.45,0,Mode Darurat,8000,-5
-MNU_0908,Pulut,216.0,2.6,3.1,44.4,43.93,0,Mode Darurat,10000,-3
-MNU_0909,Punai daging goreng,224.0,26.2,11.3,4.4,74.61,2,Mode Sehat / Sultan,32000,5
-MNU_0910,Pundut nasi,104.0,1.9,4.1,15.1,34.1,0,Mode Darurat,9000,-4
-MNU_0911,Purut segar,76.0,4.1,1.1,15.2,36.59,0,Mode Darurat,9000,-3
-MNU_0912,Putri malu segar,76.0,3.6,0.3,14.6,35.68,0,Mode Darurat,9000,-4
-MNU_0913,Putri selat,163.0,2.2,6.5,23.8,38.27,0,Mode Darurat,9000,-3
-MNU_0914,Putu Mayang,200.0,1.0,2.4,43.8,40.51,0,Mode Darurat,10000,-3
-MNU_0915,Rajungan segar,76.0,12.1,2.0,2.4,48.22,0,Mode Darurat,9000,-3
-MNU_0916,Rambutan,69.0,0.9,0.1,18.1,31.35,0,Mode Darurat,9000,-5
-MNU_0917,Rambutan binjai segar,76.0,0.5,0.2,18.0,30.96,0,Mode Darurat,9000,-5
-MNU_0918,Rarawuan,295.0,7.3,8.5,47.5,55.54,1,Mode Warteg,18000,1
-MNU_0919,Rasbi (Beras Ubi),394.0,2.2,8.8,76.6,54.7,0,Mode Darurat,12000,-3
-MNU_0920,Rasi (Beras Singkong),350.0,0.9,0.4,85.7,49.45,0,Mode Darurat,11000,-3
-MNU_0921,Rawon masakan,60.0,5.4,2.5,4.0,36.58,0,Mode Darurat,9000,-3
-MNU_0922,Rebon (udang kecil segar),81.0,16.2,1.2,0.7,55.04,2,Mode Sehat / Sultan,27000,5
-MNU_0923,Rebon kering,299.0,29.4,3.6,3.2,77.63,2,Mode Sehat / Sultan,34000,6
-MNU_0924,Rebon udang kecil segar,81.0,16.2,1.2,0.7,55.04,2,Mode Sehat / Sultan,27000,5
-MNU_0925,Rebung laut mentah,320.0,7.2,4.2,63.3,58.54,1,Mode Warteg,19000,2
-MNU_0926,Rempeyek kacang tolo,451.0,11.2,20.2,59.7,70.29,1,Mode Warteg,22000,5
-MNU_0927,Rempeyek kacang uci,497.0,17.0,27.6,50.8,78.88,2,Mode Sehat / Sultan,28000,6
-MNU_0928,Rendang sapi masakan,193.0,22.6,7.9,7.8,71.41,2,Mode Sehat / Sultan,31000,5
-MNU_0929,Renggi goreng,471.0,4.7,21.8,64.1,58.65,1,Mode Warteg,19000,2
-MNU_0930,Rimbang segar,75.0,1.6,0.6,15.8,32.46,0,Mode Darurat,9000,-4
-MNU_0931,Risoles,335.0,5.3,3.5,70.5,56.97,1,Mode Warteg,18000,2
-MNU_0932,Roti boong,341.0,5.5,16.2,43.3,51.68,0,Mode Darurat,11000,-3
-MNU_0933,Roti Gambang,350.0,7.5,2.0,75.5,61.81,0,Mode Darurat,11000,-3
-MNU_0934,Roti Putih,248.0,8.0,1.2,50.0,55.04,0,Mode Darurat,10000,-3
-MNU_0935,Roti warna sawo matang,249.0,7.9,1.5,49.7,54.88,0,Mode Darurat,10000,-3
-MNU_0936,Rujak cingur,153.0,11.3,8.4,8.0,50.9,0,Mode Darurat,9000,-3
-MNU_0937,Rumput laut,41.0,1.4,0.3,8.1,29.66,0,Mode Darurat,8000,-5
-MNU_0938,Rusa daging dendeng mentah,536.0,40.5,41.5,0.0,80.84,2,Mode Sehat / Sultan,38000,6
-MNU_0939,Rusip,110.0,11.5,2.0,11.7,49.9,0,Mode Darurat,9000,-3
-MNU_0940,RW anjing masakan,198.0,24.6,10.7,0.9,73.03,2,Mode Sehat / Sultan,32000,5
-MNU_0941,Saga biji tanpa kulit,449.0,30.6,25.5,31.9,86.68,2,Mode Sehat / Sultan,35000,8
-MNU_0942,Sagu Ambon,338.0,0.6,0.3,83.1,48.78,1,Mode Warteg,16000,1
-MNU_0943,Sagu aren kering,355.0,0.6,1.1,85.6,49.17,1,Mode Warteg,16000,1
-MNU_0944,Sagu aren segar,231.0,0.6,0.2,56.6,42.86,0,Mode Darurat,10000,-3
-MNU_0945,Sagu forno,291.0,0.5,4.0,63.4,46.15,1,Mode Warteg,15000,1
-MNU_0946,Sagu kasbi segar,230.0,0.6,0.2,56.5,42.81,0,Mode Darurat,10000,-3
-MNU_0947,Sagu Lemak (Kue Sagon),452.0,2.8,14.8,76.8,58.14,0,Mode Darurat,12000,-3
-MNU_0948,Sagu lempeng,347.0,0.9,0.3,85.2,49.39,1,Mode Warteg,16000,1
-MNU_0949,Sagu Rendang,364.0,0.1,0.2,90.5,48.07,1,Mode Warteg,16000,1
-MNU_0950,Sagu singkong kering,362.0,0.5,0.3,86.9,49.13,0,Mode Darurat,11000,-3
-MNU_0951,Sagu sinole,354.0,0.8,8.3,68.9,50.06,1,Mode Warteg,16000,1
-MNU_0952,Salak bali segar,57.0,0.5,0.1,13.6,29.57,0,Mode Darurat,9000,-5
-MNU_0953,Salak medan segar,55.0,0.4,0.2,12.8,29.21,0,Mode Darurat,8000,-5
-MNU_0954,Salak pondoh segar,87.0,0.8,0.4,20.1,32.21,0,Mode Darurat,9000,-4
-MNU_0955,Sale pisang siam,281.0,2.4,0.7,66.1,49.26,1,Mode Warteg,16000,1
-MNU_0956,Santan (dengan air),122.0,2.0,10.0,7.6,34.03,0,Mode Darurat,9000,-4
-MNU_0957,Santan (kelapa saja),324.0,4.2,34.3,55.6,46.37,1,Mode Warteg,15000,1
-MNU_0958,Santan murni,324.0,4.2,34.3,5.6,39.71,0,Mode Darurat,11000,-3
-MNU_0959,Saos Tomat,98.0,2.0,0.4,24.5,35.27,0,Mode Darurat,9000,-4
-MNU_0960,Sapi abon,212.0,18.0,10.6,59.3,71.42,2,Mode Sehat / Sultan,28000,5
-MNU_0961,Sapi babat segar,108.0,17.6,4.2,0.0,58.42,2,Mode Sehat / Sultan,28000,5
-MNU_0962,Sapi daging asap,182.0,32.0,6.0,0.0,72.23,2,Mode Sehat / Sultan,35000,5
-MNU_0963,Sapi daging dendeng mentah,301.0,55.0,9.0,0.0,77.29,2,Mode Sehat / Sultan,38000,6
-MNU_0964,Sapi daging gemuk segar,273.0,17.5,22.0,0.0,65.27,2,Mode Sehat / Sultan,28000,5
-MNU_0965,Sapi daging kornet,289.0,16.0,25.0,0.0,62.46,2,Mode Sehat / Sultan,27000,5
-MNU_0966,Sapi daging kurus segar,174.0,19.6,10.0,0.0,64.56,2,Mode Sehat / Sultan,29000,5
-MNU_0967,Sapi daging lemak sedang segar,201.0,18.8,14.0,0.0,64.38,2,Mode Sehat / Sultan,29000,5
-MNU_0968,Sapi daging sosis (Worst),448.0,14.5,42.3,2.3,61.31,2,Mode Sehat / Sultan,26000,5
-MNU_0969,Sapi daleman segar,183.0,12.0,14.4,1.4,52.46,2,Mode Sehat / Sultan,25000,5
-MNU_0970,Sapi dideh/darah,98.0,21.9,1.1,0.0,65.16,2,Mode Sehat / Sultan,30000,5
-MNU_0971,Sapi ginjal segar,137.0,15.0,8.1,0.9,55.44,2,Mode Sehat / Sultan,27000,5
-MNU_0972,Sapi hati sosis (liverworst),274.0,16.0,22.0,3.0,63.21,2,Mode Sehat / Sultan,27000,5
-MNU_0973,Sapi keleponan segar,84.0,10.5,4.6,0.2,45.6,0,Mode Darurat,9000,-3
-MNU_0974,Sapi liver segar,132.0,19.7,3.2,6.0,63.74,2,Mode Sehat / Sultan,29000,5
-MNU_0975,Sapi otak segar,123.0,10.4,8.6,0.8,47.17,0,Mode Darurat,9000,-3
-MNU_0976,Sapi paru dendeng mentah,360.0,57.3,6.0,19.2,82.36,2,Mode Sehat / Sultan,38000,7
-MNU_0977,Sapi paru goreng,268.0,23.9,12.7,14.5,77.66,2,Mode Sehat / Sultan,31000,6
-MNU_0978,Sapi usus segar,126.0,14.0,7.2,1.5,53.39,2,Mode Sehat / Sultan,26000,5
-MNU_0979,Sarang Burung,281.0,37.5,0.3,32.1,80.72,2,Mode Sehat / Sultan,38000,6
-MNU_0980,Sardines dalam kaleng,338.0,21.1,27.0,1.0,72.52,2,Mode Sehat / Sultan,30000,5
-MNU_0981,Sari Kedelai bubuk,344.0,30.0,20.0,43.0,84.85,2,Mode Sehat / Sultan,34000,7
-MNU_0982,Sarimuka,166.0,2.3,2.8,32.9,39.77,0,Mode Darurat,9000,-3
-MNU_0983,Sate Bandeng,283.0,12.1,16.8,20.9,59.48,2,Mode Sehat / Sultan,25000,5
-MNU_0984,Sate Kulit,110.0,15.5,0.5,11.5,56.54,2,Mode Sehat / Sultan,27000,5
-MNU_0985,Sate penyu masakan,179.0,22.5,3.5,13.3,71.38,2,Mode Sehat / Sultan,30000,5
-MNU_0986,Sate pusut masakan,274.0,12.9,18.6,13.6,59.46,2,Mode Sehat / Sultan,25000,5
-MNU_0987,Sate Usus,126.7,14.0,7.3,1.3,53.39,2,Mode Sehat / Sultan,26000,5
-MNU_0988,Sawo,92.0,0.5,1.1,22.4,32.23,0,Mode Darurat,9000,-4
-MNU_0989,Sawo duren segar,64.0,1.0,3.1,8.0,29.95,0,Mode Darurat,9000,-5
-MNU_0990,Sawo kecik segar,111.0,0.9,2.3,21.6,33.6,0,Mode Darurat,9000,-4
-MNU_0991,Sawo Manila segar,92.0,0.5,1.1,22.4,32.23,0,Mode Darurat,9000,-4
-MNU_0992,Sayur bunga pepaya,49.0,1.7,0.3,9.8,30.72,0,Mode Darurat,8000,-5
-MNU_0993,Sayur garu,178.0,2.6,13.9,10.6,37.81,0,Mode Darurat,10000,-3
-MNU_0994,Sayur kohu-kohu,133.0,7.3,6.6,11.2,43.81,0,Mode Darurat,9000,-3
-MNU_0995,Sayur lebui,64.0,2.1,0.6,12.5,32.39,0,Mode Darurat,9000,-4
-MNU_0996,Sayur ndusuk,49.0,3.1,2.5,3.6,32.23,0,Mode Darurat,8000,-4
-MNU_0997,Sayur umbut kelapa,67.0,5.2,2.9,5.1,36.69,0,Mode Darurat,9000,-3
-MNU_0998,Sayur umbut rotan,57.0,5.4,2.6,3.1,36.34,0,Mode Darurat,9000,-3
-MNU_0999,Semur Jengkol,192.5,4.5,6.0,30.3,44.22,0,Mode Darurat,10000,-3
-MNU_1000,Sente,64.0,0.6,0.3,14.8,30.19,0,Mode Darurat,9000,-5
-MNU_1001,Sente talas segar,353.0,0.7,0.2,84.7,49.38,1,Mode Warteg,16000,1
-MNU_1002,Sepi masakan,88.0,7.9,1.6,10.6,42.82,0,Mode Darurat,9000,-3
-MNU_1003,Serbuk Coklat,298.0,8.0,23.8,48.9,56.42,1,Mode Warteg,18000,2
-MNU_1004,Serimping talas kebumen,478.0,2.5,21.2,69.2,55.96,1,Mode Warteg,18000,1
-MNU_1005,Setrup sirup,213.0,0.0,0.0,55.0,40.89,0,Mode Darurat,10000,-3
-MNU_1006,Shabu-shabu,88.0,3.2,8.0,0.8,33.68,0,Mode Darurat,9000,-4
-MNU_1007,Sie reuboh masakan,474.0,11.2,42.5,11.7,58.11,1,Mode Warteg,19000,2
-MNU_1008,Singkah (rotan muda),81.0,5.1,4.5,5.1,37.12,0,Mode Darurat,9000,-3
-MNU_1009,Singkong Goreng,285.0,1.0,18.0,28.0,39.76,0,Mode Darurat,11000,-3
-MNU_1010,Singkong kukus,146.0,1.2,0.3,34.7,37.33,0,Mode Darurat,9000,-3
-MNU_1011,Singkong tape,173.0,0.5,0.1,42.5,38.35,0,Mode Darurat,10000,-3
-MNU_1012,Siomay,95.3,4.4,2.2,14.4,37.8,0,Mode Darurat,9000,-3
-MNU_1013,Sirsak,65.0,1.0,0.3,16.3,31.1,0,Mode Darurat,9000,-5
-MNU_1014,Sirup,213.0,0.0,0.0,55.0,40.89,0,Mode Darurat,10000,-3
-MNU_1015,Sop buntut masakan,71.0,7.5,3.6,2.2,40.31,0,Mode Darurat,9000,-3
-MNU_1016,Sop daging sapi masakan,49.0,5.8,0.5,5.3,36.96,0,Mode Darurat,8000,-3
-MNU_1017,Sop kaki sapi masakan,68.0,9.0,1.9,3.7,42.88,0,Mode Darurat,9000,-3
-MNU_1018,Sop konro masakan,71.0,7.4,2.6,4.5,40.45,0,Mode Darurat,9000,-3
-MNU_1019,Sop saudara masakan,89.0,7.2,5.0,3.9,40.8,0,Mode Darurat,9000,-3
-MNU_1020,Soto bandung masakan,42.0,3.9,1.7,2.8,33.16,0,Mode Darurat,8000,-4
-MNU_1021,Soto banjar masakan,110.0,2.9,9.5,3.2,34.44,0,Mode Darurat,9000,-4
-MNU_1022,Soto betawi masakan,135.0,2.5,8.8,11.5,35.94,0,Mode Darurat,9000,-4
-MNU_1023,Soto dengan Daging,127.5,2.6,9.4,8.3,35.36,0,Mode Darurat,9000,-4
-MNU_1024,Soto jeroan masakan,92.0,11.8,4.3,1.4,48.26,0,Mode Darurat,9000,-3
-MNU_1025,Soto madura masakan,60.0,3.5,4.5,1.3,33.06,0,Mode Darurat,9000,-4
-MNU_1026,Soto padang masakan,127.0,5.9,6.6,11.0,41.2,0,Mode Darurat,9000,-3
-MNU_1027,Soto pekalongan masakan,94.0,3.0,6.8,5.1,34.17,0,Mode Darurat,9000,-4
-MNU_1028,Soto pemalang masakan,75.0,3.6,5.2,3.5,34.15,0,Mode Darurat,9000,-4
-MNU_1029,Soto sukaraja masakan,80.0,3.2,3.5,9.0,34.43,0,Mode Darurat,9000,-4
-MNU_1030,Soto sulung masakan,86.0,2.3,8.5,0.0,31.99,0,Mode Darurat,9000,-4
-MNU_1031,Soto tanpa Daging,117.1,0.4,8.6,9.6,31.42,0,Mode Darurat,9000,-5
-MNU_1032,Spaghetti,139.0,7.4,2.1,22.6,45.75,0,Mode Darurat,9000,-3
-MNU_1033,Srikaya,101.0,1.7,0.6,35.2,36.32,0,Mode Darurat,9000,-3
-MNU_1034,Sukiyaki masakan,75.0,5.6,0.4,12.2,38.65,0,Mode Darurat,9000,-3
-MNU_1035,Sukun muda segar,119.0,1.4,0.2,28.1,35.64,0,Mode Darurat,9000,-4
-MNU_1036,Sukun tua segar,126.0,1.6,0.2,24.5,35.79,0,Mode Darurat,9000,-4
-MNU_1037,Susu asam untuk bayi bubuk,418.0,19.0,9.0,65.5,82.66,2,Mode Sehat / Sultan,29000,7
-MNU_1038,Susu bubuk,513.0,24.6,30.0,36.2,88.49,2,Mode Sehat / Sultan,32000,8
-MNU_1039,Susu Kambing,64.0,4.3,2.3,6.6,35.27,0,Mode Darurat,9000,-4
-MNU_1040,Susu Kedelai,41.0,3.5,2.5,5.0,32.74,0,Mode Darurat,8000,-4
-MNU_1041,Susu Kental Manis,336.0,8.2,10.0,55.0,59.78,1,Mode Warteg,19000,2
-MNU_1042,Susu Kental Tak Manis,138.0,7.0,7.9,9.9,43.35,0,Mode Darurat,9000,-3
-MNU_1043,Susu Kerbau,160.0,6.3,12.0,7.1,42.75,0,Mode Darurat,9000,-3
-MNU_1044,Susu Sapi,61.0,3.2,3.5,4.3,33.0,0,Mode Darurat,9000,-4
-MNU_1045,Susu skim bubuk,359.0,35.6,1.0,52.0,86.69,2,Mode Sehat / Sultan,37000,8
-MNU_1046,Susupan,87.0,5.3,5.2,6.3,37.87,0,Mode Darurat,9000,-3
-MNU_1047,Suweg kukus,90.0,1.5,0.1,21.9,33.74,0,Mode Darurat,9000,-4
-MNU_1048,Suweg mentah,69.0,1.0,0.1,15.7,31.19,0,Mode Darurat,9000,-5
-MNU_1049,Suweg talas segar,74.0,1.4,0.1,17.2,32.27,0,Mode Darurat,9000,-4
-MNU_1050,Suwir-suwir,347.0,0.5,0.9,84.2,48.85,1,Mode Warteg,16000,1
-MNU_1051,Tahu,68.0,7.8,4.6,1.6,40.6,0,Mode Darurat,9000,-3
-MNU_1052,Tahu goreng,115.0,9.7,8.5,2.5,45.89,0,Mode Darurat,9000,-3
-MNU_1053,Tahu telur,328.0,12.6,19.9,24.6,62.72,1,Mode Warteg,20000,3
-MNU_1054,Takwa,148.0,13.8,8.5,4.0,54.32,0,Mode Darurat,9000,-3
-MNU_1055,Talas bogor kukus,120.0,1.5,0.3,28.2,35.86,0,Mode Darurat,9000,-4
-MNU_1056,Talas pontianak segar,163.0,2.3,0.5,36.4,40.11,0,Mode Darurat,9000,-3
-MNU_1057,Talas viqueque segar,115.0,1.8,0.5,25.9,35.84,0,Mode Darurat,9000,-4
-MNU_1058,Tales kukus,120.0,1.5,0.3,28.2,35.86,0,Mode Darurat,9000,-4
-MNU_1059,Tales mentah,98.0,1.9,0.2,23.7,34.99,0,Mode Darurat,9000,-4
-MNU_1060,Taoco,166.0,10.4,4.9,24.1,52.1,0,Mode Darurat,9000,-3
-MNU_1061,Taoge goreng,88.0,3.2,2.1,14.0,35.44,0,Mode Darurat,9000,-4
-MNU_1062,Taoge kacang kedelai segar,76.0,9.0,2.6,6.4,43.58,0,Mode Darurat,9000,-3
-MNU_1063,Taokoa,104.0,12.9,6.8,1.2,50.58,0,Mode Darurat,9000,-3
-MNU_1064,Tapai beras,99.0,1.7,0.3,22.4,34.53,0,Mode Darurat,9000,-4
-MNU_1065,Tapai ketan hitam,166.0,3.8,1.0,34.4,42.48,0,Mode Darurat,9000,-3
-MNU_1066,Tapai ketan putih,172.0,3.0,0.5,37.5,41.81,0,Mode Darurat,10000,-3
-MNU_1067,Tapai singkong,169.0,1.4,0.3,40.2,39.38,0,Mode Darurat,10000,-3
-MNU_1068,Tauco cap DAS cake,358.0,7.5,4.3,70.4,61.6,1,Mode Warteg,20000,3
-MNU_1069,Tauji cap singa,277.0,9.1,4.7,49.6,58.05,1,Mode Warteg,19000,2
-MNU_1070,Tedong pallu basa masakan,83.0,10.4,3.4,2.8,45.73,0,Mode Darurat,9000,-3
-MNU_1071,Teh,132.0,19.5,0.7,67.8,71.65,2,Mode Sehat / Sultan,29000,5
-MNU_1072,Teh hijau daun kering,300.0,28.3,4.8,53.6,84.4,2,Mode Sehat / Sultan,33000,7
-MNU_1073,Teh melati daun kering,299.0,24.1,3.5,59.0,85.07,2,Mode Sehat / Sultan,31000,8
-MNU_1074,Tekokak kering,294.0,8.3,1.7,72.6,60.51,1,Mode Warteg,19000,3
-MNU_1075,Tekwan,53.0,1.9,0.9,9.4,31.17,0,Mode Darurat,8000,-5
-MNU_1076,Telur Ayam,162.0,12.8,11.5,0.7,52.81,2,Mode Sehat / Sultan,25000,5
-MNU_1077,Telur Ayam bagian kuning,361.0,19.3,31.9,0.7,68.84,2,Mode Sehat / Sultan,29000,5
-MNU_1078,Telur Ayam bagian putih,50.0,10.8,0.0,0.8,44.73,0,Mode Darurat,8000,-3
-MNU_1079,Telur Ayam ceplok,383.0,15.1,32.9,8.3,63.45,2,Mode Sehat / Sultan,27000,5
-MNU_1080,Telur Ayam dadar,251.0,16.3,19.4,1.4,62.52,2,Mode Sehat / Sultan,27000,5
-MNU_1081,Telur ayam kampung,179.0,13.6,13.3,4.4,55.36,2,Mode Sehat / Sultan,26000,5
-MNU_1082,Telur bebek bagian kuning segar,386.0,17.0,35.0,0.8,65.06,2,Mode Sehat / Sultan,28000,5
-MNU_1083,Telur Bebek bagian putih,54.0,11.0,0.0,0.8,45.23,0,Mode Darurat,8000,-3
-MNU_1084,Telur bebek bagian putih segar,54.0,11.0,0.0,0.8,45.23,0,Mode Darurat,8000,-3
-MNU_1085,Telur Bebek ceplok,320.0,15.1,30.5,0.9,60.58,2,Mode Sehat / Sultan,27000,5
-MNU_1086,Telur Bebek dadar,301.0,20.0,23.7,0.0,70.06,2,Mode Sehat / Sultan,29000,5
-MNU_1087,Telur bebek tambak segar,187.0,10.9,12.4,7.9,51.67,0,Mode Darurat,10000,-3
-MNU_1088,Telur Bebek telur asin,195.0,13.6,13.6,1.4,55.64,2,Mode Sehat / Sultan,26000,5
-MNU_1089,Telur burung puyuh segar,116.0,10.7,7.0,1.6,47.48,0,Mode Darurat,9000,-3
-MNU_1090,Telur Penyu,144.0,12.0,10.2,0.0,50.62,0,Mode Darurat,9000,-3
-MNU_1091,Telur Terubuk,425.0,31.0,28.0,10.0,81.92,2,Mode Sehat / Sultan,35000,7
-MNU_1092,Tempe bongkrek,119.0,4.4,3.5,18.3,39.33,0,Mode Darurat,9000,-3
-MNU_1093,Tempe Gembus,73.0,5.7,1.3,4.2,37.66,0,Mode Darurat,9000,-3
-MNU_1094,Tempe gembus yogya,76.0,6.8,0.7,10.6,40.48,0,Mode Darurat,9000,-3
-MNU_1095,Tempe Goreng,328.0,18.4,23.2,12.8,70.42,2,Mode Sehat / Sultan,28000,5
-MNU_1096,Tempe kacang babi,139.0,12.5,0.8,21.9,54.16,0,Mode Darurat,9000,-3
-MNU_1097,Tempe kacang belimbing,212.0,17.5,10.0,12.9,64.4,0,Mode Darurat,10000,-3
-MNU_1098,Tempe kedelai + jagung,143.0,12.0,5.5,11.4,52.1,0,Mode Darurat,9000,-3
-MNU_1099,Tempe kedelai murni goreng,350.0,24.5,26.6,10.4,79.24,2,Mode Sehat / Sultan,32000,6
-MNU_1100,Tempe kedelai murni mentah,201.0,20.8,8.8,13.5,69.51,2,Mode Sehat / Sultan,30000,5
-MNU_1101,Tempe koro benguk,141.0,10.2,1.3,23.2,50.59,0,Mode Darurat,9000,-3
-MNU_1102,Tempe lamtoro var. gung dengan kulit,146.0,11.7,2.3,19.6,52.82,0,Mode Darurat,9000,-3
-MNU_1103,Tempe lamtoro var. gung tanpa kulit,131.0,18.0,0.8,13.0,61.8,0,Mode Darurat,9000,-3
-MNU_1104,Tempe pasar segar,150.0,14.0,7.7,9.1,55.42,0,Mode Darurat,9000,-3
-MNU_1105,Tempe pasar goreng,336.0,20.0,28.0,7.8,71.17,2,Mode Sehat / Sultan,29000,5
-MNU_1106,Tempe Sayur,240.0,6.0,2.7,49.3,51.27,1,Mode Warteg,17000,1
-MNU_1107,Tempoya,110.0,1.7,1.3,21.9,34.93,0,Mode Darurat,9000,-4
-MNU_1108,Tempuyak,126.0,1.1,2.2,25.7,35.12,0,Mode Darurat,9000,-4
-MNU_1109,Tepung Arrowroot,355.0,0.7,0.2,85.2,49.39,1,Mode Warteg,16000,1
-MNU_1110,Tepung Beras,364.0,7.0,0.5,80.0,60.97,1,Mode Warteg,19000,3
-MNU_1111,Tepung beras mentah,353.0,7.0,0.5,80.0,60.5,1,Mode Warteg,19000,3
-MNU_1112,Tepung Ganyong,353.0,0.8,1.7,83.6,49.69,1,Mode Warteg,16000,1
-MNU_1113,Tepung Gaplek,363.0,1.1,0.5,88.2,50.0,1,Mode Warteg,16000,1
-MNU_1114,Tepung Garut (arrowroot),355.0,0.7,0.2,85.2,49.39,1,Mode Warteg,16000,1
-MNU_1115,Tepung Hunkwee,364.0,4.5,1.0,83.5,56.34,1,Mode Warteg,18000,2
-MNU_1116,Tepung Ikan,316.0,60.1,6.5,22.4,80.92,2,Mode Sehat / Sultan,38000,6
-MNU_1117,Tepung Jagung Kuning,355.0,9.2,3.9,73.7,64.75,1,Mode Warteg,21000,4
-MNU_1118,Tepung jagung putih,355.0,9.2,3.9,73.7,64.75,1,Mode Warteg,21000,4
-MNU_1119,Tepung Jalejo,388.0,19.0,7.5,61.2,80.82,2,Mode Sehat / Sultan,29000,6
-MNU_1120,Tepung Kacang Kedelai,347.0,35.9,20.6,29.9,83.23,2,Mode Sehat / Sultan,37000,7
-MNU_1121,Tepung Kentang,347.0,0.3,0.1,85.6,48.33,1,Mode Warteg,16000,1
-MNU_1122,Tepung Mocaf,350.0,1.2,0.6,85.0,50.04,1,Mode Warteg,16000,1
-MNU_1123,Tepung Pisang,338.0,2.9,0.4,80.6,52.95,1,Mode Warteg,17000,1
-MNU_1124,Tepung Sagu,353.0,0.7,0.2,84.7,49.38,1,Mode Warteg,16000,1
-MNU_1125,Tepung Sente,326.0,4.0,0.4,76.7,54.79,1,Mode Warteg,18000,1
-MNU_1126,Tepung singkong/ Tapioka,363.0,1.1,0.5,88.2,50.0,0,Mode Darurat,11000,-3
-MNU_1127,Tepung Sukun,353.0,2.9,0.5,84.4,53.08,1,Mode Warteg,17000,1
-MNU_1128,Tepung Susu,509.0,24.6,30.0,36.2,88.32,2,Mode Sehat / Sultan,32000,8
-MNU_1129,Tepung Susu Asam untuk bayi,418.0,19.0,9.0,65.5,82.66,2,Mode Sehat / Sultan,29000,7
-MNU_1130,Tepung Susu Skim,362.0,35.6,1.0,52.0,86.82,2,Mode Sehat / Sultan,37000,8
-MNU_1131,Tepung Tales Beneng,332.0,5.7,0.6,76.1,57.96,1,Mode Warteg,19000,2
-MNU_1132,Tepung Terigu,365.0,8.9,1.3,77.3,64.54,1,Mode Warteg,20000,4
-MNU_1133,Tepung Ubi Ungu,354.0,2.8,0.6,84.4,52.96,0,Mode Darurat,11000,-3
-MNU_1134,Terasi,155.0,22.3,2.9,9.9,69.57,2,Mode Sehat / Sultan,30000,5
-MNU_1135,Terasi dobo,191.0,33.1,3.6,6.6,73.5,2,Mode Sehat / Sultan,36000,5
-MNU_1136,Terasi Merah,174.0,30.0,3.5,3.5,72.36,2,Mode Sehat / Sultan,34000,5
-MNU_1137,Teri balado masakan,365.0,23.7,22.3,17.5,81.75,2,Mode Sehat / Sultan,31000,7
-MNU_1138,Teripang dendeng mentah,462.0,39.1,32.4,3.5,81.17,2,Mode Sehat / Sultan,38000,7
-MNU_1139,Terong + Oncom makanan,285.0,4.3,25.7,9.5,41.57,0,Mode Darurat,11000,-3
-MNU_1140,Terong Belanda,48.0,1.5,0.3,11.3,30.55,0,Mode Darurat,8000,-5
-MNU_1141,Terong hintalo segar,45.0,1.9,0.8,7.5,30.58,0,Mode Darurat,8000,-5
-MNU_1142,Terung belanda segar,52.0,2.1,1.1,8.6,31.36,0,Mode Darurat,8000,-5
-MNU_1143,Terung bengkulu segar,52.0,1.1,0.4,11.2,30.04,0,Mode Darurat,8000,-5
-MNU_1144,Tespong daun,59.0,2.9,0.3,13.9,33.69,0,Mode Darurat,9000,-4
-MNU_1145,Tim (nasi tim),120.0,2.4,0.4,26.0,37.07,0,Mode Darurat,9000,-3
-MNU_1146,Tinoransak masakan,516.0,17.7,49.5,0.0,66.85,1,Mode Warteg,21000,4
-MNU_1147,Tipa-tipa,355.0,6.2,1.2,79.8,59.28,1,Mode Warteg,19000,2
-MNU_1148,Tiwul,353.0,2.4,1.1,83.4,52.38,1,Mode Warteg,17000,1
-MNU_1149,Tiwul Instan,395.0,3.2,8.5,76.5,56.42,0,Mode Darurat,12000,-3
-MNU_1150,Toge -Tahu makanan,392.0,5.4,28.5,28.4,49.55,1,Mode Warteg,16000,1
-MNU_1151,Toge Goreng,93.6,4.4,1.8,15.1,37.82,0,Mode Darurat,9000,-3
-MNU_1152,Toge kedelai,67.0,9.0,2.6,6.4,43.2,0,Mode Darurat,9000,-3
-MNU_1153,Tumis bandeng,189.0,11.3,15.7,0.6,51.45,0,Mode Darurat,10000,-3
-MNU_1154,Tumis bayam bersantan,48.0,1.4,4.2,2.6,29.22,0,Mode Darurat,8000,-5
-MNU_1155,Ubi Cilembu,186.0,1.9,0.2,44.3,41.48,0,Mode Darurat,10000,-3
-MNU_1156,Ubi Jalar Goreng,160.0,3.7,1.3,55.3,44.84,0,Mode Darurat,9000,-3
-MNU_1157,Ubi jalar kuning kukus,100.0,0.7,0.3,23.8,33.09,0,Mode Darurat,9000,-4
-MNU_1158,Ubi jalar kuning segar,119.0,0.5,0.4,25.1,33.74,0,Mode Darurat,9000,-4
-MNU_1159,Ubi jalar manis segar,83.0,1.5,0.2,18.8,33.03,0,Mode Darurat,9000,-4
-MNU_1160,Ubi Jalar Merah,123.0,1.8,0.7,27.9,36.45,0,Mode Darurat,9000,-3
-MNU_1161,Ubi jalar merah segar,151.0,1.6,0.3,35.4,38.3,0,Mode Darurat,9000,-3
-MNU_1162,Ubi Jalar Putih,123.0,1.8,0.7,27.9,36.45,0,Mode Darurat,9000,-3
-MNU_1163,Ubi Jalar Rebus,114.0,1.4,9.6,25.6,35.09,0,Mode Darurat,9000,-4
-MNU_1164,Ubi Jalar Sayur,184.0,1.4,0.3,22.5,37.65,0,Mode Darurat,10000,-3
-MNU_1165,Ubi jalar tinta/ kemayung,108.0,0.5,0.4,25.6,33.34,0,Mode Darurat,9000,-4
-MNU_1166,Ubi jalar tinta/ kemayung kukus,165.0,0.9,0.2,39.8,38.32,0,Mode Darurat,9000,-3
-MNU_1167,Uceng/ bunga melinjo segar,82.0,5.8,1.3,11.7,39.21,0,Mode Darurat,9000,-3
-MNU_1168,Udang besar segar,56.0,11.4,0.6,1.2,46.04,0,Mode Darurat,8000,-3
-MNU_1169,Udang galah segar,81.0,16.5,0.3,3.0,55.84,2,Mode Sehat / Sultan,27000,5
-MNU_1170,Udang kering,295.0,62.4,2.3,1.8,77.28,2,Mode Sehat / Sultan,38000,6
-MNU_1171,Udang kering mentah,278.0,62.6,4.1,2.2,76.61,2,Mode Sehat / Sultan,38000,5
-MNU_1172,Udang papay mentah,273.0,47.8,3.8,12.5,77.77,2,Mode Sehat / Sultan,38000,6
-MNU_1173,Udang segar,91.0,21.0,0.2,0.1,63.38,2,Mode Sehat / Sultan,30000,5
-MNU_1174,Ulat sagu panggang,380.0,11.9,30.3,14.9,59.73,1,Mode Warteg,19000,2
-MNU_1175,Ulat sagu segar,241.0,5.8,21.6,5.8,42.93,0,Mode Darurat,10000,-3
-MNU_1176,Umbi Uwi segar,120.0,2.8,0.5,82.3,43.29,0,Mode Darurat,9000,-3
-MNU_1177,Usus Sapi,130.0,14.0,7.2,1.5,53.56,2,Mode Sehat / Sultan,26000,5
-MNU_1178,Uwi,101.0,2.0,0.2,19.8,34.77,0,Mode Darurat,9000,-4
-MNU_1179,Vermicelli,363.0,8.7,0.4,78.7,63.93,1,Mode Warteg,20000,3
-MNU_1180,Wajit camilan,303.0,6.3,2.7,63.3,56.32,1,Mode Warteg,18000,2
-MNU_1181,Waluh balamak,45.0,0.8,0.9,8.1,28.83,0,Mode Darurat,8000,-5
-MNU_1182,Widaran,424.0,1.3,10.7,80.7,53.93,1,Mode Warteg,18000,1
-MNU_1183,Wijen,568.0,19.3,51.1,18.1,73.62,2,Mode Sehat / Sultan,29000,5
-MNU_1184,Wingko babat,355.0,3.2,15.1,51.4,49.52,1,Mode Warteg,16000,1
-MNU_1185,Woku ubi,143.0,3.1,7.8,15.0,37.74,0,Mode Darurat,9000,-3
-MNU_1186,Worst (sosis daging),452.0,14.5,42.3,2.3,61.48,1,Mode Warteg,20000,3
-MNU_1187,Wortel Segar,42.0,1.2,0.6,9.3,29.52,0,Mode Darurat,8000,-5
-MNU_1188,Yangko,254.0,3.0,1.1,58.1,48.04,1,Mode Warteg,16000,1
-MNU_1189,Yoghurt,52.0,3.3,2.5,4.0,32.74,0,Mode Darurat,8000,-4
+menu_id,name,calories,proteins,fat,carbohydrate,paired_with_rice,nutrition_score,tier_id,tier_name,estimated_price_idr,health_delta
+MNU_0001,Abon + Nasi Putih,475.0,12.8,28.7,42.9,True,68.4,1,Mode Warteg,20000,3
+MNU_0002,Abon haruwan + Nasi Putih,708.0,27.3,37.3,64.2,True,88.63,2,Mode Sehat / Sultan,29000,6
+MNU_0003,Angsa + Nasi Putih,549.0,20.0,31.8,42.9,True,82.46,1,Mode Warteg,22000,5
+MNU_0004,Anyang sayur + Nasi Putih,321.0,7.0,8.2,53.2,True,55.91,0,Mode Darurat,9000,-3
+MNU_0005,Ares sayur + Nasi Putih,308.0,4.5,7.5,54.1,True,51.36,0,Mode Darurat,9000,-3
+MNU_0006,Arwan sirsir + Nasi Putih,472.0,6.0,25.3,53.6,True,57.27,0,Mode Darurat,11000,-3
+MNU_0007,Asam masak di pohon + Nasi Putih,434.0,6.4,0.9,105.4,True,58.34,0,Mode Darurat,10000,-3
+MNU_0008,Asinan Bogor sayuran + Nasi Putih,293.0,7.5,2.9,57.7,True,56.23,0,Mode Darurat,9000,-3
+MNU_0009,Ayam + Nasi Putih,497.0,21.8,25.3,42.9,True,85.26,2,Mode Sehat / Sultan,26000,5
+MNU_0010,Ayam  goreng Kentuckysayap + Nasi Putih,492.0,39.5,15.5,44.5,True,92.08,2,Mode Sehat / Sultan,37000,7
+MNU_0011,Ayam ampela goreng + Nasi Putih,465.0,35.9,11.5,52.8,True,92.15,2,Mode Sehat / Sultan,34000,7
+MNU_0012,Ayam goreng church texa sayap + Nasi Putih,490.0,37.6,16.3,44.4,True,91.99,2,Mode Sehat / Sultan,35000,7
+MNU_0013,Ayam goreng church texas dada + Nasi Putih,533.0,38.8,20.9,43.3,True,93.6,2,Mode Sehat / Sultan,36000,7
+MNU_0014,Ayam goreng kalasan paha + Nasi Putih,470.0,41.0,12.5,44.2,True,91.14,2,Mode Sehat / Sultan,37000,6
+MNU_0015,Ayam goreng kentucky dada + Nasi Putih,493.0,37.8,17.1,43.0,True,91.91,2,Mode Sehat / Sultan,36000,7
+MNU_0016,Ayam goreng Kentucky paha + Nasi Putih,481.0,35.7,16.4,44.0,True,91.56,2,Mode Sehat / Sultan,34000,7
+MNU_0017,Ayam goreng mbok berek dada + Nasi Putih,490.0,42.8,13.9,43.9,True,91.92,2,Mode Sehat / Sultan,38000,7
+MNU_0018,Ayam goreng paha + Nasi Putih,482.0,34.6,16.0,44.6,True,91.69,2,Mode Sehat / Sultan,34000,7
+MNU_0019,Ayam goreng pasundan dada + Nasi Putih,441.0,41.5,9.3,43.6,True,89.86,2,Mode Sehat / Sultan,38000,6
+MNU_0020,Ayam goreng pasundan paha + Nasi Putih,440.0,36.7,11.7,43.2,True,89.77,2,Mode Sehat / Sultan,35000,6
+MNU_0021,Ayam goreng pioneer dada + Nasi Putih,490.0,41.0,15.0,43.5,True,91.86,2,Mode Sehat / Sultan,37000,7
+MNU_0022,Ayam goreng sukabumi dada + Nasi Putih,439.0,40.3,9.5,43.9,True,89.82,2,Mode Sehat / Sultan,37000,6
+MNU_0023,Ayam goreng sukabumi paha + Nasi Putih,478.0,39.3,14.6,43.4,True,91.35,2,Mode Sehat / Sultan,36000,7
+MNU_0024,Ayam taliwang masakan + Nasi Putih,459.0,21.8,20.4,45.6,True,85.07,2,Mode Sehat / Sultan,26000,5
+MNU_0025,Ayam usus goreng + Nasi Putih,668.0,48.8,26.6,56.8,True,92.44,2,Mode Sehat / Sultan,38000,7
+MNU_0026,Babat + Nasi Putih,308.0,21.2,4.5,42.9,True,77.5,1,Mode Warteg,22000,5
+MNU_0027,Bagea kw 1,416.0,6.5,9.4,76.3,False,61.88,0,Mode Darurat,10000,-3
+MNU_0028,Bagea kw 2,382.0,0.3,3.5,87.2,False,48.65,0,Mode Darurat,10000,-3
+MNU_0029,Bakpia kue,272.0,8.7,6.7,44.1,False,55.44,0,Mode Darurat,9000,-3
+MNU_0030,Bakwan + Nasi Putih,475.0,11.8,10.5,81.9,True,72.31,1,Mode Warteg,21000,4
+MNU_0031,Batar daan + Nasi Putih,302.0,5.8,2.5,62.5,True,54.46,0,Mode Darurat,9000,-3
+MNU_0032,Bayam tumis + oncom + Nasi Putih,297.0,7.3,7.0,49.8,True,54.95,0,Mode Darurat,9000,-3
+MNU_0033,Bebek (itik) + Nasi Putih,521.0,19.6,28.9,42.9,True,81.51,1,Mode Warteg,22000,5
+MNU_0034,Bebek daging goreng + Nasi Putih,495.0,27.6,21.0,47.4,True,92.62,2,Mode Sehat / Sultan,29000,7
+MNU_0035,Beberuk + Nasi Putih,260.0,4.7,5.5,46.4,True,48.63,0,Mode Darurat,9000,-3
+MNU_0036,Beef burger,258.0,10.6,9.5,32.5,False,56.38,1,Mode Warteg,17000,1
+MNU_0037,Beef teriyaki masakan + Nasi Putih,346.0,12.2,3.4,65.2,True,67.27,1,Mode Warteg,19000,3
+MNU_0038,Beef yakiniku masakan + Nasi Putih,327.0,13.4,1.4,63.6,True,68.25,1,Mode Warteg,20000,3
+MNU_0039,Bekasam + Nasi Putih,311.0,15.5,5.2,49.0,True,69.02,1,Mode Warteg,20000,3
+MNU_0040,Bekasang + Nasi Putih,273.0,15.0,2.3,46.5,True,66.28,1,Mode Warteg,19000,3
+MNU_0041,Belut goreng + Nasi Putih,612.0,29.5,19.7,74.9,True,98.67,2,Mode Sehat / Sultan,31000,8
+MNU_0042,Betok wadi masakan + Nasi Putih,340.0,19.9,7.3,47.0,True,77.23,1,Mode Warteg,22000,5
+MNU_0043,Bihun,360.0,4.7,0.1,82.1,False,55.77,0,Mode Darurat,10000,-3
+MNU_0044,Bihun goreng instan,381.0,6.1,3.9,80.3,False,59.21,0,Mode Darurat,10000,-3
+MNU_0045,Biskuit,458.0,6.9,14.4,75.1,False,64.43,0,Mode Darurat,11000,-3
+MNU_0046,Botok lamtoro + Nasi Putih,381.0,15.3,10.0,55.9,True,72.54,1,Mode Warteg,21000,4
+MNU_0047,Brem,249.0,3.4,0.4,58.0,False,47.66,0,Mode Darurat,8000,-3
+MNU_0048,Brondong,400.0,4.0,0.7,95.3,False,54.39,0,Mode Darurat,10000,-3
+MNU_0049,Brongkos + Nasi Putih,336.0,18.9,3.6,55.5,True,76.61,1,Mode Warteg,22000,5
+MNU_0050,Bulgogi masakan + Nasi Putih,267.0,15.0,5.2,44.3,True,65.72,1,Mode Warteg,19000,3
+MNU_0051,Bulung Jajan + Nasi Putih,407.0,20.5,0.5,90.5,True,82.74,1,Mode Warteg,22000,5
+MNU_0052,Bulung Sangu + Nasi Putih,432.0,18.3,0.5,98.9,True,78.93,1,Mode Warteg,22000,5
+MNU_0053,Buncis asam + Nasi Putih,255.0,8.7,0.8,51.4,True,55.77,1,Mode Warteg,16000,1
+MNU_0054,Buntil + Nasi Putih,301.0,8.0,6.6,50.8,True,56.42,0,Mode Darurat,9000,-3
+MNU_0055,Cakalang asar (asap papua) + Nasi Putih,350.0,23.7,4.1,53.1,True,84.81,2,Mode Sehat / Sultan,27000,5
+MNU_0056,Cake tape,323.0,4.9,11.5,50.1,False,52.07,0,Mode Darurat,9000,-3
+MNU_0057,Cammetutu + Nasi Putih,297.0,6.8,6.3,51.6,True,54.37,0,Mode Darurat,9000,-3
+MNU_0058,Cap cai sayur + Nasi Putih,292.0,9.4,6.6,47.1,True,57.85,1,Mode Warteg,17000,1
+MNU_0059,Cassavastick,460.0,0.8,18.7,17.2,False,43.99,0,Mode Darurat,11000,-3
+MNU_0060,Ceriping getuk singkong,462.0,1.2,20.7,67.7,False,51.87,0,Mode Darurat,11000,-3
+MNU_0061,Chicken teriyaki masakan + Nasi Putih,363.0,16.6,9.9,50.4,True,73.18,1,Mode Warteg,21000,4
+MNU_0062,Chikiniku masakan + Nasi Putih,338.0,13.4,1.7,65.7,True,69.0,1,Mode Warteg,20000,3
+MNU_0063,Combro,210.0,1.6,6.6,35.8,False,39.94,0,Mode Darurat,8000,-4
+MNU_0064,Corned Beef + Nasi Putih,436.0,19.6,25.3,42.9,True,79.11,1,Mode Warteg,22000,5
+MNU_0065,Coto mangkasara sapi masakan + Nasi Putih,279.0,9.6,6.3,44.3,True,57.25,1,Mode Warteg,17000,1
+MNU_0066,Cue Selar Kuning + Nasi Putih,340.0,30.6,2.6,42.9,True,85.62,2,Mode Sehat / Sultan,31000,5
+MNU_0067,Cumi-cumi goreng + Nasi Putih,460.0,44.2,10.4,42.9,True,90.54,2,Mode Sehat / Sultan,38000,6
+MNU_0068,Daging Anak Sapi + Nasi Putih,385.0,22.7,12.3,42.9,True,83.15,2,Mode Sehat / Sultan,27000,5
+MNU_0069,Daging Asap + Nasi Putih,386.0,35.6,6.3,42.9,True,87.51,2,Mode Sehat / Sultan,34000,6
+MNU_0070,Daging Domba + Nasi Putih,401.0,20.7,15.1,42.9,True,80.49,2,Mode Sehat / Sultan,25000,5
+MNU_0071,Daging Kambing + Nasi Putih,349.0,20.2,9.5,42.9,True,77.52,2,Mode Sehat / Sultan,25000,5
+MNU_0072,Daging Sapi + Nasi Putih,402.0,22.4,14.3,42.9,True,83.35,2,Mode Sehat / Sultan,26000,5
+MNU_0073,Deblo + Nasi Putih,455.0,5.6,15.3,95.9,True,56.97,0,Mode Darurat,11000,-3
+MNU_0074,Dendeng belut goreng + Nasi Putih,577.0,59.3,14.4,50.9,True,96.47,2,Mode Sehat / Sultan,38000,8
+MNU_0075,Dendeng Daging Sapi + Nasi Putih,628.0,58.6,9.3,42.9,True,93.5,2,Mode Sehat / Sultan,38000,7
+MNU_0076,Djibokum masakan + Nasi Putih,443.0,13.6,2.6,83.8,True,73.71,1,Mode Warteg,21000,4
+MNU_0077,Dodol,395.0,3.0,5.7,81.2,False,54.51,0,Mode Darurat,10000,-3
+MNU_0078,Dodol bali,298.0,3.7,2.1,65.9,False,51.29,0,Mode Darurat,9000,-3
+MNU_0079,Dodol banjarmasin,368.0,2.6,8.6,70.0,False,52.91,0,Mode Darurat,10000,-3
+MNU_0080,Dodol galamai,348.0,0.4,3.8,76.1,False,48.99,0,Mode Darurat,9000,-3
+MNU_0081,Dodol manado,373.0,4.3,16.5,51.9,False,51.13,0,Mode Darurat,10000,-3
+MNU_0082,Empal (daging) Goreng masakan + Nasi Putih,443.0,39.8,7.2,53.0,True,91.27,2,Mode Sehat / Sultan,37000,7
+MNU_0083,Empal Goreng + Nasi Putih,785.0,22.1,57.3,42.9,True,71.15,1,Mode Warteg,20000,4
+MNU_0084,Fillet o-fish + Nasi Putih,465.0,15.9,16.2,62.2,True,77.87,1,Mode Warteg,22000,5
+MNU_0085,Gatot,347.0,1.3,0.7,83.8,False,49.35,0,Mode Darurat,9000,-3
+MNU_0086,Gemblong,274.0,1.7,5.4,55.5,False,45.51,0,Mode Darurat,9000,-3
+MNU_0087,Gendar goreng + Nasi Putih,602.0,10.0,28.5,74.9,True,71.73,1,Mode Warteg,20000,4
+MNU_0088,Geplak,350.0,1.4,14.4,53.6,False,47.87,0,Mode Darurat,10000,-3
+MNU_0089,Geplak jahe,462.0,3.1,24.4,57.7,False,52.89,0,Mode Darurat,11000,-3
+MNU_0090,Gete kuah asam masakan + Nasi Putih,270.0,11.8,2.3,48.9,True,61.18,1,Mode Warteg,18000,2
+MNU_0091,Getuk goreng,360.0,1.3,6.4,74.3,False,51.03,0,Mode Darurat,10000,-3
+MNU_0092,Getuk singkong,204.0,0.5,1.4,47.4,False,39.5,0,Mode Darurat,8000,-4
+MNU_0093,Ginjal Domba + Nasi Putih,300.0,20.2,3.6,43.9,True,75.65,1,Mode Warteg,21000,5
+MNU_0094,Ginjal Sapi + Nasi Putih,336.0,18.6,8.4,43.8,True,74.46,1,Mode Warteg,21000,4
+MNU_0095,Gudeg sayur + Nasi Putih,355.0,6.9,9.5,58.9,True,57.95,0,Mode Darurat,10000,-3
+MNU_0096,Gulai ikan masakan + Nasi Putih,301.0,20.1,3.6,45.4,True,75.74,2,Mode Sehat / Sultan,25000,5
+MNU_0097,Gulai ikan paya masakan + Nasi Putih,343.0,13.6,10.1,47.9,True,67.03,1,Mode Warteg,19000,3
+MNU_0098,Gulai kambing + Nasi Putih,321.0,7.8,9.7,49.1,True,56.66,1,Mode Warteg,17000,1
+MNU_0099,Gulai keumamah masakan + Nasi Putih,305.0,9.5,8.5,46.1,True,58.41,1,Mode Warteg,17000,1
+MNU_0100,Gulai pakis + Nasi Putih,338.0,7.6,11.7,48.9,True,57.0,1,Mode Warteg,17000,1
+MNU_0101,Gulai pliek + Nasi Putih,371.0,10.9,15.2,46.1,True,63.44,1,Mode Warteg,18000,2
+MNU_0102,Gulai tiram masakan + Nasi Putih,327.0,12.6,7.5,50.7,True,65.1,1,Mode Warteg,19000,3
+MNU_0103,Gurame asem manis masakan + Nasi Putih,387.0,16.3,10.4,55.6,True,74.4,1,Mode Warteg,21000,4
+MNU_0104,Gurandil + Nasi Putih,413.0,4.1,2.8,91.4,True,55.64,0,Mode Darurat,10000,-3
+MNU_0105,Ham + Nasi Putih,584.0,20.5,35.3,43.2,True,83.39,1,Mode Warteg,22000,5
+MNU_0106,Hati Sapi + Nasi Putih,331.0,23.3,3.5,48.9,True,82.78,2,Mode Sehat / Sultan,27000,5
+MNU_0107,Havermout,390.0,14.2,7.4,68.2,False,72.82,1,Mode Warteg,21000,4
+MNU_0108,Ikan asar merah masakan + Nasi Putih,341.0,21.3,6.2,48.5,True,79.81,2,Mode Sehat / Sultan,26000,5
+MNU_0109,Ikan Bader (Tawes) + Nasi Putih,393.0,22.6,13.3,42.9,True,83.31,2,Mode Sehat / Sultan,27000,5
+MNU_0110,Ikan Bandeng + Nasi Putih,324.0,23.6,5.1,42.9,True,82.14,2,Mode Sehat / Sultan,27000,5
+MNU_0111,Ikan bandeng presto masakan + Nasi Putih,491.0,20.7,20.6,54.2,True,85.78,2,Mode Sehat / Sultan,25000,5
+MNU_0112,Ikan baung bakar + Nasi Putih,339.0,21.4,6.1,48.1,True,79.84,2,Mode Sehat / Sultan,26000,5
+MNU_0113,Ikan Bawal + Nasi Putih,291.0,22.6,2.0,42.9,True,79.13,2,Mode Sehat / Sultan,27000,5
+MNU_0114,Ikan Bekasang + Nasi Putih,333.0,17.6,1.0,50.3,True,73.59,1,Mode Warteg,21000,4
+MNU_0115,Ikan Belida bakar + Nasi Putih,323.0,21.6,3.3,50.1,True,79.8,2,Mode Sehat / Sultan,26000,5
+MNU_0116,Ikan Beunteur + Nasi Putih,261.0,17.6,0.3,42.9,True,69.6,1,Mode Warteg,20000,4
+MNU_0117,Ikan Ekor Kuning + Nasi Putih,304.0,20.6,4.3,42.9,True,76.34,2,Mode Sehat / Sultan,25000,5
+MNU_0118,Ikan gete goreng + Nasi Putih,462.0,26.7,19.7,43.1,True,90.65,2,Mode Sehat / Sultan,29000,6
+MNU_0119,Ikan Kembung + Nasi Putih,298.0,25.6,1.3,42.9,True,83.9,2,Mode Sehat / Sultan,28000,5
+MNU_0120,Ikan Lais bakar + Nasi Putih,342.0,21.1,6.8,48.3,True,79.49,2,Mode Sehat / Sultan,26000,5
+MNU_0121,Ikan Layang + Nasi Putih,304.0,25.6,2.0,42.9,True,84.14,2,Mode Sehat / Sultan,28000,5
+MNU_0122,Ikan Lele goreng + Nasi Putih,447.0,23.5,19.4,42.9,True,87.02,2,Mode Sehat / Sultan,27000,6
+MNU_0123,Ikan Lemuru + Nasi Putih,307.0,23.6,3.3,42.9,True,81.44,2,Mode Sehat / Sultan,27000,5
+MNU_0124,Ikan Mas + Nasi Putih,281.0,19.6,2.3,42.9,True,73.74,1,Mode Warteg,21000,4
+MNU_0125,Ikan Mas goreng + Nasi Putih,383.0,22.9,12.5,42.9,True,83.4,2,Mode Sehat / Sultan,27000,5
+MNU_0126,Ikan Mas pepes + Nasi Putih,404.0,18.8,11.6,54.7,True,79.12,1,Mode Warteg,22000,5
+MNU_0127,Ikan Mujair dendeng goreng + Nasi Putih,793.0,77.9,27.2,52.1,True,86.47,2,Mode Sehat / Sultan,38000,5
+MNU_0128,Ikan Mujair goreng + Nasi Putih,611.0,50.5,24.2,42.9,True,93.54,2,Mode Sehat / Sultan,38000,7
+MNU_0129,Ikan Mujair pepes + Nasi Putih,316.0,25.3,3.1,43.7,True,84.75,2,Mode Sehat / Sultan,28000,5
+MNU_0130,Ikan Papuyu bakar + Nasi Putih,347.0,21.2,6.4,49.6,True,80.05,2,Mode Sehat / Sultan,26000,5
+MNU_0131,Ikan Patin bakar + Nasi Putih,339.0,21.1,6.6,47.2,True,79.21,2,Mode Sehat / Sultan,26000,5
+MNU_0132,Ikan Pepetek + Nasi Putih,371.0,35.6,4.7,42.9,True,86.89,2,Mode Sehat / Sultan,34000,6
+MNU_0133,Ikan sanggang masakan + Nasi Putih,435.0,25.3,8.0,63.6,True,92.44,2,Mode Sehat / Sultan,28000,7
+MNU_0134,Ikan Tembang + Nasi Putih,399.0,19.6,15.3,42.9,True,78.58,1,Mode Warteg,22000,5
+MNU_0135,Intip goreng + Nasi Putih,669.0,11.2,21.9,105.2,True,68.68,1,Mode Warteg,20000,3
+MNU_0136,Jagung Kuning giling,361.0,8.7,4.5,72.4,False,63.09,1,Mode Warteg,18000,2
+MNU_0137,Jagung Kuning pipil baru,307.0,7.9,3.4,63.6,False,58.3,0,Mode Darurat,9000,-3
+MNU_0138,Jagung Kuning pipil lama,355.0,9.2,3.9,73.7,False,63.86,1,Mode Warteg,18000,2
+MNU_0139,Jagung Putih giling,361.0,8.7,4.5,72.4,False,63.09,1,Mode Warteg,18000,2
+MNU_0140,Jagung Putih pipil baru,307.0,7.9,3.4,63.6,False,58.3,0,Mode Darurat,9000,-3
+MNU_0141,Jagung Putih pipil lama,355.0,9.2,3.9,73.7,False,63.86,1,Mode Warteg,18000,2
+MNU_0142,Jagung titi,374.0,9.4,2.2,79.1,False,64.57,1,Mode Warteg,19000,3
+MNU_0143,Jambal goreng + Nasi Putih,481.0,52.1,9.5,45.2,True,91.73,2,Mode Sehat / Sultan,38000,7
+MNU_0144,Jamur encik + Nasi Putih,491.0,13.0,1.4,104.9,True,71.71,1,Mode Warteg,20000,4
+MNU_0145,Jangang bintatoeng masakan + Nasi Putih,302.0,8.9,2.5,59.4,True,59.16,1,Mode Warteg,17000,1
+MNU_0146,Japilus,500.0,1.2,25.1,67.3,False,52.44,0,Mode Darurat,11000,-3
+MNU_0147,Jenang,381.7,9.5,9.5,65.8,False,64.33,0,Mode Darurat,10000,-3
+MNU_0148,Kabuto + Nasi Putih,445.0,6.2,2.8,78.3,True,62.29,0,Mode Darurat,10000,-3
+MNU_0149,Kadada katembe + Nasi Putih,305.0,8.1,7.2,50.0,True,56.63,0,Mode Darurat,9000,-3
+MNU_0150,Kaholeo masakan + Nasi Putih,608.0,32.3,20.1,72.7,True,98.53,2,Mode Sehat / Sultan,32000,8
+MNU_0151,Kakap + Nasi Putih,287.0,23.6,1.0,42.9,True,80.62,2,Mode Sehat / Sultan,27000,5
+MNU_0152,Kalakai + Nasi Putih,261.0,6.4,7.1,46.3,True,51.48,0,Mode Darurat,9000,-3
+MNU_0153,Kalio jeroan masakan + Nasi Putih,358.0,20.1,9.3,47.0,True,78.3,1,Mode Warteg,22000,5
+MNU_0154,Kalio kikil (tunjang) masakan + Nasi Putih,317.0,17.4,6.0,46.8,True,72.11,1,Mode Warteg,21000,4
+MNU_0155,Kalio otak masakan + Nasi Putih,352.0,11.7,9.1,54.3,True,65.14,1,Mode Warteg,19000,3
+MNU_0156,Kalio telur masakan + Nasi Putih,388.0,14.2,12.7,52.6,True,70.53,1,Mode Warteg,20000,4
+MNU_0157,Karoket,292.0,11.2,11.2,2.8,False,54.58,1,Mode Warteg,16000,1
+MNU_0158,Kecimpring singkong goreng,464.0,1.2,18.6,73.0,False,52.7,0,Mode Darurat,11000,-3
+MNU_0159,Kelepon + Nasi Putih,409.0,9.0,5.7,83.1,True,64.78,1,Mode Warteg,19000,3
+MNU_0160,Kembang tahu + Nasi Putih,575.0,52.5,14.1,66.2,True,98.55,2,Mode Sehat / Sultan,38000,8
+MNU_0161,Kepiting + Nasi Putih,346.0,17.4,4.1,57.0,True,74.74,1,Mode Warteg,21000,5
+MNU_0162,Keremes,475.0,1.6,25.5,64.4,False,51.55,0,Mode Darurat,11000,-3
+MNU_0163,Keripik bayam,586.0,4.9,40.6,50.2,False,54.56,0,Mode Darurat,12000,-3
+MNU_0164,Keripik kentang,448.0,2.7,18.8,67.1,False,53.7,0,Mode Darurat,10000,-3
+MNU_0165,Keripik lampung,485.0,1.7,22.2,69.7,False,53.87,0,Mode Darurat,11000,-3
+MNU_0166,Keripik oncom,598.0,8.3,43.8,42.6,False,57.68,0,Mode Darurat,12000,-3
+MNU_0167,Keripik singkong,478.0,0.9,20.7,72.0,False,52.64,0,Mode Darurat,11000,-3
+MNU_0168,Keripik singkong berbumbu,481.0,2.2,19.7,73.6,False,55.14,0,Mode Darurat,11000,-3
+MNU_0169,Keripik tempe,581.0,12.1,40.6,41.7,False,67.76,1,Mode Warteg,19000,3
+MNU_0170,Keripik tempe abadi murni,542.0,40.3,42.4,11.6,False,83.37,1,Mode Warteg,22000,5
+MNU_0171,Keripik tempe abadi sedang,510.0,12.3,27.9,52.4,False,70.59,1,Mode Warteg,20000,4
+MNU_0172,Keripik tempe abadi telur,529.0,20.8,31.7,40.2,False,82.61,1,Mode Warteg,22000,5
+MNU_0173,Keripik ubi,486.0,0.2,23.9,67.6,False,50.61,0,Mode Darurat,11000,-3
+MNU_0174,Ketapang + Nasi Putih,535.0,14.6,11.3,96.9,True,77.3,1,Mode Warteg,22000,5
+MNU_0175,Ketela Pohon Kuning + Nasi Putih,352.0,4.4,0.6,80.8,True,55.13,0,Mode Darurat,10000,-3
+MNU_0176,Ketupat ketan,212.0,4.0,4.6,38.6,False,44.4,0,Mode Darurat,8000,-3
+MNU_0177,Koro Benguk tempe + Nasi Putih,336.0,13.8,1.6,66.1,True,69.64,1,Mode Warteg,20000,4
+MNU_0178,Koya,366.0,4.2,4.3,77.5,False,55.84,0,Mode Darurat,10000,-3
+MNU_0179,Koya mirasa,370.0,8.0,1.0,82.2,False,61.65,0,Mode Darurat,10000,-3
+MNU_0180,Kripik Tempe Goreng,542.0,40.3,42.4,11.5,False,83.36,1,Mode Warteg,22000,5
+MNU_0181,Kue ali,440.0,3.8,18.5,64.5,False,54.83,0,Mode Darurat,10000,-3
+MNU_0182,Kue bangket,338.0,1.5,1.2,80.3,False,49.81,0,Mode Darurat,9000,-3
+MNU_0183,Kue Bugis,240.0,1.0,4.0,54.0,False,42.74,0,Mode Darurat,8000,-3
+MNU_0184,Kue jahe,425.0,1.6,8.8,84.6,False,52.94,0,Mode Darurat,10000,-3
+MNU_0185,Kue Koya,366.0,4.2,4.3,7.9,False,46.72,0,Mode Darurat,10000,-3
+MNU_0186,Kue lumpur,291.0,3.6,11.1,44.1,False,47.75,0,Mode Darurat,9000,-3
+MNU_0187,Kue Pia,296.0,1.4,1.4,66.4,False,47.46,0,Mode Darurat,9000,-3
+MNU_0188,Kue putu cangkir,304.0,5.3,7.0,54.9,False,52.64,0,Mode Darurat,9000,-3
+MNU_0189,Kue putu singkong,217.0,1.2,0.5,53.2,False,42.02,0,Mode Darurat,8000,-4
+MNU_0190,Kue Satu,393.3,2.7,2.7,79.3,False,54.21,0,Mode Darurat,10000,-3
+MNU_0191,Kue Semprong,380.0,1.0,1.0,92.0,False,49.05,0,Mode Darurat,10000,-3
+MNU_0192,Kue sus,221.0,7.5,10.2,24.8,False,48.63,0,Mode Darurat,8000,-3
+MNU_0193,Kue Tambang,512.0,26.0,26.0,60.4,False,93.95,1,Mode Warteg,22000,5
+MNU_0194,Kue thipan,247.0,2.9,4.2,49.5,False,45.55,0,Mode Darurat,8000,-3
+MNU_0195,Lamtoro tempe + Nasi Putih,337.0,14.6,2.8,63.3,True,70.61,1,Mode Warteg,20000,4
+MNU_0196,Lanting getuk,422.0,0.9,10.8,80.4,False,52.25,0,Mode Darurat,10000,-3
+MNU_0197,Lapis legit,389.0,6.6,15.7,55.5,False,56.12,0,Mode Darurat,10000,-3
+MNU_0198,Lawara jangang masakan + Nasi Putih,354.0,8.6,11.2,53.0,True,59.9,1,Mode Warteg,17000,2
+MNU_0199,Lawara penjah masakan + Nasi Putih,402.0,11.0,15.7,52.5,True,65.78,1,Mode Warteg,19000,3
+MNU_0200,Ledre pisang,405.0,4.8,5.1,84.9,False,57.39,0,Mode Darurat,10000,-3
+MNU_0201,Lemper,221.3,3.8,3.6,43.4,False,45.13,0,Mode Darurat,8000,-3
+MNU_0202,Leupeut Ketan,240.0,7.8,0.5,51.3,False,53.65,0,Mode Darurat,8000,-3
+MNU_0203,Leverwost (sosis hati) + Nasi Putih,582.0,19.6,22.3,45.9,True,86.26,1,Mode Warteg,22000,5
+MNU_0204,Lilin bungkus gedi + Nasi Putih,274.0,5.9,5.5,48.7,True,51.52,0,Mode Darurat,9000,-3
+MNU_0205,Makaroni,363.0,8.7,0.4,78.7,False,63.02,1,Mode Warteg,18000,2
+MNU_0206,Martabak  manis,265.3,4.7,5.5,49.3,False,49.26,0,Mode Darurat,9000,-3
+MNU_0207,Martabak mesir,278.0,5.1,8.6,45.0,False,49.84,0,Mode Darurat,9000,-3
+MNU_0208,Martabak Telur,200.0,8.9,5.1,29.5,False,50.76,1,Mode Warteg,15000,1
+MNU_0209,Masekat + Nasi Putih,564.0,5.7,7.3,117.0,True,60.88,0,Mode Darurat,12000,-3
+MNU_0210,Melase + Nasi Putih,471.0,3.6,0.4,113.9,True,54.01,0,Mode Darurat,11000,-3
+MNU_0211,Mie Bendo,353.0,0.3,0.0,88.0,False,47.35,0,Mode Darurat,10000,-3
+MNU_0212,Mie Goreng,468.0,7.6,20.4,62.4,False,61.99,0,Mode Darurat,11000,-3
+MNU_0213,Misoa,345.0,8.5,2.2,78.0,False,62.04,1,Mode Warteg,18000,2
+MNU_0214,Misro,218.0,0.8,16.0,50.2,False,38.72,0,Mode Darurat,8000,-4
+MNU_0215,Moon tahu + Nasi Putih,323.0,11.6,10.3,44.2,True,62.36,1,Mode Warteg,18000,2
+MNU_0216,Mujahir acar kuning masakan + Nasi Putih,525.0,21.4,23.7,55.0,True,87.94,1,Mode Warteg,22000,5
+MNU_0217,Naan maran sapi masakan + Nasi Putih,673.0,41.9,34.2,48.0,True,88.71,2,Mode Sehat / Sultan,38000,6
+MNU_0218,Nasi Goreng,276.0,3.2,3.2,30.2,False,44.51,0,Mode Darurat,9000,-3
+MNU_0219,Nasi jagung,357.0,8.8,0.5,79.5,False,62.82,1,Mode Warteg,18000,2
+MNU_0220,Nasi Uduk,253.3,4.3,21.0,11.7,False,40.55,0,Mode Darurat,9000,-4
+MNU_0221,Nasu likku masakan + Nasi Putih,391.0,18.1,8.6,58.8,True,78.0,1,Mode Warteg,22000,5
+MNU_0222,Nopia spesial,387.0,5.3,7.6,74.3,False,58.78,0,Mode Darurat,10000,-3
+MNU_0223,Oncom + Nasi Putih,382.0,16.6,6.3,65.5,True,76.09,1,Mode Warteg,22000,5
+MNU_0224,Oncom Goreng + Nasi Putih,558.3,22.9,19.6,83.2,True,93.97,1,Mode Warteg,22000,5
+MNU_0225,Oncom Hitam Goreng + Nasi Putih,479.0,15.6,14.7,56.5,True,77.14,1,Mode Warteg,22000,5
+MNU_0226,Oncom Hitam Goreng bertepung + Nasi Putih,501.7,12.6,18.3,69.9,True,74.98,1,Mode Warteg,21000,5
+MNU_0227,Oncom Kedele + Nasi Putih,382.0,16.6,6.3,65.5,True,76.09,1,Mode Warteg,22000,5
+MNU_0228,Oncom Merah Goreng + Nasi Putih,563.0,10.4,32.3,56.1,True,68.81,1,Mode Warteg,20000,3
+MNU_0229,Oncom Merah Goreng bertepung + Nasi Putih,515.0,10.9,19.0,73.9,True,73.27,1,Mode Warteg,21000,4
+MNU_0230,Oncom pepes + Nasi Putih,271.0,8.8,2.1,53.5,True,56.89,1,Mode Warteg,17000,1
+MNU_0231,Onde-onde,288.6,8.3,8.9,44.3,False,55.49,0,Mode Darurat,9000,-3
+MNU_0232,Oramu ninahu ndawa olaho masakan + Nasi Putih,312.0,17.3,5.3,47.2,True,71.8,1,Mode Warteg,20000,4
+MNU_0233,Otak + Nasi Putih,320.0,14.0,8.9,43.7,True,66.15,1,Mode Warteg,19000,3
+MNU_0234,Oyek,351.0,0.9,0.9,84.9,False,48.7,0,Mode Darurat,10000,-3
+MNU_0235,Oyek (dari singkong),342.0,2.3,0.1,83.1,False,50.91,0,Mode Darurat,9000,-3
+MNU_0236,Paku hinela wulelenggapaya + Nasi Putih,272.0,7.1,4.9,48.3,True,53.38,0,Mode Darurat,9000,-3
+MNU_0237,Parede baleh masakan + Nasi Putih,282.0,14.1,2.8,48.4,True,65.42,1,Mode Warteg,19000,3
+MNU_0238,Pastel,307.0,4.5,13.3,42.4,False,49.67,0,Mode Darurat,9000,-3
+MNU_0239,Peda Ikan Banjar + Nasi Putih,351.0,31.6,4.3,42.9,True,86.07,2,Mode Sehat / Sultan,32000,5
+MNU_0240,Pelecing kangkung + Nasi Putih,270.0,6.1,3.1,52.9,True,52.29,0,Mode Darurat,9000,-3
+MNU_0241,Pelepah manuk masakan + Nasi Putih,414.0,23.3,13.9,47.3,True,85.96,1,Mode Warteg,22000,5
+MNU_0242,Pempek kelesan,211.0,12.3,6.1,26.6,False,56.44,1,Mode Warteg,17000,1
+MNU_0243,Pencok lele masakan + Nasi Putih,567.0,11.4,36.6,46.4,True,67.97,1,Mode Warteg,19000,3
+MNU_0244,Pepea oncom ampas tahu + Nasi Putih,271.0,8.8,2.1,53.5,True,56.89,1,Mode Warteg,17000,1
+MNU_0245,Pilus,514.0,1.0,27.8,647.0,False,37.96,0,Mode Darurat,11000,-4
+MNU_0246,Pinda masakan + Nasi Putih,302.0,19.5,0.9,43.3,True,74.49,1,Mode Warteg,21000,4
+MNU_0247,Pindang Ikan Banjar + Nasi Putih,352.0,31.6,4.5,42.9,True,86.11,2,Mode Sehat / Sultan,32000,5
+MNU_0248,Pindang Ikan Benggol + Nasi Putih,365.0,34.6,4.5,42.9,True,86.65,2,Mode Sehat / Sultan,34000,5
+MNU_0249,Pindang Ikan Layang + Nasi Putih,348.0,33.6,3.1,42.9,True,85.95,2,Mode Sehat / Sultan,33000,5
+MNU_0250,Pindang Ikan Selar Kecil + Nasi Putih,337.0,30.6,3.3,42.9,True,85.5,2,Mode Sehat / Sultan,31000,5
+MNU_0251,Pisang Goreng,220.0,2.3,2.3,6.3,False,37.35,0,Mode Darurat,8000,-5
+MNU_0252,Pisang Siam goreng,625.0,1.0,0.0,8.1,False,48.37,0,Mode Darurat,12000,-3
+MNU_0253,Pulut,216.0,2.6,3.1,44.4,False,43.06,0,Mode Darurat,8000,-3
+MNU_0254,Putu Mayang,200.0,1.0,2.4,43.8,False,39.66,0,Mode Darurat,8000,-4
+MNU_0255,Rarawuan + Nasi Putih,490.0,10.9,8.8,90.4,True,70.23,1,Mode Warteg,20000,4
+MNU_0256,Rendang sapi masakan + Nasi Putih,388.0,26.2,8.2,50.7,True,88.69,2,Mode Sehat / Sultan,29000,6
+MNU_0257,Renggi goreng,471.0,4.7,21.8,64.1,False,57.54,0,Mode Darurat,11000,-3
+MNU_0258,Risoles,335.0,5.3,3.5,70.5,False,56.11,0,Mode Darurat,9000,-3
+MNU_0259,Roti boong,341.0,5.5,16.2,43.3,False,50.6,0,Mode Darurat,9000,-3
+MNU_0260,Roti Gambang,350.0,7.5,2.0,75.5,False,60.94,0,Mode Darurat,10000,-3
+MNU_0261,Roti Putih,248.0,8.0,1.2,50.0,False,54.13,0,Mode Darurat,8000,-3
+MNU_0262,Rujak cingur + Nasi Putih,348.0,14.9,8.7,50.9,True,69.81,1,Mode Warteg,20000,4
+MNU_0263,Rusip + Nasi Putih,305.0,15.1,2.3,54.6,True,68.9,1,Mode Warteg,20000,3
+MNU_0264,Sale pisang siam,281.0,2.4,0.7,66.1,False,48.46,0,Mode Darurat,9000,-3
+MNU_0265,Sapi abon + Nasi Putih,407.0,21.6,10.9,102.2,True,82.92,2,Mode Sehat / Sultan,26000,5
+MNU_0266,Sapi daging asap + Nasi Putih,377.0,35.6,6.3,42.9,True,87.14,2,Mode Sehat / Sultan,34000,6
+MNU_0267,Sapi daging kornet + Nasi Putih,484.0,19.6,25.3,42.9,True,81.08,1,Mode Warteg,22000,5
+MNU_0268,Sapi daging sosis (Worst) + Nasi Putih,643.0,18.1,42.6,45.2,True,75.08,1,Mode Warteg,21000,5
+MNU_0269,Sapi hati sosis (liverworst) + Nasi Putih,469.0,19.6,22.3,45.9,True,81.78,1,Mode Warteg,22000,5
+MNU_0270,Sapi paru goreng + Nasi Putih,463.0,27.5,13.0,57.4,True,92.71,2,Mode Sehat / Sultan,29000,7
+MNU_0271,Sardines dalam kaleng + Nasi Putih,533.0,24.7,27.3,43.9,True,91.09,2,Mode Sehat / Sultan,28000,6
+MNU_0272,Sate Bandeng + Nasi Putih,478.0,15.7,17.1,63.8,True,78.3,1,Mode Warteg,22000,5
+MNU_0273,Sate pusut masakan + Nasi Putih,469.0,16.5,18.9,56.5,True,78.22,1,Mode Warteg,22000,5
+MNU_0274,Sate Usus + Nasi Putih,321.7,17.6,7.6,44.2,True,72.27,1,Mode Warteg,21000,4
+MNU_0275,Sayur garu + Nasi Putih,373.0,6.2,14.2,53.5,True,56.76,0,Mode Darurat,10000,-3
+MNU_0276,Sayur kohu-kohu + Nasi Putih,328.0,10.9,6.9,54.1,True,62.8,1,Mode Warteg,18000,2
+MNU_0277,Sayur lebui + Nasi Putih,259.0,5.7,0.9,55.4,True,51.52,0,Mode Darurat,9000,-3
+MNU_0278,Semur Jengkol + Nasi Putih,387.5,8.1,6.3,73.2,True,63.29,0,Mode Darurat,10000,-3
+MNU_0279,Sepi masakan + Nasi Putih,283.0,11.5,1.9,53.5,True,61.87,1,Mode Warteg,18000,2
+MNU_0280,Serimping talas kebumen,478.0,2.5,21.2,69.2,False,54.9,0,Mode Darurat,11000,-3
+MNU_0281,Shabu-shabu + Nasi Putih,283.0,6.8,8.3,43.7,True,52.68,0,Mode Darurat,9000,-3
+MNU_0282,Sie reuboh masakan + Nasi Putih,669.0,14.8,42.8,54.6,True,69.8,1,Mode Warteg,20000,4
+MNU_0283,Singkong Goreng,285.0,1.0,18.0,28.0,False,38.67,0,Mode Darurat,9000,-4
+MNU_0284,Sukiyaki masakan + Nasi Putih,270.0,9.2,0.7,55.1,True,57.74,1,Mode Warteg,17000,1
+MNU_0285,Susupan + Nasi Putih,282.0,8.9,5.5,49.2,True,56.9,1,Mode Warteg,17000,1
+MNU_0286,Suweg kukus + Nasi Putih,285.0,5.1,0.4,64.8,True,52.92,0,Mode Darurat,9000,-3
+MNU_0287,Suwir-suwir + Nasi Putih,542.0,4.1,1.2,127.1,True,55.89,0,Mode Darurat,11000,-3
+MNU_0288,Tahu + Nasi Putih,263.0,11.4,4.9,44.5,True,59.61,1,Mode Warteg,17000,2
+MNU_0289,Tahu goreng + Nasi Putih,310.0,13.3,8.8,45.4,True,64.82,1,Mode Warteg,19000,3
+MNU_0290,Tahu telur + Nasi Putih,523.0,16.2,20.2,67.5,True,81.5,1,Mode Warteg,22000,5
+MNU_0291,Takwa + Nasi Putih,343.0,17.4,8.8,46.9,True,73.19,1,Mode Warteg,21000,4
+MNU_0292,Taoco + Nasi Putih,361.0,14.0,5.2,67.0,True,71.13,1,Mode Warteg,20000,4
+MNU_0293,Taoge goreng + Nasi Putih,283.0,6.8,2.4,56.9,True,54.55,0,Mode Darurat,9000,-3
+MNU_0294,Taokoa + Nasi Putih,299.0,16.5,7.1,44.1,True,69.5,1,Mode Warteg,20000,4
+MNU_0295,Tedong pallu basa masakan + Nasi Putih,278.0,14.0,3.7,45.7,True,64.71,1,Mode Warteg,19000,3
+MNU_0296,Telur Ayam + Nasi Putih,357.0,16.4,11.8,43.6,True,71.64,1,Mode Warteg,20000,4
+MNU_0297,Telur Ayam bagian kuning + Nasi Putih,556.0,22.9,32.2,43.6,True,87.54,2,Mode Sehat / Sultan,27000,6
+MNU_0298,Telur Ayam ceplok + Nasi Putih,578.0,18.7,33.2,51.2,True,82.24,1,Mode Warteg,22000,5
+MNU_0299,Telur Ayam dadar + Nasi Putih,446.0,19.9,19.7,44.3,True,81.2,1,Mode Warteg,22000,5
+MNU_0300,Telur ayam kampung + Nasi Putih,374.0,17.2,13.6,47.3,True,74.19,1,Mode Warteg,21000,4
+MNU_0301,Telur Bebek ceplok + Nasi Putih,515.0,18.7,30.8,43.8,True,79.33,1,Mode Warteg,22000,5
+MNU_0302,Telur Bebek dadar + Nasi Putih,496.0,23.6,24.0,42.9,True,88.6,2,Mode Sehat / Sultan,27000,6
+MNU_0303,Telur Terubuk + Nasi Putih,620.0,34.6,28.3,52.9,True,93.35,2,Mode Sehat / Sultan,34000,7
+MNU_0304,Tempe bongkrek + Nasi Putih,314.0,8.0,3.8,61.2,True,58.42,0,Mode Darurat,9000,-3
+MNU_0305,Tempe Gembus + Nasi Putih,268.0,9.3,1.6,47.1,True,56.7,1,Mode Warteg,17000,1
+MNU_0306,Tempe gembus yogya + Nasi Putih,271.0,10.4,1.0,53.5,True,59.55,1,Mode Warteg,17000,2
+MNU_0307,Tempe Goreng + Nasi Putih,523.0,22.0,23.5,55.7,True,89.01,1,Mode Warteg,22000,5
+MNU_0308,Tempe kedelai murni goreng + Nasi Putih,545.0,28.1,26.9,53.3,True,94.03,2,Mode Sehat / Sultan,30000,7
+MNU_0309,Tempe koro benguk + Nasi Putih,336.0,13.8,1.6,66.1,True,69.64,1,Mode Warteg,20000,4
+MNU_0310,Tempe pasar goreng + Nasi Putih,531.0,23.6,28.3,50.7,True,89.85,1,Mode Warteg,22000,5
+MNU_0311,Tempe Sayur + Nasi Putih,435.0,9.6,3.0,92.2,True,65.56,1,Mode Warteg,19000,3
+MNU_0312,Tempoya + Nasi Putih,305.0,5.3,1.6,64.8,True,54.07,0,Mode Darurat,9000,-3
+MNU_0313,Tempuyak + Nasi Putih,321.0,4.7,2.5,68.6,True,54.27,0,Mode Darurat,9000,-3
+MNU_0314,Teri balado masakan + Nasi Putih,560.0,27.3,22.6,60.4,True,96.94,2,Mode Sehat / Sultan,29000,8
+MNU_0315,Terong + Oncom makanan + Nasi Putih,480.0,7.9,26.0,52.4,True,60.37,0,Mode Darurat,11000,-3
+MNU_0316,Tinoransak masakan + Nasi Putih,711.0,21.3,49.8,42.9,True,75.11,1,Mode Warteg,21000,5
+MNU_0317,Tipa-tipa + Nasi Putih,550.0,9.8,1.5,122.7,True,66.3,1,Mode Warteg,19000,3
+MNU_0318,Tiwul,353.0,2.4,1.1,83.4,False,51.48,0,Mode Darurat,10000,-3
+MNU_0319,Tiwul Instan,395.0,3.2,8.5,76.5,False,55.51,0,Mode Darurat,10000,-3
+MNU_0320,Toge -Tahu makanan + Nasi Putih,587.0,9.0,28.8,71.3,True,67.84,1,Mode Warteg,19000,3
+MNU_0321,Toge Goreng + Nasi Putih,288.6,8.0,2.1,58.0,True,56.92,0,Mode Darurat,9000,-3
+MNU_0322,Toge kedelai + Nasi Putih,262.0,12.6,2.9,49.3,True,62.24,1,Mode Warteg,18000,2
+MNU_0323,Tumis bandeng + Nasi Putih,384.0,14.9,16.0,43.5,True,70.25,1,Mode Warteg,20000,4
+MNU_0324,Usus Sapi + Nasi Putih,325.0,17.6,7.5,44.4,True,72.43,1,Mode Warteg,21000,4
+MNU_0325,Uwi + Nasi Putih,296.0,5.6,0.5,62.7,True,53.91,0,Mode Darurat,9000,-3
+MNU_0326,Vermicelli + Nasi Putih,558.0,12.3,0.7,121.6,True,70.94,1,Mode Warteg,20000,4
+MNU_0327,Wajit camilan,303.0,6.3,2.7,63.3,False,55.44,0,Mode Darurat,9000,-3
+MNU_0328,Widaran,424.0,1.3,10.7,80.7,False,52.95,0,Mode Darurat,10000,-3
+MNU_0329,Wingko babat,355.0,3.2,15.1,51.4,False,48.5,0,Mode Darurat,10000,-3
+MNU_0330,Worst (sosis daging) + Nasi Putih,647.0,18.1,42.6,45.2,True,74.91,1,Mode Warteg,21000,5
+MNU_0331,Yangko,254.0,3.0,1.1,58.1,False,47.22,0,Mode Darurat,9000,-3
