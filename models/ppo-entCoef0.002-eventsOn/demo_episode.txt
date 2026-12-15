@@ -1,0 +1,92 @@
+budget awal Rp1,406,676 | gizi awal 70
+Hari  1 slot 1 | Mode Warteg          | Kelepon + Nasi Putih         Rp19,000 | 409kkal  9.0gP | dGizi +3 | saldo Rp1,387,676 | gizi 73
+Hari  1 slot 2 | Mode Warteg          | Oncom Hitam Goreng + Nasi Pu Rp22,000 | 479kkal 15.6gP | dGizi +5 | saldo Rp1,365,676 | gizi 78
+Hari  1 slot 3 | Mode Warteg          | Nasu likku masakan + Nasi Pu Rp22,000 | 391kkal 18.1gP | dGizi +5 | saldo Rp1,343,676 | gizi 83
+Hari  2 slot 1 | Mode Warteg          | Keripik tempe                Rp19,000 | 581kkal 12.1gP | dGizi +3 | saldo Rp1,324,676 | gizi 86
+Hari  2 slot 2 | Mode Warteg          | Djibokum masakan + Nasi Puti Rp21,000 | 443kkal 13.6gP | dGizi +4 | saldo Rp1,303,676 | gizi 90
+Hari  2 slot 3 | Mode Warteg          | Susupan + Nasi Putih         Rp17,000 | 282kkal  8.9gP | dGizi +1 | saldo Rp1,286,676 | gizi 91
+Hari  3 slot 1 | Mode Warteg          | Sie reuboh masakan + Nasi Pu Rp20,000 | 669kkal 14.8gP | dGizi +4 | saldo Rp1,266,676 | gizi 95
+Hari  3 slot 2 | Mode Warteg          | Tempe pasar goreng + Nasi Pu Rp22,000 | 531kkal 23.6gP | dGizi +5 | saldo Rp1,244,676 | gizi 100
+Hari  3 slot 3 | Mode Warteg          | Kepiting + Nasi Putih        Rp21,000 | 346kkal 17.4gP | dGizi +5 | saldo Rp1,223,676 | gizi 100
+Hari  4 slot 1 | Mode Warteg          | Gulai ikan paya masakan + Na Rp19,000 | 343kkal 13.6gP | dGizi +3 | saldo Rp1,204,676 | gizi 100
+Hari  4 slot 2 | Mode Warteg          | Gulai ikan paya masakan + Na Rp19,000 | 343kkal 13.6gP | dGizi +3 | saldo Rp1,185,676 | gizi 100
+Hari  4 slot 3 | Mode Warteg          | Cap cai sayur + Nasi Putih   Rp17,000 | 292kkal  9.4gP | dGizi +1 | saldo Rp1,168,676 | gizi 100
+Hari  5 slot 1 | Mode Warteg          | Ikan Mas + Nasi Putih        Rp21,000 | 281kkal 19.6gP | dGizi +4 | saldo Rp1,147,676 | gizi 100
+Hari  5 slot 2 | Mode Darurat         | Biskuit                      Rp11,000 | 458kkal  6.9gP | dGizi -3 | saldo Rp1,136,676 | gizi 97
+Hari  5 slot 3 | Mode Warteg          | Ikan Bekasang + Nasi Putih   Rp21,000 | 333kkal 17.6gP | dGizi +4 | saldo Rp1,115,676 | gizi 100
+Hari  6 slot 1 | Mode Darurat         | Bagea kw 1                   Rp10,000 | 416kkal  6.5gP | dGizi -3 | saldo Rp1,105,676 | gizi 97
+Hari  6 slot 2 | Mode Warteg          | Ikan Bekasang + Nasi Putih   Rp21,000 | 333kkal 17.6gP | dGizi +4 | saldo Rp1,084,676 | gizi 100
+Hari  6 slot 3 | Mode Darurat         | Terong + Oncom makanan + Nas Rp11,000 | 480kkal  7.9gP | dGizi -3 | saldo Rp1,073,676 | gizi 97
+Hari  7 slot 1 | Mode Warteg          | Oncom pepes + Nasi Putih     Rp17,000 | 271kkal  8.8gP | dGizi +1 | saldo Rp1,056,676 | gizi 98
+Hari  7 slot 2 | Mode Darurat         | Wajit camilan                Rp 9,000 | 303kkal  6.3gP | dGizi -3 | saldo Rp1,047,676 | gizi 95
+Hari  7 slot 3 | Mode Warteg          | Ginjal Domba + Nasi Putih    Rp21,000 | 300kkal 20.2gP | dGizi +5 | saldo Rp1,026,676 | gizi 100
+Hari  8 slot 1 | Mode Darurat         | Gurandil + Nasi Putih        Rp10,000 | 413kkal  4.1gP | dGizi -3 | saldo Rp1,016,676 | gizi 97
+Hari  8 slot 2 | Mode Warteg          | Bulung Sangu + Nasi Putih    Rp22,000 | 432kkal 18.3gP | dGizi +5 | saldo Rp  994,676 | gizi 100
+Hari  8 slot 3 | Mode Darurat         | Anyang sayur + Nasi Putih    Rp 9,000 | 321kkal  7.0gP | dGizi -3 | saldo Rp  985,676 | gizi 97
+Hari  9 slot 1 | Mode Warteg          | Brongkos + Nasi Putih        Rp22,000 | 336kkal 18.9gP | dGizi +5 | saldo Rp  963,676 | gizi 100
+Hari  9 slot 2 | Mode Darurat         | Bihun goreng instan          Rp10,000 | 381kkal  6.1gP | dGizi -3 | saldo Rp  953,676 | gizi 97
+Hari  9 slot 3 | Mode Warteg          | Ikan Bekasang + Nasi Putih   Rp21,000 | 333kkal 17.6gP | dGizi +4 | saldo Rp  890,243 | gizi 100 | EVENT: -mendadak Rp42,433
+Hari 10 slot 1 | Mode Darurat         | Uwi + Nasi Putih             Rp 9,000 | 296kkal  5.6gP | dGizi -3 | saldo Rp  881,243 | gizi 97
+Hari 10 slot 2 | Mode Warteg          | Pelepah manuk masakan + Nasi Rp22,000 | 414kkal 23.3gP | dGizi +5 | saldo Rp  859,243 | gizi 100
+Hari 10 slot 3 | Mode Darurat         | Keripik kentang              Rp10,000 | 448kkal  2.7gP | dGizi -3 | saldo Rp  849,243 | gizi 97
+Hari 11 slot 1 | Mode Warteg          | Jagung titi                  Rp19,000 | 374kkal  9.4gP | dGizi +3 | saldo Rp  830,243 | gizi 100
+Hari 11 slot 2 | Mode Darurat         | Jagung Kuning pipil baru     Rp 9,000 | 307kkal  7.9gP | dGizi -3 | saldo Rp  821,243 | gizi 97
+Hari 11 slot 3 | Mode Warteg          | Chicken teriyaki masakan + N Rp21,000 | 363kkal 16.6gP | dGizi +4 | saldo Rp  800,243 | gizi 100
+Hari 12 slot 1 | Mode Darurat         | Getuk goreng                 Rp10,000 | 360kkal  1.3gP | dGizi -3 | saldo Rp  790,243 | gizi 97
+Hari 12 slot 2 | Mode Warteg          | Parede baleh masakan + Nasi  Rp19,000 | 282kkal 14.1gP | dGizi +3 | saldo Rp  771,243 | gizi 100
+Hari 12 slot 3 | Mode Darurat         | Kue sus                      Rp 8,000 | 221kkal  7.5gP | dGizi -3 | saldo Rp  763,243 | gizi 97
+Hari 13 slot 1 | Mode Warteg          | Bekasang + Nasi Putih        Rp19,000 | 273kkal 15.0gP | dGizi +3 | saldo Rp  744,243 | gizi 100
+Hari 13 slot 2 | Mode Darurat         | Putu Mayang                  Rp 8,000 | 200kkal  1.0gP | dGizi -4 | saldo Rp  736,243 | gizi 96
+Hari 13 slot 3 | Mode Warteg          | Koro Benguk tempe + Nasi Put Rp20,000 | 336kkal 13.8gP | dGizi +4 | saldo Rp  716,243 | gizi 100
+Hari 14 slot 1 | Mode Darurat         | Kue bangket                  Rp 9,000 | 338kkal  1.5gP | dGizi -3 | saldo Rp  707,243 | gizi 97
+Hari 14 slot 2 | Mode Warteg          | Gulai tiram masakan + Nasi P Rp19,000 | 327kkal 12.6gP | dGizi +3 | saldo Rp  688,243 | gizi 100
+Hari 14 slot 3 | Mode Darurat         | Dodol galamai                Rp 9,000 | 348kkal  0.4gP | dGizi -3 | saldo Rp  984,003 | gizi 97 | EVENT: +kiriman Rp304,760
+Hari 15 slot 1 | Mode Warteg          | Lamtoro tempe + Nasi Putih   Rp20,000 | 337kkal 14.6gP | dGizi +4 | saldo Rp  964,003 | gizi 100
+Hari 15 slot 2 | Mode Warteg          | Tumis bandeng + Nasi Putih   Rp20,000 | 384kkal 14.9gP | dGizi +4 | saldo Rp  944,003 | gizi 100
+Hari 15 slot 3 | Mode Darurat         | Kabuto + Nasi Putih          Rp10,000 | 445kkal  6.2gP | dGizi -3 | saldo Rp  934,003 | gizi 97
+Hari 16 slot 1 | Mode Warteg          | Gendar goreng + Nasi Putih   Rp20,000 | 602kkal 10.0gP | dGizi +4 | saldo Rp  914,003 | gizi 100
+Hari 16 slot 2 | Mode Darurat         | Lanting getuk                Rp10,000 | 422kkal  0.9gP | dGizi -3 | saldo Rp  904,003 | gizi 97
+Hari 16 slot 3 | Mode Warteg          | Keripik tempe abadi sedang   Rp20,000 | 510kkal 12.3gP | dGizi +4 | saldo Rp  884,003 | gizi 100
+Hari 17 slot 1 | Mode Darurat         | Gemblong                     Rp 9,000 | 274kkal  1.7gP | dGizi -3 | saldo Rp  875,003 | gizi 97
+Hari 17 slot 2 | Mode Warteg          | Bebek (itik) + Nasi Putih    Rp22,000 | 521kkal 19.6gP | dGizi +5 | saldo Rp  853,003 | gizi 100
+Hari 17 slot 3 | Mode Darurat         | Getuk goreng                 Rp10,000 | 360kkal  1.3gP | dGizi -3 | saldo Rp  806,168 | gizi 97 | EVENT: -mendadak Rp36,835
+Hari 18 slot 1 | Mode Warteg          | Telur Ayam ceplok + Nasi Put Rp22,000 | 578kkal 18.7gP | dGizi +5 | saldo Rp  784,168 | gizi 100
+Hari 18 slot 2 | Mode Darurat         | Misro                        Rp 8,000 | 218kkal  0.8gP | dGizi -4 | saldo Rp  776,168 | gizi 96
+Hari 18 slot 3 | Mode Warteg          | Djibokum masakan + Nasi Puti Rp21,000 | 443kkal 13.6gP | dGizi +4 | saldo Rp  755,168 | gizi 100
+Hari 19 slot 1 | Mode Darurat         | Tiwul                        Rp10,000 | 353kkal  2.4gP | dGizi -3 | saldo Rp  745,168 | gizi 97
+Hari 19 slot 2 | Mode Warteg          | Beef teriyaki masakan + Nasi Rp19,000 | 346kkal 12.2gP | dGizi +3 | saldo Rp  726,168 | gizi 100
+Hari 19 slot 3 | Mode Darurat         | Dodol galamai                Rp 9,000 | 348kkal  0.4gP | dGizi -3 | saldo Rp  717,168 | gizi 97
+Hari 20 slot 1 | Mode Warteg          | Oncom Hitam Goreng bertepung Rp21,000 | 502kkal 12.6gP | dGizi +5 | saldo Rp  696,168 | gizi 100
+Hari 20 slot 2 | Mode Darurat         | Misro                        Rp 8,000 | 218kkal  0.8gP | dGizi -4 | saldo Rp  688,168 | gizi 96
+Hari 20 slot 3 | Mode Warteg          | Telur ayam kampung + Nasi Pu Rp21,000 | 374kkal 17.2gP | dGizi +4 | saldo Rp  667,168 | gizi 100
+Hari 21 slot 1 | Mode Darurat         | Melase + Nasi Putih          Rp11,000 | 471kkal  3.6gP | dGizi -3 | saldo Rp  656,168 | gizi 97
+Hari 21 slot 2 | Mode Warteg          | Telur Ayam ceplok + Nasi Put Rp22,000 | 578kkal 18.7gP | dGizi +5 | saldo Rp  634,168 | gizi 100
+Hari 21 slot 3 | Mode Darurat         | Ledre pisang                 Rp10,000 | 405kkal  4.8gP | dGizi -3 | saldo Rp  624,168 | gizi 97
+Hari 22 slot 1 | Mode Warteg          | Rarawuan + Nasi Putih        Rp20,000 | 490kkal 10.9gP | dGizi +4 | saldo Rp  604,168 | gizi 100
+Hari 22 slot 2 | Mode Darurat         | Taoge goreng + Nasi Putih    Rp 9,000 | 283kkal  6.8gP | dGizi -3 | saldo Rp  595,168 | gizi 97
+Hari 22 slot 3 | Mode Warteg          | Rarawuan + Nasi Putih        Rp20,000 | 490kkal 10.9gP | dGizi +4 | saldo Rp  575,168 | gizi 100
+Hari 23 slot 1 | Mode Darurat         | Ketupat ketan                Rp 8,000 | 212kkal  4.0gP | dGizi -3 | saldo Rp  567,168 | gizi 97
+Hari 23 slot 2 | Mode Warteg          | Taoco + Nasi Putih           Rp20,000 | 361kkal 14.0gP | dGizi +4 | saldo Rp  547,168 | gizi 100
+Hari 23 slot 3 | Mode Darurat         | Keripik singkong             Rp11,000 | 478kkal  0.9gP | dGizi -3 | saldo Rp  536,168 | gizi 97
+Hari 24 slot 1 | Mode Warteg          | Tempe pasar goreng + Nasi Pu Rp22,000 | 531kkal 23.6gP | dGizi +5 | saldo Rp  514,168 | gizi 100
+Hari 24 slot 2 | Mode Darurat         | Misro                        Rp 8,000 | 218kkal  0.8gP | dGizi -4 | saldo Rp  506,168 | gizi 96
+Hari 24 slot 3 | Mode Warteg          | Sepi masakan + Nasi Putih    Rp18,000 | 283kkal 11.5gP | dGizi +2 | saldo Rp  420,618 | gizi 98 | EVENT: -mendadak Rp67,550
+Hari 25 slot 1 | Mode Darurat         | Serimping talas kebumen      Rp11,000 | 478kkal  2.5gP | dGizi -3 | saldo Rp  409,618 | gizi 95
+Hari 25 slot 2 | Mode Warteg          | Chikiniku masakan + Nasi Put Rp20,000 | 338kkal 13.4gP | dGizi +3 | saldo Rp  389,618 | gizi 98
+Hari 25 slot 3 | Mode Darurat         | Bayam tumis + oncom + Nasi P Rp 9,000 | 297kkal  7.3gP | dGizi -3 | saldo Rp  380,618 | gizi 95
+Hari 26 slot 1 | Mode Warteg          | Coto mangkasara sapi masakan Rp17,000 | 279kkal  9.6gP | dGizi +1 | saldo Rp  363,618 | gizi 96
+Hari 26 slot 2 | Mode Darurat         | Uwi + Nasi Putih             Rp 9,000 | 296kkal  5.6gP | dGizi -3 | saldo Rp  354,618 | gizi 93
+Hari 26 slot 3 | Mode Warteg          | Keripik tempe abadi sedang   Rp20,000 | 510kkal 12.3gP | dGizi +4 | saldo Rp  334,618 | gizi 97
+Hari 27 slot 1 | Mode Darurat         | Lanting getuk                Rp10,000 | 422kkal  0.9gP | dGizi -3 | saldo Rp  324,618 | gizi 94
+Hari 27 slot 2 | Mode Warteg          | Jamur encik + Nasi Putih     Rp20,000 | 491kkal 13.0gP | dGizi +4 | saldo Rp  304,618 | gizi 98
+Hari 27 slot 3 | Mode Darurat         | Cammetutu + Nasi Putih       Rp 9,000 | 297kkal  6.8gP | dGizi -3 | saldo Rp  295,618 | gizi 95
+Hari 28 slot 1 | Mode Warteg          | Sate Bandeng + Nasi Putih    Rp22,000 | 478kkal 15.7gP | dGizi +5 | saldo Rp  273,618 | gizi 100
+Hari 28 slot 2 | Mode Darurat         | Tiwul Instan                 Rp10,000 | 395kkal  3.2gP | dGizi -3 | saldo Rp  263,618 | gizi 97
+Hari 28 slot 3 | Mode Warteg          | Gendar goreng + Nasi Putih   Rp20,000 | 602kkal 10.0gP | dGizi +4 | saldo Rp  243,618 | gizi 100
+Hari 29 slot 1 | Mode Darurat         | Gemblong                     Rp 9,000 | 274kkal  1.7gP | dGizi -3 | saldo Rp  234,618 | gizi 97
+Hari 29 slot 2 | Mode Warteg          | Chicken teriyaki masakan + N Rp21,000 | 363kkal 16.6gP | dGizi +4 | saldo Rp  213,618 | gizi 100
+Hari 29 slot 3 | Mode Darurat         | Geplak jahe                  Rp11,000 | 462kkal  3.1gP | dGizi -3 | saldo Rp  202,618 | gizi 97
+Hari 30 slot 1 | Mode Warteg          | Rusip + Nasi Putih           Rp20,000 | 305kkal 15.1gP | dGizi +3 | saldo Rp  182,618 | gizi 100
+Hari 30 slot 2 | Mode Darurat         | Getuk goreng                 Rp10,000 | 360kkal  1.3gP | dGizi -3 | saldo Rp  172,618 | gizi 97
+Hari 30 slot 3 | Mode Warteg          | Brongkos + Nasi Putih        Rp22,000 | 336kkal 18.9gP | dGizi +5 | saldo Rp  150,618 | gizi 100
+AKHIR: selamat | gizi 100 | sisa Rp150,618 | puasa 0x

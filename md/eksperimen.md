@@ -109,9 +109,9 @@ if not skipped and tier_used == 0 and self.streak_darurat >= 2: # step ke-3 dst 
 
 ❯ python train_baseline.py --algo ppo --timesteps 600000 --seeds 3 --enable-events --out models/ppo-pinaltyStreak-eventsOn
 
-❯ python train_baseline.py --algo ppo --timesteps 800000 --seeds 3 --ent-coef 0.002 --out models/ppo-entCoef0.002-eventsOff
+❯ python train_baseline.py --algo ppo --timesteps 800000 --seeds 3 --ent-coef 0.002 --out models/ppo-entCoef0.002-pinaltyStreak-eventsOff
 
-❯ python train_baseline.py --algo ppo --timesteps 800000 --seeds 3 --ent-coef 0.002 --enable-events --demo --out models/ppo-entCoef0.002-eventsOn
+❯ python train_baseline.py --algo ppo --timesteps 800000 --seeds 3 --ent-coef 0.002 --enable-events --demo --out models/ppo-entCoef0.002-pinaltyStreak-eventsOn
 
 4. Multi-Seed Ensemble: Majority Voting 3 seed (seed0 + seed1 + seed2)
    Menekan varians sisa uang antar-seed dan menghasilkan kebijakan final yang paling stabil.
