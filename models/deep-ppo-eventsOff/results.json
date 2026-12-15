@@ -113,6 +113,6 @@
     "exclude_raw": false,
     "enable_events": false,
     "demo": false,
-    "out": "results"
+    "out": "models/deep-ppo-eventsOff"
   }
 }

@@ -113,6 +113,6 @@
     "n_eval": 300,
     "enable_events": false,
     "demo": false,
-    "out": "results/mc-eventsOff"
+    "out": "models/mc-pinaltyStreak-eventsOff"
   }
 }

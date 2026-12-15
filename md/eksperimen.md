@@ -75,9 +75,9 @@ Eksperimen
 1. Membandingkan algoritma: MaskablePPO [64] vs Tabular MC vs rule_pace_gizi.
    MaskablePPO (waktu training ~631s untuk 3 seed). Mencoba opsi algo lain di train_baseline.py (algo {ppo,mc}) serta uji penambahan total_timesteps atau penurunan ent_coef di akhir training agar kebijakan tidak berhenti di sub-optimal (return: 14.4±0.3).
 
-❯ python train_baseline.py --algo mc --episodes 30000 --seeds 3 --out models/results/mc-eventsOff
+❯ python train_baseline.py --algo mc --episodes 30000 --seeds 3 --out models/mc-eventsOff
 
-❯ python train_baseline.py --algo ppo --timesteps 600000 --seeds 3 --out models/results/ppo-eventsOff
+❯ python train_baseline.py --algo ppo --timesteps 600000 --seeds 3 --out models/ppo-eventsOff
 
 2. Uji kombinasi: events=off (lingkungan statis/deterministik) dan events=on pada masing-masing algoritma.
    Menguji adaptasi terhadap kiriman uang & pengeluaran mendadak (membuka peluang Tier 2).
@@ -85,9 +85,9 @@ Eksperimen
    Penyebab Tier 2 (Sultan) Terpakai 0%:
    Rata-rata anggaran awal adalah Rp 1.400.000 untuk 90 kali makan (Rp 15.555/makan), sedangkan rata-rata harga Tier 1 (Warteg) saja sudah Rp 19.917/makan. Artinya, secara matematis anggaran memang tidak cukup untuk membeli Tier 2 tanpa mengorbankan hari lain—kecuali saat events=on (mendapat uang kiriman tambahan) atau anggaran awal mendekati batas atas Rp 1.600.000.
 
-❯ python train_baseline.py --algo mc --episodes 30000 --seeds 3 --enable-events --out models/results/mc-eventsOn
+❯ python train_baseline.py --algo mc --episodes 30000 --seeds 3 --enable-events --out models/mc-eventsOn
 
-❯ python train_baseline.py --algo ppo --timesteps 600000 --seeds 3 --enable-events --out models/results/ppo-eventsOn
+❯ python train_baseline.py --algo ppo --timesteps 600000 --seeds 3 --enable-events --out models/ppo-eventsOn
 
 3. Uji kombinasi: ent_coef=0.002 dan penalti streak_darurat pada masing-masing algoritma
    Mengatasi sub-optimal convergence agar skor RL melampaui rule_pace_gizi dan pola makan merata.
@@ -101,17 +101,17 @@ code:
 if not skipped and tier_used == 0 and self.streak_darurat >= 2: # step ke-3 dst berturut-turut
 ....reward -= 0.05
 
-❯ python train_baseline.py --algo mc --episodes 30000 --seeds 3 --out models/results/mc-pinaltyStreak-eventsOff
+❯ python train_baseline.py --algo mc --episodes 30000 --seeds 3 --out models/mc-pinaltyStreak-eventsOff
 
-❯ python train_baseline.py --algo ppo --timesteps 600000 --seeds 3 --out models/results/ppo-pinaltyStreak-eventsOff
+❯ python train_baseline.py --algo ppo --timesteps 600000 --seeds 3 --out models/ppo-pinaltyStreak-eventsOff
 
-❯ python train_baseline.py --algo mc --episodes 30000 --seeds 3 --enable-events --out models/results/mc-pinaltyStreak-eventsOn
+❯ python train_baseline.py --algo mc --episodes 30000 --seeds 3 --enable-events --out models/mc-pinaltyStreak-eventsOn
 
-❯ python train_baseline.py --algo ppo --timesteps 600000 --seeds 3 --enable-events --out models/results/ppo-pinaltyStreak-eventsOn
+❯ python train_baseline.py --algo ppo --timesteps 600000 --seeds 3 --enable-events --out models/ppo-pinaltyStreak-eventsOn
 
-❯ python train_baseline.py --algo ppo --timesteps 800000 --seeds 3 --ent-coef 0.002 --out models/results/ppo-entCoef0.002-eventsOff
+❯ python train_baseline.py --algo ppo --timesteps 800000 --seeds 3 --ent-coef 0.002 --out models/ppo-entCoef0.002-eventsOff
 
-❯ python train_baseline.py --algo ppo --timesteps 800000 --seeds 3 --ent-coef 0.002 --enable-events --demo --out models/results/ppo-entCoef0.002-eventsOn
+❯ python train_baseline.py --algo ppo --timesteps 800000 --seeds 3 --ent-coef 0.002 --enable-events --demo --out models/ppo-entCoef0.002-eventsOn
 
 4. Multi-Seed Ensemble: Majority Voting 3 seed (seed0 + seed1 + seed2)
    Menekan varians sisa uang antar-seed dan menghasilkan kebijakan final yang paling stabil.
