@@ -176,7 +176,9 @@ def safe_action_masks(env) -> np.ndarray:
 # ----------------------------------------------------------------------------
 # MaskablePPO
 # ----------------------------------------------------------------------------
-def train_ppo(cfg: EnvConfig, seed: int, timesteps: int, n_envs: int = 8):
+def train_ppo(
+    cfg: EnvConfig, seed: int, timesteps: int, ent_coef: float = 0.01, n_envs: int = 8
+):
     from sb3_contrib import MaskablePPO
     from sb3_contrib.common.wrappers import ActionMasker
     from stable_baselines3.common.monitor import Monitor
@@ -199,7 +201,7 @@ def train_ppo(cfg: EnvConfig, seed: int, timesteps: int, n_envs: int = 8):
         gamma=0.995,
         gae_lambda=0.95,
         clip_range=0.2,
-        ent_coef=0.01,
+        ent_coef=ent_coef,
         learning_rate=3e-4,
         policy_kwargs=dict(
             net_arch=[64]
@@ -256,6 +258,12 @@ def main():
     ap.add_argument("--algo", choices=["ppo", "mc"], default="ppo")
     ap.add_argument("--catalog", default=None, help="path menu_catalog_clean.csv")
     ap.add_argument("--timesteps", type=int, default=600_000, help="khusus ppo")
+    ap.add_argument(
+        "--ent-coef",
+        type=float,
+        default=0.01,
+        help="koefisien entropi / eksplorasi khusus ppo (default: 0.01)",
+    )
     ap.add_argument("--episodes", type=int, default=30_000, help="khusus mc")
     ap.add_argument(
         "--seeds", type=int, default=3, help="jumlah seed training independen"
@@ -317,7 +325,9 @@ def main():
     for seed in range(args.seeds):
         print(f"\n== Training {args.algo} seed {seed} ==")
         if args.algo == "ppo":
-            model, factory = train_ppo(cfg, seed, args.timesteps)
+            model, factory = train_ppo(
+                cfg, seed, args.timesteps, ent_coef=args.ent_coef
+            )
             model.save(str(out / f"ppo_seed{seed}"))
         else:
             Q, factory = train_mc(cfg, seed, args.episodes)
