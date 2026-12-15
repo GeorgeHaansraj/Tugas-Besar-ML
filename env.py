@@ -12,6 +12,7 @@ Isi file (urut dari atas):
   3. SurviveAkhirBulanEnv -> reset / step / observation / reward / action_masks / render
   4. evaluate & __main__  -> ringkasan katalog v4 + smoke test 5 policy baseline
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -33,7 +34,9 @@ TIER_NAMES = ["Mode Darurat", "Mode Warteg", "Mode Sehat / Sultan"]
 class EnvConfig:
     # --- data (katalog v4 sudah melalui strict filtering & pairing nasi) ---
     catalog_path: str = "data/menu_catalog_clean.csv"
-    exclude_name_pattern: Optional[str] = None  # opsional untuk kompatibilitas CLI --exclude-raw
+    exclude_name_pattern: Optional[str] = (
+        None  # opsional untuk kompatibilitas CLI --exclude-raw
+    )
 
     # --- waktu & uang (dikalibrasi untuk harga rata-rata Warteg v4 = Rp 19.917/makan) ---
     n_days: int = 30
@@ -42,22 +45,27 @@ class EnvConfig:
 
     # --- gizi ---
     gizi_awal: float = 70.0
-    gizi_aman: float = 50.0           # di bawah batas ini kena penalti tiap step
-    skip_meal_delta: float = -10.0    # uang habis -> terpaksa puasa
+    gizi_aman: float = 50.0  # di bawah batas ini kena penalti tiap step
+    skip_meal_delta: float = -10.0  # uang habis -> terpaksa puasa
 
     # --- reward ---
-    w_gizi: float = 1.0               # reward = w * (perubahan gizi efektif / 10)
-    w_gizi_rendah: float = 1.0        # penalti proporsional jika gizi < gizi_aman
-    w_skip: float = 0.5               # penalti tambahan saat terpaksa puasa
-    bonus_survive: float = 10.0       # sampai hari ke-30 tanpa "sakit"
-    bonus_gizi_akhir: float = 5.0     # x (gizi_akhir / 100)
-    bonus_sisa_uang: float = 2.0      # x (sisa_uang / budget_awal), sengaja kecil agar tidak menimbun
-    penalty_sakit: float = 10.0       # gizi menyentuh 0 -> episode berakhir
+    w_gizi: float = 1.0  # reward = w * (perubahan gizi efektif / 10)
+    w_gizi_rendah: float = 1.0  # penalti proporsional jika gizi < gizi_aman
+    w_skip: float = 0.5  # penalti tambahan saat terpaksa puasa
+    bonus_survive: float = 10.0  # sampai hari ke-30 tanpa "sakit"
+    bonus_gizi_akhir: float = 5.0  # x (gizi_akhir / 100)
+    bonus_sisa_uang: float = (
+        2.0  # x (sisa_uang / budget_awal), sengaja kecil agar tidak menimbun
+    )
+    penalty_sakit: float = 10.0  # gizi menyentuh 0 -> episode berakhir
 
     # --- event acak (opsional; matikan untuk baseline) ---
     enable_events: bool = False
-    kiriman_range: tuple[float, float] = (150_000.0, 400_000.0)    # kiriman 1x/bulan (hari 10-20)
-    p_pengeluaran_mendadak: float = 0.05                           # peluang per hari
+    kiriman_range: tuple[float, float] = (
+        150_000.0,
+        400_000.0,
+    )  # kiriman 1x/bulan (hari 10-20)
+    p_pengeluaran_mendadak: float = 0.05  # peluang per hari
     pengeluaran_range: tuple[float, float] = (20_000.0, 80_000.0)
 
 
@@ -88,19 +96,33 @@ class MenuCatalog:
             raise ValueError(f"Kolom katalog v4 hilang: {sorted(missing)}")
 
         if exclude_pattern:
-            df = df[~df["name"].astype(str).str.contains(exclude_pattern, case=False, regex=True)]
+            df = df[
+                ~df["name"]
+                .astype(str)
+                .str.contains(exclude_pattern, case=False, regex=True)
+            ]
 
         df = df.reset_index(drop=True)
         df["tier_id"] = df["tier_id"].astype(int)
         df["paired_with_rice"] = df["paired_with_rice"].map(
             lambda x: str(x).strip().lower() in {"true", "1", "yes"}
         )
-        for col in ("calories", "proteins", "fat", "carbohydrate", "nutrition_score", "estimated_price_idr", "health_delta"):
+        for col in (
+            "calories",
+            "proteins",
+            "fat",
+            "carbohydrate",
+            "nutrition_score",
+            "estimated_price_idr",
+            "health_delta",
+        ):
             df[col] = df[col].astype(float)
 
         self.path = resolved
         self.df = df
-        self._records = {int(t): g.to_dict("records") for t, g in self.df.groupby("tier_id")}
+        self._records = {
+            int(t): g.to_dict("records") for t, g in self.df.groupby("tier_id")
+        }
         for t in range(3):
             if t not in self._records or len(self._records[t]) == 0:
                 raise ValueError(f"Tier {t} kosong setelah filtering pada {resolved}")
@@ -110,21 +132,27 @@ class MenuCatalog:
             for t, rec in self._records.items()
         }
         self.counts = {t: len(rec) for t, rec in self._records.items()}
-        self.tier_names = {t: str(rec[0]["tier_name"]) for t, rec in self._records.items()}
+        self.tier_names = {
+            t: str(rec[0]["tier_name"]) for t, rec in self._records.items()
+        }
         self.min_price = {t: float(p.min()) for t, p in self._prices.items()}
         self.max_price = {t: float(p.max()) for t, p in self._prices.items()}
         self.mean_price = {t: float(p.mean()) for t, p in self._prices.items()}
         self.mean_delta = {
-            t: float(np.mean([r["health_delta"] for r in rec])) for t, rec in self._records.items()
+            t: float(np.mean([r["health_delta"] for r in rec]))
+            for t, rec in self._records.items()
         }
         self.mean_calories = {
-            t: float(np.mean([r["calories"] for r in rec])) for t, rec in self._records.items()
+            t: float(np.mean([r["calories"] for r in rec]))
+            for t, rec in self._records.items()
         }
         self.mean_proteins = {
-            t: float(np.mean([r["proteins"] for r in rec])) for t, rec in self._records.items()
+            t: float(np.mean([r["proteins"] for r in rec]))
+            for t, rec in self._records.items()
         }
         self.mean_nutrition_score = {
-            t: float(np.mean([r["nutrition_score"] for r in rec])) for t, rec in self._records.items()
+            t: float(np.mean([r["nutrition_score"] for r in rec]))
+            for t, rec in self._records.items()
         }
         self.rice_ratio = {
             t: float(np.mean([1.0 if r["paired_with_rice"] else 0.0 for r in rec]))
@@ -161,10 +189,16 @@ class MenuCatalog:
             for t in range(3)
         ]
 
-    def sample(self, tier: int, rng: np.random.Generator, max_price: Optional[float] = None) -> Optional[dict]:
+    def sample(
+        self, tier: int, rng: np.random.Generator, max_price: Optional[float] = None
+    ) -> Optional[dict]:
         """Ambil 1 menu acak dari tier (opsional: harga <= max_price). None jika tak ada."""
         prices = self._prices[tier]
-        ok = np.flatnonzero(prices <= max_price) if max_price is not None else np.arange(len(prices))
+        ok = (
+            np.flatnonzero(prices <= max_price)
+            if max_price is not None
+            else np.arange(len(prices))
+        )
         if ok.size == 0:
             return None
         return self._records[tier][int(rng.choice(ok))]
@@ -190,14 +224,18 @@ class SurviveAkhirBulanEnv(gym.Env):
 
     metadata = {"render_modes": ["ansi", "human"]}
 
-    def __init__(self, config: Optional[EnvConfig] = None, render_mode: Optional[str] = None):
+    def __init__(
+        self, config: Optional[EnvConfig] = None, render_mode: Optional[str] = None
+    ):
         super().__init__()
         self.cfg = config or EnvConfig()
         self.render_mode = render_mode
         self.catalog = MenuCatalog(self.cfg.catalog_path, self.cfg.exclude_name_pattern)
 
         self.total_steps = self.cfg.n_days * self.cfg.meals_per_day
-        self.ref_price = self.catalog.mean_price[1]  # patokan harga Warteg dari katalog v4
+        self.ref_price = self.catalog.mean_price[
+            1
+        ]  # patokan harga Warteg dari katalog v4
 
         self.action_space = spaces.Discrete(3)
         low = np.array([0, 0, 0, 0, 0, -1, 0, 0, 0, 0], dtype=np.float32)
@@ -221,7 +259,9 @@ class SurviveAkhirBulanEnv(gym.Env):
         self.last_action: Optional[int] = None
         self.streak_darurat = 0
         self.gizi_hist = [self.gizi]
-        self.kiriman_day = int(self.np_random.integers(10, 21)) if c.enable_events else None
+        self.kiriman_day = (
+            int(self.np_random.integers(10, 21)) if c.enable_events else None
+        )
         self.n_skip = 0
 
         # Akumulator nutrisi & pengeluaran sepanjang episode (v4)
@@ -289,11 +329,17 @@ class SurviveAkhirBulanEnv(gym.Env):
             reward -= c.w_gizi_rendah * (c.gizi_aman - self.gizi) / c.gizi_aman
         if skipped:
             reward -= c.w_skip
+        if (
+            not skipped and tier_used == 0 and self.streak_darurat >= 2
+        ):  # step ke-3 dst berturut-turut
+            reward -= 0.05
 
         # 4) majukan waktu + bookkeeping + event harian
         self.t += 1
         self.last_action = action
-        self.streak_darurat = self.streak_darurat + 1 if (not skipped and tier_used == 0) else 0
+        self.streak_darurat = (
+            self.streak_darurat + 1 if (not skipped and tier_used == 0) else 0
+        )
         self.gizi_hist.append(self.gizi)
 
         self.last_event = None
@@ -335,7 +381,9 @@ class SurviveAkhirBulanEnv(gym.Env):
 
     def affordable_tiers(self) -> np.ndarray:
         """Tier yang benar-benar terjangkau oleh saldo saat ini (bisa semua False jika saldo habis)."""
-        return np.array([self.saldo >= self.catalog.min_price[t] for t in range(3)], dtype=bool)
+        return np.array(
+            [self.saldo >= self.catalog.min_price[t] for t in range(3)], dtype=bool
+        )
 
     def action_masks(self) -> np.ndarray:
         """Mask untuk MaskablePPO: fallback ke [True, False, False] saat saldo habis agar tidak NaN."""
@@ -359,8 +407,12 @@ class SurviveAkhirBulanEnv(gym.Env):
             "avg_calories": self.total_calories / n if self.n_meals_eaten else 0.0,
             "avg_proteins": self.total_proteins / n if self.n_meals_eaten else 0.0,
             "avg_fat": self.total_fat / n if self.n_meals_eaten else 0.0,
-            "avg_carbohydrate": self.total_carbohydrate / n if self.n_meals_eaten else 0.0,
-            "paired_with_rice_ratio": self.n_paired_with_rice / n if self.n_meals_eaten else 0.0,
+            "avg_carbohydrate": (
+                self.total_carbohydrate / n if self.n_meals_eaten else 0.0
+            ),
+            "paired_with_rice_ratio": (
+                self.n_paired_with_rice / n if self.n_meals_eaten else 0.0
+            ),
         }
 
     def render(self) -> str:
@@ -400,18 +452,20 @@ class SurviveAkhirBulanEnv(gym.Env):
         onehot = np.zeros(3, dtype=np.float32)
         if self.last_action is not None:
             onehot[self.last_action] = 1.0
-        obs = np.concatenate([
+        obs = np.concatenate(
             [
-                self.saldo / self.budget_awal,
-                self.gizi / 100.0,
-                self.t / self.total_steps,
-                (self.t % c.meals_per_day) / max(c.meals_per_day - 1, 1),
-                pace,
-                (self.gizi - gizi_lalu) / 30.0,
-                min(self.streak_darurat, 6) / 6.0,
-            ],
-            onehot,
-        ]).astype(np.float32)
+                [
+                    self.saldo / self.budget_awal,
+                    self.gizi / 100.0,
+                    self.t / self.total_steps,
+                    (self.t % c.meals_per_day) / max(c.meals_per_day - 1, 1),
+                    pace,
+                    (self.gizi - gizi_lalu) / 30.0,
+                    min(self.streak_darurat, 6) / 6.0,
+                ],
+                onehot,
+            ]
+        ).astype(np.float32)
         return np.clip(obs, self.observation_space.low, self.observation_space.high)
 
     def _info(
@@ -439,7 +493,9 @@ class SurviveAkhirBulanEnv(gym.Env):
             "proteins": None if menu is None else float(menu["proteins"]),
             "fat": None if menu is None else float(menu["fat"]),
             "carbohydrate": None if menu is None else float(menu["carbohydrate"]),
-            "paired_with_rice": None if menu is None else bool(menu["paired_with_rice"]),
+            "paired_with_rice": (
+                None if menu is None else bool(menu["paired_with_rice"])
+            ),
             "nutrition_score": None if menu is None else float(menu["nutrition_score"]),
             "price": float(price),
             "health_delta": float(delta),
@@ -469,7 +525,9 @@ class SurviveAkhirBulanEnv(gym.Env):
 # ----------------------------------------------------------------------------
 # 4. SMOKE TEST  ->  python env.py [path/ke/menu_catalog_clean.csv]
 # ----------------------------------------------------------------------------
-def evaluate(env: SurviveAkhirBulanEnv, policy, n_episodes: int = 200, seed0: int = 0) -> dict[str, float]:
+def evaluate(
+    env: SurviveAkhirBulanEnv, policy, n_episodes: int = 200, seed0: int = 0
+) -> dict[str, float]:
     rows = []
     for ep in range(n_episodes):
         obs, _ = env.reset(seed=seed0 + ep)
@@ -477,7 +535,9 @@ def evaluate(env: SurviveAkhirBulanEnv, policy, n_episodes: int = 200, seed0: in
         while not done:
             obs, r, done, _, info = env.step(policy(obs))
             ret += r
-        rows.append((ret, info["end_reason"] == "selamat", env.gizi, env.saldo, env.n_skip))
+        rows.append(
+            (ret, info["end_reason"] == "selamat", env.gizi, env.saldo, env.n_skip)
+        )
     a = np.array(rows, dtype=float)
     return {
         "return_": float(a[:, 0].mean()),
@@ -494,13 +554,17 @@ if __name__ == "__main__":
     cfg = EnvConfig(catalog_path=sys.argv[1]) if len(sys.argv) > 1 else EnvConfig()
     env = SurviveAkhirBulanEnv(cfg)
 
-    print(f"Katalog v4: {env.catalog.path.name} ({len(env.catalog.df)} menu) | "
-          f"budget_range=Rp{cfg.budget_range[0]:,.0f}-Rp{cfg.budget_range[1]:,.0f} | "
-          f"ref_price(Warteg)=Rp{env.ref_price:,.0f}")
+    print(
+        f"Katalog v4: {env.catalog.path.name} ({len(env.catalog.df)} menu) | "
+        f"budget_range=Rp{cfg.budget_range[0]:,.0f}-Rp{cfg.budget_range[1]:,.0f} | "
+        f"ref_price(Warteg)=Rp{env.ref_price:,.0f}"
+    )
     for s in env.catalog.summary():
-        print(f"  Tier {s['tier_id']} ({s['tier_name']:<20}): {s['count']:>3} menu | "
-              f"harga Rp{s['min_price']:,.0f}-Rp{s['max_price']:,.0f} (mean Rp{s['mean_price']:,.0f}) | "
-              f"dGizi mean {s['mean_delta']:+.2f} | +Nasi {s['rice_ratio']:.0%}")
+        print(
+            f"  Tier {s['tier_id']} ({s['tier_name']:<20}): {s['count']:>3} menu | "
+            f"harga Rp{s['min_price']:,.0f}-Rp{s['max_price']:,.0f} (mean Rp{s['mean_price']:,.0f}) | "
+            f"dGizi mean {s['mean_delta']:+.2f} | +Nasi {s['rice_ratio']:.0%}"
+        )
 
     def rule(obs):  # heuristik sederhana berbasis pace & gizi
         gizi, pace = obs[1] * 100, obs[4]
