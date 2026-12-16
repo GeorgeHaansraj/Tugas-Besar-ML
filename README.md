@@ -6,31 +6,34 @@ Aplikasi simulasi agen *Reinforcement Learning* (RL) dan dashboard interaktif St
 
 1. **Live Simulator (`Tab 1`):**
    - Input uang saku bulanan (`Rp 500.000` sampai `Rp 2.500.000`), target kesehatan minimum (`50` sampai `90`), dan pola makan harian (`2x` atau `3x` sehari).
-   - Menjalankan simulasi 30 hari secara *real-time* (`Simulasikan 1 Bulan`) maupun bertahap (`+1 Makan`, `+1 Hari`) memakai agen `MaskablePPO`, `Rule Pace-Gizi`, strategi statis, atau mode bermain manual (`action_masks()`).
+   - Pemilih varian eksperimen dari folder `models/*/` (otomatis menyesuaikan status *Event Acak*, pilihan eksperimen spesifik, `Seed Terbaik`, atau `Ensemble Majority Voting 3-Seed` khusus PPO).
+   - Menjalankan simulasi 30 hari secara *real-time* (`Simulasikan 1 Bulan`) maupun bertahap (`+1 Makan`, `+1 Hari`) memakai agen `MaskablePPO [64]`, `Monte-Carlo Tabular`, `Rule Pace-Gizi`, strategi statis, atau mode bermain manual (`action_masks()`).
    - Grafik garis saldo uang harian vs skor kesehatan, kartu menu harian beserta makronutrisi (`Karbohidrat`, `Protein`, `Lemak`), tabel log harian, dan ringkasan kelulusan akhir bulan.
-2. **Analitik & Log Bulanan (`Tab 2`):** Distribusi penggunaan tier (`Mode Darurat`, `Mode Warteg`, `Mode Sehat / Sultan`, `Puasa`), grafik pengeluaran vs perubahan gizi harian, filter log lengkap, dan unduh log ke berkas CSV.
-3. **Benchmark RL vs Baseline (`Tab 3`):** Perbandingan performa `MaskablePPO` melawan strategi *baseline* (`rule_pace_gizi`, `random`, `always_0`, `always_1`, `always_2`) dari `models/results.json`.
+2. **Analitik & Log Bulanan (`Tab 2`):** Distribusi penggunaan tier (`Mode Darurat`, `Mode Warteg`, `Mode Sehat / Sultan`, `Puasa`), kalender mini 30 hari, grafik pengeluaran vs perubahan gizi harian, filter log lengkap, dan unduh log ke berkas CSV.
+3. **Benchmark RL vs Baseline (`Tab 3`):** Rekap lintas 13 konfigurasi eksperimen (`MaskablePPO [64]`, `Deep PPO [64, 64]`, `Monte-Carlo Tabular`) dengan filter `Events Off` / `Events On`, perbandingan melawan 5 strategi *baseline* (`rule_pace_gizi`, `random`, `always_0`, `always_1`, `always_2`), rincian per seed, unduh rekap CSV, serta contoh rollout `demo_episode.txt`.
 4. **Penjelajah Katalog Menu (`Tab 4`):** Pencarian dan filter `331` menu siap makan Indonesia pada `data/menu_catalog_clean.csv` berdasarkan nama, tier, harga, kandungan protein, dan pasangan nasi putih.
 
 ## Struktur Direktori
 
 ```text
 Tugas-Besar-ML/
-├── .streamlit/config.toml        # Tema terang Fresh Nutri-Bento
+├── .streamlit/config.toml            # Tema terang Fresh Nutri-Bento
+├── env.py                            # Custom Gymnasium environment (SurviveAkhirBulanEnv)
+├── train_baseline.py                 # Pipeline pelatihan & evaluasi PPO [64] / Monte-Carlo
 ├── data/
-│   ├── raw_dataset.csv           # Dataset gizi mentah (TKPI / Kaggle)
-│   └── menu_catalog_clean.csv    # Katalog bersih v4 (331 menu, 12 kolom)
-├── models/
-│   ├── ppo_seed0.zip             # Bobot MaskablePPO terlatih (CPU)
-│   └── results.json              # Ringkasan evaluasi RL vs 5 baseline
-├── notebooks/                    # Notebook EDA dan dokumentasi katalog
+│   ├── raw_dataset.csv               # Dataset gizi mentah (TKPI / Kaggle)
+│   └── menu_catalog_clean.csv        # Katalog bersih v4 (331 menu, 12 kolom)
+├── models/                           # Hasil Eksperimen 1-3 (13 folder eksperimen + results.json)
+├── notebooks/                        # Notebook EDA dan dokumentasi katalog
 ├── src/
-│   ├── env.py                    # Custom Gymnasium environment (SurviveAkhirBulanEnv)
-│   ├── train.py                  # Pipeline pelatihan & evaluasi PPO / Monte-Carlo
-│   ├── app.py                    # Titik masuk dashboard Streamlit
-│   ├── backend/                  # Adapter inferensi & state manager simulasi
-│   └── ui/                       # Modul komponen antarmuka & styling CSS
-└── requirements.txt              # Daftar pustaka RL + Streamlit + Plotly
+│   ├── app.py                        # Titik masuk dashboard Streamlit
+│   ├── backend/
+│   │   ├── _env_compat.py            # Jembatan impor ke root env.py & train_baseline.py
+│   │   ├── inference.py              # Registri eksperimen, loader ter-cache, PPO/Ensemble/MC
+│   │   └── simulator.py              # Pengelola episode, ringkasan, dan loader benchmark/demo
+│   └── ui/                           # Modul komponen antarmuka & styling CSS Fresh Nutri-Bento
+├── tests/                            # Unit test, UI guardrails, & Streamlit AppTest E2E
+└── requirements.txt                  # Daftar pustaka RL (PyTorch CPU) + Streamlit + Plotly
 ```
 
 ## Cara Menjalankan di Lokal (Windows)
@@ -68,12 +71,15 @@ streamlit run src/app.py
 
 Aplikasi akan terbuka pada alamat lokal bawaan Streamlit (umumnya `http://localhost:8501`).
 
-### 4. Uji Environment & Pelatihan Ulang (Opsional)
+### 4. Uji Environment, Suite Test, & Pelatihan Ulang (Opsional)
 
 ```powershell
 # Smoke test environment & 5 strategi baseline
-.\.venv\Scripts\python.exe src/env.py
+.\.venv\Scripts\python.exe env.py
+
+# Jalankan seluruh unit test, UI guardrails, dan Streamlit AppTest E2E
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 
 # Pelatihan ulang PPO atau Monte-Carlo (menyimpan hasil ke folder models/)
-.\.venv\Scripts\python.exe src/train.py --algo ppo --timesteps 600000 --seeds 3 --out models
+.\.venv\Scripts\python.exe train_baseline.py --algo ppo --timesteps 600000 --seeds 3 --out models/ppo-eventsOff
 ```

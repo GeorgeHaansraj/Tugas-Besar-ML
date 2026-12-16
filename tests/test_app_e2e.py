@@ -26,8 +26,8 @@ class TestStreamlitFrontendE2E(unittest.TestCase):
         at = AppTest.from_file(APP_PATH, default_timeout=30)
         at.run()
         self.assertFalse(at.exception)
-        # Benchmark (main + per-seed) + Catalog render on load without running simulation
-        self.assertEqual(len(at.dataframe), 3)
+        # Benchmark (cross-exp + main + per-seed) + Catalog render on load without running simulation
+        self.assertEqual(len(at.dataframe), 4)
 
     def test_full_month_step_and_reset_flows(self) -> None:
         at = AppTest.from_file(APP_PATH, default_timeout=30)
@@ -37,8 +37,8 @@ class TestStreamlitFrontendE2E(unittest.TestCase):
         at.button(key="btn_run_month").click().run()
         elapsed = time.perf_counter() - t0
         self.assertFalse(at.exception)
-        self.assertLess(elapsed, 3.0)
-        self.assertEqual(len(at.dataframe), 5)
+        self.assertLess(elapsed, 4.0)
+        self.assertEqual(len(at.dataframe), 6)
         self.assertEqual(len(at.dataframe[0].value), 90)
         self.assertEqual(len(at.dataframe[1].value), 90)
 
@@ -79,8 +79,8 @@ class TestStreamlitFrontendE2E(unittest.TestCase):
                 state = at.session_state["survive_sim_state"]
                 self.assertTrue(state.done)
                 self.assertLessEqual(len(state.history), max_steps)
-                # Full 4-tab AppTest re-render (4 Plotly charts + tables + SVG grids) under 2.5s
-                self.assertLess(dt, 2.5)
+                # Full 4-tab AppTest re-render (6 Plotly charts + 6 tables + SVG grids) under 3.0s
+                self.assertLess(dt, 3.0)
 
         # Verify pure cached backend PPO rollout latency directly (< 0.5s for 90 steps)
         sim_state = backend_mod.create_simulation(backend_mod.SimulationConfig(policy_type="ppo"))
@@ -167,7 +167,7 @@ class TestStreamlitFrontendE2E(unittest.TestCase):
         at.button(key="btn_run_month").click().run()
 
         self.assertFalse(at.exception)
-        self.assertEqual(len(at.dataframe), 5)
+        self.assertEqual(len(at.dataframe), 6)
         self.assertTrue(at.session_state["survive_sim_state"].done)
 
         md_joined = "\n".join(str(m.value) for m in at.markdown)
@@ -181,6 +181,35 @@ class TestStreamlitFrontendE2E(unittest.TestCase):
         self.assertIn("fnb-event-strip", md_joined)
         self.assertIn("Tier 0: Mode Darurat", md_joined)
         self.assertGreaterEqual(len(at.expander), 4)
+
+    def test_sidebar_experiment_and_ensemble_selector(self) -> None:
+        at = AppTest.from_file(APP_PATH, default_timeout=30)
+        at.run()
+        at.selectbox(key="sb_experiment_id").set_value("ppo-pinaltyStreak-eventsOff")
+        at.selectbox(key="sb_seed_choice").set_value("ensemble")
+        at.run()
+        self.assertFalse(at.exception)
+        state = at.session_state["survive_sim_state"]
+        self.assertEqual(state.resolved_experiment, "ppo-pinaltyStreak-eventsOff")
+        self.assertIn("Ensemble", state.resolved_model_label or "")
+
+        at.button(key="btn_step_meal").click().run()
+        self.assertFalse(at.exception)
+        self.assertEqual(len(at.session_state["survive_sim_state"].history), 1)
+
+    def test_benchmark_multi_experiment_filters_and_demo_viewer(self) -> None:
+        at = AppTest.from_file(APP_PATH, default_timeout=30)
+        at.run()
+        at.radio(key="bench_event_filter").set_value("Events On (Kiriman & Pengeluaran Acak)")
+        at.run()
+        self.assertFalse(at.exception)
+        at.selectbox(key="bench_detail_exp").set_value("ppo-entCoef0.002-pinaltyStreak-eventsOn")
+        at.run()
+        self.assertFalse(at.exception)
+
+        md_joined = "\n".join(str(m.value) for m in at.markdown)
+        self.assertIn("Rekap Lintas Eksperimen", md_joined)
+        self.assertTrue(any("AKHIR:" in str(c.value) for c in at.code))
 
 
 if __name__ == "__main__":

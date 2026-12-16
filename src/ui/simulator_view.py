@@ -160,7 +160,7 @@ def _render_nori_assistant(state: SimulationState) -> None:
     env = state.env
     meals_left = max(env.total_steps - env.t, 1)
     pace_raw = (env.saldo / meals_left) / max(float(env.ref_price), 1.0)
-    policy_label = POLICY_LABELS.get(cfg.policy_type, cfg.policy_type)
+    policy_label = state.resolved_model_label or POLICY_LABELS.get(cfg.policy_type, cfg.policy_type)
     last = state.history[-1] if state.history else None
 
     if not state.history:
@@ -214,7 +214,7 @@ def _render_hero_section(state: SimulationState) -> None:
     ref_price = max(float(env.ref_price), 1.0)
     pace_raw = allowance_per_meal / ref_price
     pace_pct = min(max(pace_raw / 1.5, 0.0), 1.0) * 100.0
-    policy_label = POLICY_LABELS.get(cfg.policy_type, cfg.policy_type)
+    policy_label = state.resolved_model_label or POLICY_LABELS.get(cfg.policy_type, cfg.policy_type)
 
     if pace_raw >= 1.0:
         zone_label = "Leluasa"
@@ -322,6 +322,18 @@ def _render_notices(state: SimulationState) -> None:
         notices.append(("Info", state.fallback_notice, "info"))
     if state.model_compatibility_note:
         notices.append(("Catatan Pola 2x", state.model_compatibility_note, "info"))
+    if (
+        cfg_policy := state.config.policy_type
+    ) in ("ppo", "mc") and state.trained_events is not None and state.trained_events != state.config.enable_events:
+        trained_txt = "Events On" if state.trained_events else "Events Off"
+        active_txt = "Event Acak Aktif" if state.config.enable_events else "Event Acak Nonaktif"
+        notices.append(
+            (
+                "Konteks Pelatihan Model",
+                f"Model terpilih ({state.resolved_experiment}) dilatih pada kondisi {trained_txt}, sedangkan simulasi berjalan memakai {active_txt}.",
+                "info",
+            )
+        )
 
     if state.history:
         last = state.history[-1]

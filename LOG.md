@@ -90,3 +90,20 @@ Dokumen ini mencatat riwayat pengerjaan, kontribusi setiap anggota tim, serta pe
    - `env.py` dan `train_baseline.py` dari `origin/Ezra` belum digabung ke folder `src/` pada `main`, dan jalur bawaan `catalog_path` di `EnvConfig` perlu disesuaikan dari `"Dataset/menu_catalog_clean.csv"` menjadi `"data/menu_catalog_clean.csv"`.
 3. **Review rencana frontend (`andryano`):**
    - Rancangan pada `md/plan-fe-streamlit.md` menunggu review tim sebelum implementasi `src/backend/` dan `src/ui/` dimulai.
+
+---
+
+### 2026-12-16 (Andryano, branch `andryano` setelah fast-forward ke `origin/main` `6f4e852`)
+
+- **Sinkronisasi adapter backend (`src/backend/`):**
+  - Menambahkan `src/backend/_env_compat.py` agar `inference.py` dan `simulator.py` memprioritaskan modul root `env.py` (penalti streak Tier 0 pada `streak_darurat >= 2`) serta `train_baseline.py` (`net_arch=[64]`, tanpa `RAW_PATTERN`).
+  - Menghubungkan 13 folder eksperimen resmi di `models/*/` (PPO `[64]`, Deep PPO `[64, 64]`, Monte-Carlo `.npy`, `results.json`, dan `demo_episode.txt`) lewat `discover_experiments()` dan `resolve_model_artifact()`, termasuk dukungan **Seed Terbaik** (`best`) dan **Ensemble Majority Voting 3-Seed** (`ensemble`).
+- **Pembaruan UI & Benchmark Tab 3 (`src/ui/`):**
+  - Menambahkan pemilih **Varian Model Eksperimen** dan **Mode Seed Model** di `src/ui/sidebar.py` serta badge model aktif & notice kesesuaian `enable_events` di `src/ui/simulator_view.py`.
+  - Meng-upgrade `src/ui/benchmark_view.py` untuk menampilkan rekap lintas 13 eksperimen (filter skenario `Events Off`/`Events On`, filter algoritma, grafik komparasi Plotly, ekspor CSV) dan penampil `demo_episode.txt`.
+- **Verifikasi:** `.\.venv\Scripts\python.exe -m unittest discover -s tests -v` lulus seluruh **30 test** (`35.385s`).
+- **Fase 6 (Track A Frontend + Backend Cleanup & Cloud Prep):**
+  - Menambahkan Fase 6 ke `md/plan-fe-sync-benchmark.md`.
+  - Menghapus duplikasi fungsi `_dominant_day_tier` dan `_render_monthly_tier_calendar` di `src/ui/analytics_view.py`.
+  - Menambahkan `--extra-index-url https://download.pytorch.org/whl/cpu` di `requirements.txt` untuk kesiapan deploy cloud.
+  - Menyinkronkan pohon direktori dan perintah CLI pada `README.md` serta menghapus file *untracked* lama (`src/env.py`, `src/train.py`, `models/ppo_seed0..2.zip`, `models/results.json`).
