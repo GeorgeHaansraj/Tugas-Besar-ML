@@ -1,5 +1,5 @@
 """
-Episode state manager, step runner, and summary/history builders for Streamlit UI.
+Episode state manager, step runner, and summary/history/benchmark builders for Streamlit UI.
 
 All simulation physics (budget updates, menu sampling, health delta, action masks,
 random events, termination) are delegated strictly to SurviveAkhirBulanEnv.
@@ -16,24 +16,25 @@ import pandas as pd
 import streamlit as st
 
 try:
+    from src.backend._env_compat import EVAL_SEED0, REPO_ROOT, EnvConfig, SurviveAkhirBulanEnv
     from src.backend.inference import (
-        REPO_ROOT,
+        MODELS_DIR,
+        discover_experiments,
         get_policy_availability,
         predict_action_with_meta,
     )
-    from src.env import EnvConfig, SurviveAkhirBulanEnv
-    from src.train import EVAL_SEED0, RAW_PATTERN
 except ImportError:
+    from backend._env_compat import EVAL_SEED0, REPO_ROOT, EnvConfig, SurviveAkhirBulanEnv
     from backend.inference import (
-        REPO_ROOT,
+        MODELS_DIR,
+        discover_experiments,
         get_policy_availability,
         predict_action_with_meta,
     )
-    from env import EnvConfig, SurviveAkhirBulanEnv
-    from train import EVAL_SEED0, RAW_PATTERN
 
 DEFAULT_CATALOG_PATH = REPO_ROOT / "data" / "menu_catalog_clean.csv"
 DEFAULT_RESULTS_PATH = REPO_ROOT / "models" / "results.json"
+RAW_PATTERN = r"segar|mentah|bungkil|minyak|lemak|tepung"
 
 HISTORY_COLUMNS = [
     "step",
@@ -83,6 +84,8 @@ class SimulationConfig:
     exclude_raw: bool = False
     seed: int = EVAL_SEED0
     n_days: int = 30
+    experiment_id: str = "auto"
+    seed_choice: str = "best"
     catalog_path: Optional[str] = None
     model_path: Optional[str] = None
     qtable_path: Optional[str] = None
@@ -102,6 +105,9 @@ class SimulationState:
     effective_policy: str = "ppo"
     fallback_notice: Optional[str] = None
     model_compatibility_note: Optional[str] = None
+    resolved_experiment: Optional[str] = None
+    resolved_model_label: Optional[str] = None
+    trained_events: Optional[bool] = None
 
 
 def slot_label(slot: int, meals_per_day: int) -> str:
@@ -142,15 +148,34 @@ def create_simulation(config: SimulationConfig) -> SimulationState:
     availability = get_policy_availability(
         model_path=config.model_path,
         qtable_path=config.qtable_path,
+        experiment_id=config.experiment_id if config.policy_type == "ppo" else "auto",
+        mc_experiment_id=config.experiment_id if config.policy_type == "mc" else "auto",
+        seed_choice=config.seed_choice,
+        enable_events=config.enable_events,
     )
-    if config.policy_type in ("ppo", "mc") and not availability[config.policy_type]["available"]:
-        reason = availability[config.policy_type]["reason"]
-        if config.policy_type == "ppo" and availability["mc"]["available"]:
-            effective_policy = "mc"
-            fallback_notice = f"{reason} Menggunakan fallback Monte-Carlo Tabular."
+
+    resolved_experiment: Optional[str] = None
+    resolved_model_label: Optional[str] = None
+    trained_events: Optional[bool] = None
+
+    if config.policy_type in ("ppo", "mc"):
+        pol_meta = availability[config.policy_type]
+        if not pol_meta["available"]:
+            reason = pol_meta["reason"]
+            if config.policy_type == "ppo" and availability["mc"]["available"]:
+                effective_policy = "mc"
+                fallback_notice = f"{reason} Menggunakan fallback Monte-Carlo Tabular."
+                resolved_experiment = availability["mc"].get("experiment_id")
+                resolved_model_label = availability["mc"].get("label")
+                trained_events = availability["mc"].get("trained_events")
+            else:
+                effective_policy = "rule"
+                fallback_notice = f"{reason} Menggunakan fallback Rule Pace-Gizi."
+                resolved_model_label = "Rule Pace-Gizi (Fallback)"
         else:
-            effective_policy = "rule"
-            fallback_notice = f"{reason} Menggunakan fallback Rule Pace-Gizi."
+            resolved_experiment = pol_meta.get("experiment_id")
+            resolved_model_label = pol_meta.get("label")
+            trained_events = pol_meta.get("trained_events")
 
     compatibility_note: Optional[str] = None
     if config.policy_type in ("ppo", "mc") and config.meals_per_day == 2:
@@ -171,6 +196,9 @@ def create_simulation(config: SimulationConfig) -> SimulationState:
         effective_policy=effective_policy,
         fallback_notice=fallback_notice,
         model_compatibility_note=compatibility_note,
+        resolved_experiment=resolved_experiment,
+        resolved_model_label=resolved_model_label,
+        trained_events=trained_events,
     )
 
 
@@ -195,6 +223,9 @@ def step_once(state: SimulationState, manual_action: Optional[int] = None) -> Si
             obs=state.obs,
             model_path=cfg.model_path,
             qtable_path=cfg.qtable_path,
+            experiment_id=cfg.experiment_id,
+            seed_choice=cfg.seed_choice,
+            enable_events=cfg.enable_events,
         )
 
     saldo_before = float(state.env.saldo)
@@ -485,11 +516,105 @@ def load_catalog_df(exclude_raw: bool = False, catalog_path: str | None = None) 
 
 @st.cache_data(show_spinner=False)
 def load_benchmark_results(results_path: str | None = None) -> Optional[dict]:
-    """Load models/results.json if available; return None when missing or invalid."""
-    path = Path(results_path) if results_path else DEFAULT_RESULTS_PATH
-    if not path.exists():
+    """Load a single results.json (explicit path, root default, or first valid experiment)."""
+    if results_path is not None:
+        path = Path(results_path)
+        if not path.exists():
+            return None
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return None
+
+    for exp_id in ("ppo-pinaltyStreak-eventsOff", "ppo-eventsOff", "ppo-entCoef0.002-pinaltyStreak-eventsOn"):
+        candidate = MODELS_DIR / exp_id / "results.json"
+        if candidate.is_file():
+            try:
+                return json.loads(candidate.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                pass
+
+    if DEFAULT_RESULTS_PATH.is_file():
+        try:
+            return json.loads(DEFAULT_RESULTS_PATH.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return None
+
+    for exp in discover_experiments():
+        if exp["results"] is not None:
+            return exp["results"]
+    return None
+
+
+@st.cache_data(show_spinner=False)
+def load_all_experiments_benchmark(models_dir: str | None = None) -> dict:
+    """Load and summarize all tracked experiment results.json folders under models/."""
+    exps = [e for e in discover_experiments(models_dir) if e["results"] is not None]
+    summary_rows: list[dict] = []
+    by_id: dict[str, dict] = {}
+
+    for exp in exps:
+        rl = exp["rl_mean"]
+        rl_std = exp["rl_std"]
+        rule = exp["rule_pace_gizi"]
+        args = exp["args"]
+        algo_code = exp["algo"]
+        algo_group = (
+            "Monte-Carlo Tabular"
+            if algo_code == "mc"
+            else ("Deep PPO [64, 64]" if exp["net_arch"] == "[64, 64]" else "MaskablePPO [64]")
+        )
+        rl_ret = float(rl.get("return", 0.0))
+        rule_ret = float(rule.get("return", 0.0))
+        ent_val = exp["ent_coef"]
+        ent_str = "-" if algo_code == "mc" else f"{float(ent_val):g}"
+
+        row = {
+            "exp_id": exp["exp_id"],
+            "label": exp["label"],
+            "algo": algo_code,
+            "algo_group": algo_group,
+            "net_arch": exp["net_arch"],
+            "enable_events": bool(exp["events"]),
+            "penalty_streak": bool(exp["penalty_streak"]),
+            "ent_coef": ent_str,
+            "steps_or_episodes": int(args.get("episodes") if algo_code == "mc" else (args.get("timesteps") or 600_000)),
+            "n_eval": int(args.get("n_eval") or 300),
+            "seeds": int(args.get("seeds") or len(exp["rl_per_seed"]) or 1),
+            "survive": float(rl.get("survive", 0.0)) * 100.0,
+            "return": rl_ret,
+            "return_std": float(rl_std.get("return", 0.0)),
+            "gizi_akhir": float(rl.get("gizi_akhir", 0.0)),
+            "sisa_uang": float(rl.get("sisa_uang", 0.0)),
+            "puasa": float(rl.get("puasa", 0.0)),
+            "pakai_t0": float(rl.get("pakai_t0", 0.0)) * 100.0,
+            "pakai_t1": float(rl.get("pakai_t1", 0.0)) * 100.0,
+            "pakai_t2": float(rl.get("pakai_t2", 0.0)) * 100.0,
+            "rule_return": rule_ret,
+            "delta_vs_rule": rl_ret - rule_ret,
+            "best_seed": int(exp["best_seed"]),
+            "has_demo": bool(exp["has_demo"]),
+        }
+        summary_rows.append(row)
+        by_id[exp["exp_id"]] = exp
+
+    return {"experiments": exps, "by_id": by_id, "summary_rows": summary_rows}
+
+
+@st.cache_data(show_spinner=False)
+def load_demo_episode_text(exp_id: str, models_dir: str | None = None) -> Optional[str]:
+    """Safely read demo_episode.txt for an allowlisted discovered experiment folder."""
+    if not exp_id or any(sep in exp_id for sep in ("/", "\\", "..")):
+        return None
+    root = (Path(models_dir) if models_dir is not None else MODELS_DIR).resolve()
+    valid_ids = {e["exp_id"] for e in discover_experiments(root)}
+    if exp_id not in valid_ids:
+        return None
+
+    target = (root / exp_id / "demo_episode.txt").resolve()
+    if target.parent.parent != root or not target.is_file():
         return None
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+        return target.read_text(encoding="utf-8")
+    except OSError:
         return None

@@ -97,6 +97,7 @@ Beberapa detail pada draf `ML_Project_Todo.md` sedikit berbeda dari implementasi
 | **Target kesehatan** | Input `Target Kesehatan Minimum` (kelulusan `>= 70`) | `EnvConfig.gizi_aman = 50.0` (ambang penalti per langkah) | `Target Kesehatan Minimum` dipakai sebagai garis target grafik dan penentu status kelulusan akhir, terpisah dari `gizi_aman` bila model dilatih pada ambang `50`. |
 | **Rentang budget awal** | `Rp 600.000` sampai `Rp 2.000.000` | `budget_range = (1_100_000, 1_500_000)` | Slider UI mencakup `Rp 500.000` sampai `Rp 2.500.000` lewat `options={"budget": ...}`. |
 | **Kolom katalog menu** | Mencantumkan `satiety_score` | 12 kolom (`paired_with_rice`, tanpa `satiety_score`) | UI menampilkan `calories`, `proteins`, `fat`, `carbohydrate`, `nutrition_score`, `estimated_price_idr`, `health_delta`, dan `paired_with_rice`. |
+| **Sinkronisasi lanjutan (`6f4e852`)** | `src/env.py` & root `models/` | Root `env.py` (`streak_darurat >= 2`), `train_baseline.py` (`net_arch=[64]`, hapus `RAW_PATTERN`), dan 13 folder `models/*/` | Dilaksanakan sesuai [md/plan-fe-sync-benchmark.md](plan-fe-sync-benchmark.md) lewat `_env_compat.py`, registri eksperimen, dan Tab 3 multi-eksperimen. |
 
 ---
 

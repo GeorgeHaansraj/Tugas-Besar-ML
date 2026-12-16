@@ -11,9 +11,9 @@ try:
         SimulationConfig,
         SimulationState,
         create_simulation,
-        get_policy_availability,
+        discover_experiments,
     )
-    from src.train import EVAL_SEED0
+    from src.backend._env_compat import EVAL_SEED0
     from src.ui.styles import fmt_idr
 except ImportError:
     from backend import (
@@ -21,9 +21,9 @@ except ImportError:
         SimulationConfig,
         SimulationState,
         create_simulation,
-        get_policy_availability,
+        discover_experiments,
     )
-    from train import EVAL_SEED0
+    from backend._env_compat import EVAL_SEED0
     from ui.styles import fmt_idr
 
 STATE_KEY = "survive_sim_state"
@@ -33,10 +33,20 @@ _MEAL_MODE_OPTIONS = {
     "2x sehari (Pagi & Malam: 60 langkah)": 2,
 }
 
+_SEED_LABELS = {
+    "best": "Seed Terbaik (Otomatis)",
+    "ensemble": "Ensemble Majority Voting (3 Seed)",
+    "0": "Seed 0",
+    "1": "Seed 1",
+    "2": "Seed 2",
+}
+
 
 def _config_signature(cfg: SimulationConfig) -> tuple:
     return (
         cfg.policy_type,
+        cfg.experiment_id,
+        str(cfg.seed_choice),
         float(cfg.budget_awal),
         float(cfg.target_gizi_min),
         int(cfg.meals_per_day),
@@ -49,7 +59,7 @@ def _config_signature(cfg: SimulationConfig) -> tuple:
 
 def render_sidebar() -> SimulationState:
     """Render simulation inputs in the sidebar and keep st.session_state synced."""
-    availability = get_policy_availability()
+    all_exps = discover_experiments()
 
     with st.sidebar:
         st.markdown("### Pengaturan Simulasi")
@@ -64,10 +74,39 @@ def render_sidebar() -> SimulationState:
             key="sb_policy_type",
         )
 
-        if not availability[policy_type]["available"]:
-            st.info(
-                f"{availability[policy_type]['reason']} "
-                "Simulasi akan otomatis memakai Rule Pace-Gizi sebagai cadangan."
+        experiment_id = "auto"
+        seed_choice = "best"
+        if policy_type in ("ppo", "mc"):
+            matching = [e for e in all_exps if e["algo"] == policy_type and e["seed_files"]]
+            exp_labels: dict[str, str] = {"auto": "Otomatis (Terbaik sesuai Event)"}
+            for exp in matching:
+                rl = exp.get("rl_mean") or {}
+                surv_pct = float(rl.get("survive", 0.0)) * 100.0
+                ret_val = float(rl.get("return", 0.0))
+                exp_labels[exp["exp_id"]] = f"{exp['label']} (Survive {surv_pct:.1f}% • Ret {ret_val:.2f})"
+
+            exp_keys = list(exp_labels.keys())
+            if st.session_state.get("sb_experiment_id") not in exp_keys:
+                st.session_state["sb_experiment_id"] = "auto"
+
+            experiment_id = st.selectbox(
+                "Varian Model Eksperimen",
+                options=exp_keys,
+                format_func=lambda k: exp_labels[k],
+                key="sb_experiment_id",
+                help="Pilih hasil eksperimen tertentu dari folder models/ atau biarkan Otomatis menyesuaikan status Event.",
+            )
+
+            seed_options = ["best", "ensemble", "0", "1", "2"] if policy_type == "ppo" else ["best", "0", "1", "2"]
+            if st.session_state.get("sb_seed_choice") not in seed_options:
+                st.session_state["sb_seed_choice"] = "best"
+
+            seed_choice = st.selectbox(
+                "Mode Seed Model",
+                options=seed_options,
+                format_func=lambda k: _SEED_LABELS.get(k, f"Seed {k}"),
+                key="sb_seed_choice",
+                help="Seed Terbaik memilih seed dengan return evaluasi tertinggi; Ensemble menggabungkan 3 seed via majority voting.",
             )
 
         st.markdown("#### Parameter Utama (MVP)")
@@ -128,10 +167,10 @@ def render_sidebar() -> SimulationState:
                 help="Simulasi kiriman uang tambahan (hari 10-20) dan pengeluaran mendadak harian (5%).",
             )
             exclude_raw = st.checkbox(
-                "Saring Kata Bahan Mentah",
+                "Saring Kata Bahan Mentah (Legacy)",
                 value=False,
                 key="sb_exclude_raw",
-                help="Filter pengaman tambahan (katalog v4 sudah bersih secara bawaan).",
+                help="Opsi kompatibilitas tambahan; katalog v4 pada data/menu_catalog_clean.csv sudah disaring bersih.",
             )
 
         config = SimulationConfig(
@@ -143,6 +182,8 @@ def render_sidebar() -> SimulationState:
             enable_events=bool(enable_events),
             exclude_raw=bool(exclude_raw),
             seed=seed,
+            experiment_id=experiment_id,
+            seed_choice=str(seed_choice),
         )
 
         reset_clicked = st.button(
@@ -157,9 +198,15 @@ def render_sidebar() -> SimulationState:
             or reset_clicked
             or _config_signature(existing.config) != _config_signature(config)
         ):
-            st.session_state[STATE_KEY] = create_simulation(config)
+            existing = create_simulation(config)
+            st.session_state[STATE_KEY] = existing
+
+        if existing.fallback_notice:
+            st.info(existing.fallback_notice)
 
         st.markdown("---")
         st.caption("Katalog: `data/menu_catalog_clean.csv` (331 menu)")
+        if existing.resolved_model_label:
+            st.caption(f"Model aktif: `{existing.resolved_model_label}`")
 
     return st.session_state[STATE_KEY]
