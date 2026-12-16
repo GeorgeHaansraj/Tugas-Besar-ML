@@ -52,7 +52,6 @@ Pada dropdown **Strategi / Agen Pengambil Keputusan**, Anda dapat memilih salah 
 Klik expander **Pengaturan Lanjutan (Pendukung)** jika ingin mengatur:
 1. **Random Seed (`0` sampai `999.999`, bawaan `10000`):** Mengubah urutan menu acak yang muncul. Pakai angka yang sama jika ingin membandingkan 2 strategi pada urutan menu yang persis sama.
 2. **Aktifkan Event Acak Tengah Bulan:** Centang untuk menyimulasikan kejadian tak terduga: 1x **kiriman uang** di antara Hari 10 sampai 20 (`Rp 150.000` sampai `Rp 400.000`) dan peluang **pengeluaran mendadak** 5% per hari (`Rp 20.000` sampai `Rp 80.000`).
-3. **Saring Kata Bahan Mentah (Legacy):** Opsi filter kata tambahan (biarkan nonaktif untuk pemakaian standar).
 
 Di bagian paling bawah sidebar tersedia tombol **`Reset / Mulai Episode Baru`** untuk mengulang simulasi dari awal kapan saja, beserta info katalog (`331 menu`) dan `Model aktif`.
 

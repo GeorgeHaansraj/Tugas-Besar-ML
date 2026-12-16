@@ -52,7 +52,6 @@ def _config_signature(cfg: SimulationConfig) -> tuple:
         int(cfg.meals_per_day),
         float(cfg.gizi_awal),
         bool(cfg.enable_events),
-        bool(cfg.exclude_raw),
         int(cfg.seed),
     )
 
@@ -166,12 +165,6 @@ def render_sidebar() -> SimulationState:
                 key="sb_enable_events",
                 help="Simulasi kiriman uang tambahan (hari 10-20) dan pengeluaran mendadak harian (5%).",
             )
-            exclude_raw = st.checkbox(
-                "Saring Kata Bahan Mentah (Legacy)",
-                value=False,
-                key="sb_exclude_raw",
-                help="Opsi kompatibilitas tambahan; katalog v4 pada data/menu_catalog_clean.csv sudah disaring bersih.",
-            )
 
         config = SimulationConfig(
             policy_type=policy_type,
@@ -180,7 +173,6 @@ def render_sidebar() -> SimulationState:
             meals_per_day=int(meals_per_day),
             gizi_awal=float(gizi_awal),
             enable_events=bool(enable_events),
-            exclude_raw=bool(exclude_raw),
             seed=seed,
             experiment_id=experiment_id,
             seed_choice=str(seed_choice),

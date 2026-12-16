@@ -49,6 +49,44 @@ _EVENT_FILTER_OPTIONS = (
     "Events On (Kiriman & Pengeluaran Acak)",
 )
 
+_POLICY_SHORT_LABELS = {
+    "MaskablePPO (RL)": "MaskablePPO<br>(RL)",
+    "Monte-Carlo (RL)": "Monte-Carlo<br>(RL)",
+    "Rule Pace-Gizi": "Rule<br>Pace-Gizi",
+    "Random Agent": "Random<br>Agent",
+    "Always Tier 0 (Darurat)": "Always T0<br>(Darurat)",
+    "Always Tier 1 (Warteg)": "Always T1<br>(Warteg)",
+    "Always Tier 2 (Sultan)": "Always T2<br>(Sultan)",
+}
+
+
+def _format_exp_short_label(row: pd.Series) -> str:
+    """Build a compact horizontal-axis label while keeping full exp_id in hover tooltips."""
+    algo = str(row.get("algo", ""))
+    net_arch = str(row.get("net_arch", ""))
+    ent_coef = str(row.get("ent_coef", "-"))
+    if algo == "mc":
+        base = "MC"
+    elif net_arch == "[64, 64]":
+        base = "Deep PPO"
+    elif ent_coef not in ("-", "0.01", ""):
+        base = f"PPO ({ent_coef})"
+    else:
+        base = "PPO"
+
+    parts = [base]
+    if bool(row.get("penalty_streak")):
+        parts.append("Streak")
+    parts.append("On" if bool(row.get("enable_events")) else "Off")
+    return " • ".join(parts)
+
+
+def _format_policy_short_label(label: str) -> str:
+    """Format strategy labels into compact two-line horizontal labels."""
+    if label in _POLICY_SHORT_LABELS:
+        return _POLICY_SHORT_LABELS[label]
+    return label.replace(" (", "<br>(") if " (" in label else label
+
 
 def _build_comparison_df(results: dict) -> tuple[pd.DataFrame, str]:
     args = results.get("args") or {}
@@ -226,42 +264,100 @@ def _render_cross_experiment_section(bundle: dict) -> list[dict]:
             delta_color="off",
         )
 
-    df_x = pd.DataFrame(filtered)
+    df_x = pd.DataFrame(filtered).copy()
+    df_x["short_label"] = df_x.apply(_format_exp_short_label, axis=1)
+    y_order = list(df_x["short_label"])
+    chart_height = max(340, 110 + len(df_x) * 28)
+
     col_l, col_r = st.columns(2, gap="medium")
 
     with col_l:
         fig_ret = go.Figure()
-        fig_ret.add_trace(
-            go.Bar(
-                name="Return RL Rata-rata",
-                x=df_x["exp_id"],
-                y=df_x["return"],
-                error_y=dict(type="data", array=df_x["return_std"], visible=True, color=PALETTE["text_muted"]),
-                marker_color=[_ALGO_GROUP_COLORS.get(g, PALETTE["primary"]) for g in df_x["algo_group"]],
-                hovertemplate="%{x}<br>Return: %{y:.2f}<extra></extra>",
+        for group_name, group_color in _ALGO_GROUP_COLORS.items():
+            sub = df_x[df_x["algo_group"] == group_name]
+            if sub.empty:
+                continue
+            fig_ret.add_trace(
+                go.Bar(
+                    name=group_name,
+                    orientation="h",
+                    y=sub["short_label"],
+                    x=sub["return"],
+                    error_x=dict(
+                        type="data",
+                        array=sub["return_std"],
+                        visible=True,
+                        color=PALETTE["text_muted"],
+                        thickness=1.4,
+                    ),
+                    marker_color=group_color,
+                    customdata=list(zip(sub["exp_id"], sub["return_std"])),
+                    hovertemplate="<b>%{customdata[0]}</b><br>Return: %{x:.2f} ± %{customdata[1]:.2f}<extra></extra>",
+                )
             )
-        )
+        extra_groups = [g for g in df_x["algo_group"].unique() if g not in _ALGO_GROUP_COLORS]
+        for group_name in extra_groups:
+            sub = df_x[df_x["algo_group"] == group_name]
+            fig_ret.add_trace(
+                go.Bar(
+                    name=group_name,
+                    orientation="h",
+                    y=sub["short_label"],
+                    x=sub["return"],
+                    error_x=dict(
+                        type="data",
+                        array=sub["return_std"],
+                        visible=True,
+                        color=PALETTE["text_muted"],
+                        thickness=1.4,
+                    ),
+                    marker_color=PALETTE["primary"],
+                    customdata=list(zip(sub["exp_id"], sub["return_std"])),
+                    hovertemplate="<b>%{customdata[0]}</b><br>Return: %{x:.2f} ± %{customdata[1]:.2f}<extra></extra>",
+                )
+            )
+
+        max_ret_x = float((df_x["return"] + df_x["return_std"]).max())
         if event_filter != "Semua":
             rule_ref = float(df_x["rule_return"].mean())
-            fig_ret.add_hline(
-                y=rule_ref,
+            max_ret_x = max(max_ret_x, rule_ref)
+            fig_ret.add_vline(
+                x=rule_ref,
                 line_dash="dash",
                 line_color=PALETTE["warning"],
                 line_width=1.8,
-                annotation_text=f"Rule Pace-Gizi ({rule_ref:.2f})",
-                annotation_position="top left",
+                annotation_text=f"Rule ({rule_ref:.2f})",
+                annotation_position="top right",
             )
         fig_ret.update_layout(
-            title=dict(text="Return Rata-rata Lintas Eksperimen (± Std)", font=dict(size=15, color=PALETTE["text"])),
-            barcornerradius=6,
-            height=340,
-            margin=dict(l=10, r=10, t=44, b=10),
+            title=dict(
+                text="Return Rata-rata Lintas Eksperimen (± Std)",
+                font=dict(size=15, color=PALETTE["text"]),
+                y=0.96,
+                yanchor="top",
+            ),
+            barcornerradius=5,
+            bargap=0.25,
+            height=chart_height,
+            margin=dict(l=12, r=16, t=78, b=16),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
             font=dict(family="Plus Jakarta Sans, Inter, sans-serif", color=PALETTE["text"]),
         )
-        fig_ret.update_xaxes(showgrid=False, tickangle=-25)
-        fig_ret.update_yaxes(showgrid=True, gridcolor=PALETTE["border"], zeroline=False)
+        fig_ret.update_yaxes(
+            categoryorder="array",
+            categoryarray=y_order,
+            autorange="reversed",
+            showgrid=False,
+            automargin=True,
+        )
+        fig_ret.update_xaxes(
+            range=[0, max(1.0, max_ret_x * 1.12)],
+            showgrid=True,
+            gridcolor=PALETTE["border"],
+            zeroline=False,
+        )
         st.plotly_chart(fig_ret, width="stretch")
 
     with col_r:
@@ -269,35 +365,52 @@ def _render_cross_experiment_section(bundle: dict) -> list[dict]:
         fig_sg.add_trace(
             go.Bar(
                 name="Survival Rate (%)",
-                x=df_x["exp_id"],
-                y=df_x["survive"],
+                orientation="h",
+                y=df_x["short_label"],
+                x=df_x["survive"],
                 marker_color=PALETTE["primary"],
-                hovertemplate="%{x}<br>Survival: %{y:.2f}%<extra></extra>",
+                customdata=df_x["exp_id"],
+                hovertemplate="<b>%{customdata}</b><br>Survival: %{x:.2f}%<extra></extra>",
             )
         )
         fig_sg.add_trace(
             go.Bar(
                 name="Skor Gizi Akhir",
-                x=df_x["exp_id"],
-                y=df_x["gizi_akhir"],
+                orientation="h",
+                y=df_x["short_label"],
+                x=df_x["gizi_akhir"],
                 marker_color=PALETTE["teal"],
                 opacity=0.88,
-                hovertemplate="%{x}<br>Skor Gizi: %{y:.1f}/100<extra></extra>",
+                customdata=df_x["exp_id"],
+                hovertemplate="<b>%{customdata}</b><br>Skor Gizi: %{x:.1f}/100<extra></extra>",
             )
         )
         fig_sg.update_layout(
-            title=dict(text="Survival Rate (%) & Skor Gizi Akhir", font=dict(size=15, color=PALETTE["text"])),
+            title=dict(
+                text="Survival Rate (%) & Skor Gizi Akhir",
+                font=dict(size=15, color=PALETTE["text"]),
+                y=0.96,
+                yanchor="top",
+            ),
             barmode="group",
-            barcornerradius=5,
-            height=340,
-            margin=dict(l=10, r=10, t=44, b=10),
+            barcornerradius=4,
+            bargap=0.22,
+            bargroupgap=0.08,
+            height=chart_height,
+            margin=dict(l=12, r=16, t=78, b=16),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
-            legend=dict(orientation="h", yanchor="top", y=-0.28, xanchor="center", x=0.5),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
             font=dict(family="Plus Jakarta Sans, Inter, sans-serif", color=PALETTE["text"]),
         )
-        fig_sg.update_xaxes(showgrid=False, tickangle=-25)
-        fig_sg.update_yaxes(range=[0, 108], showgrid=True, gridcolor=PALETTE["border"], zeroline=False)
+        fig_sg.update_yaxes(
+            categoryorder="array",
+            categoryarray=y_order,
+            autorange="reversed",
+            showgrid=False,
+            automargin=True,
+        )
+        fig_sg.update_xaxes(range=[0, 108], showgrid=True, gridcolor=PALETTE["border"], zeroline=False)
         st.plotly_chart(fig_sg, width="stretch")
 
     rekap_df = pd.DataFrame(
@@ -416,6 +529,7 @@ def _render_experiment_detail(results: dict, exp_meta: dict | None = None) -> No
         )
 
     st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
+    x_labels = [_format_policy_short_label(str(lbl)) for lbl in df_comp["Strategi / Policy"]]
     col_l, col_r = st.columns(2, gap="medium")
 
     with col_l:
@@ -423,34 +537,43 @@ def _render_experiment_detail(results: dict, exp_meta: dict | None = None) -> No
         fig_surv.add_trace(
             go.Bar(
                 name="Survival Rate (%)",
-                x=df_comp["Strategi / Policy"],
+                x=x_labels,
                 y=df_comp["Survival Rate (%)"],
                 marker_color=[PALETTE["primary"] if r else PALETTE["teal"] for r in df_comp["is_rl"]],
-                hovertemplate="%{x}<br>Survival: %{y:.1f}%<extra></extra>",
+                customdata=df_comp["Strategi / Policy"],
+                hovertemplate="%{customdata}<br>Survival: %{y:.1f}%<extra></extra>",
             )
         )
         fig_surv.add_trace(
             go.Bar(
                 name="Skor Gizi Akhir",
-                x=df_comp["Strategi / Policy"],
+                x=x_labels,
                 y=df_comp["Skor Gizi Akhir"],
                 marker_color=PALETTE["warning"],
                 opacity=0.85,
-                hovertemplate="%{x}<br>Skor Gizi: %{y:.1f}/100<extra></extra>",
+                customdata=df_comp["Strategi / Policy"],
+                hovertemplate="%{customdata}<br>Skor Gizi: %{y:.1f}/100<extra></extra>",
             )
         )
         fig_surv.update_layout(
-            title=dict(text="Survival Rate (%) & Skor Gizi Akhir", font=dict(size=15, color=PALETTE["text"])),
+            title=dict(
+                text="Survival Rate (%) & Skor Gizi Akhir",
+                font=dict(size=15, color=PALETTE["text"]),
+                y=0.96,
+                yanchor="top",
+            ),
             barmode="group",
             barcornerradius=6,
-            height=330,
-            margin=dict(l=10, r=10, t=42, b=10),
+            bargap=0.24,
+            bargroupgap=0.08,
+            height=370,
+            margin=dict(l=12, r=12, t=78, b=20),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
-            legend=dict(orientation="h", yanchor="top", y=-0.22, xanchor="center", x=0.5),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
             font=dict(family="Plus Jakarta Sans, Inter, sans-serif", color=PALETTE["text"]),
         )
-        fig_surv.update_xaxes(showgrid=False)
+        fig_surv.update_xaxes(showgrid=False, tickangle=0, automargin=True)
         fig_surv.update_yaxes(range=[0, 108], showgrid=True, gridcolor=PALETTE["border"], zeroline=False)
         st.plotly_chart(fig_surv, width="stretch")
 
@@ -465,24 +588,31 @@ def _render_experiment_detail(results: dict, exp_meta: dict | None = None) -> No
             fig_tier.add_trace(
                 go.Bar(
                     name=col_name.replace(" (%)", ""),
-                    x=df_comp["Strategi / Policy"],
+                    x=x_labels,
                     y=df_comp[col_name],
                     marker_color=color,
-                    hovertemplate=f"%{{x}}<br>{col_name}: %{{y:.1f}}%<extra></extra>",
+                    customdata=df_comp["Strategi / Policy"],
+                    hovertemplate=f"%{{customdata}}<br>{col_name}: %{{y:.1f}}%<extra></extra>",
                 )
             )
         fig_tier.update_layout(
-            title=dict(text="Proporsi Pilihan Tier per Strategi (%)", font=dict(size=15, color=PALETTE["text"])),
+            title=dict(
+                text="Proporsi Pilihan Tier per Strategi (%)",
+                font=dict(size=15, color=PALETTE["text"]),
+                y=0.96,
+                yanchor="top",
+            ),
             barmode="stack",
             barcornerradius=5,
-            height=330,
-            margin=dict(l=10, r=10, t=42, b=10),
+            bargap=0.28,
+            height=370,
+            margin=dict(l=12, r=12, t=78, b=20),
             paper_bgcolor="rgba(0,0,0,0)",
             plot_bgcolor="rgba(0,0,0,0)",
-            legend=dict(orientation="h", yanchor="top", y=-0.22, xanchor="center", x=0.5),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
             font=dict(family="Plus Jakarta Sans, Inter, sans-serif", color=PALETTE["text"]),
         )
-        fig_tier.update_xaxes(showgrid=False)
+        fig_tier.update_xaxes(showgrid=False, tickangle=0, automargin=True)
         fig_tier.update_yaxes(range=[0, 105], showgrid=True, gridcolor=PALETTE["border"], zeroline=False)
         st.plotly_chart(fig_tier, width="stretch")
 

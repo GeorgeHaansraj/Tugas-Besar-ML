@@ -28,6 +28,7 @@ class TestStreamlitFrontendE2E(unittest.TestCase):
         self.assertFalse(at.exception)
         # Benchmark (cross-exp + main + per-seed) + Catalog render on load without running simulation
         self.assertEqual(len(at.dataframe), 4)
+        self.assertNotIn("sb_exclude_raw", [cb.key for cb in at.checkbox])
 
     def test_full_month_step_and_reset_flows(self) -> None:
         at = AppTest.from_file(APP_PATH, default_timeout=30)
@@ -200,6 +201,9 @@ class TestStreamlitFrontendE2E(unittest.TestCase):
     def test_benchmark_multi_experiment_filters_and_demo_viewer(self) -> None:
         at = AppTest.from_file(APP_PATH, default_timeout=30)
         at.run()
+        at.radio(key="bench_event_filter").set_value("Events Off (Statis)")
+        at.run()
+        self.assertFalse(at.exception)
         at.radio(key="bench_event_filter").set_value("Events On (Kiriman & Pengeluaran Acak)")
         at.run()
         self.assertFalse(at.exception)
