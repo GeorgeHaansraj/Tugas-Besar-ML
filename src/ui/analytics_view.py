@@ -102,13 +102,18 @@ def _render_daily_spending_chart(df_daily: pd.DataFrame) -> None:
     fig.add_hline(y=0, line_dash="dot", line_color=PALETTE["border"], line_width=1.2, secondary_y=True)
 
     fig.update_layout(
-        title=dict(text="Pengeluaran Harian vs Net dGizi", font=dict(size=15, color=PALETTE["text"])),
-        height=310,
+        title=dict(
+            text="Pengeluaran Harian vs Net dGizi",
+            font=dict(size=15, color=PALETTE["text"]),
+            y=0.96,
+            yanchor="top",
+        ),
+        height=330,
         barcornerradius=6,
-        margin=dict(l=10, r=10, t=42, b=10),
+        margin=dict(l=10, r=10, t=72, b=16),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        legend=dict(orientation="h", yanchor="top", y=-0.16, xanchor="center", x=0.5),
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0),
         font=dict(family="Plus Jakarta Sans, Inter, sans-serif", color=PALETTE["text"]),
     )
     fig.update_xaxes(title_text="Hari", showgrid=False, zeroline=False)

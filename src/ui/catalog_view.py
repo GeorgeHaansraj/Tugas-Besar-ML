@@ -18,7 +18,7 @@ except ImportError:
 
 def render_catalog_view() -> None:
     """Render Tab 4: Searchable and filterable student meal catalog explorer."""
-    df = load_catalog_df(exclude_raw=False)
+    df = load_catalog_df()
     required_cols = {
         "menu_id",
         "name",

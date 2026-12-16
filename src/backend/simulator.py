@@ -34,7 +34,6 @@ except ImportError:
 
 DEFAULT_CATALOG_PATH = REPO_ROOT / "data" / "menu_catalog_clean.csv"
 DEFAULT_RESULTS_PATH = REPO_ROOT / "models" / "results.json"
-RAW_PATTERN = r"segar|mentah|bungkil|minyak|lemak|tepung"
 
 HISTORY_COLUMNS = [
     "step",
@@ -81,7 +80,6 @@ class SimulationConfig:
     gizi_awal: float = 70.0
     gizi_aman: float = 50.0
     enable_events: bool = False
-    exclude_raw: bool = False
     seed: int = EVAL_SEED0
     n_days: int = 30
     experiment_id: str = "auto"
@@ -127,7 +125,6 @@ def create_simulation(config: SimulationConfig) -> SimulationState:
     catalog_path = config.catalog_path or str(DEFAULT_CATALOG_PATH)
     env_cfg = EnvConfig(
         catalog_path=catalog_path,
-        exclude_name_pattern=RAW_PATTERN if config.exclude_raw else None,
         n_days=config.n_days,
         meals_per_day=config.meals_per_day,
         gizi_awal=float(config.gizi_awal),
@@ -500,7 +497,7 @@ def build_end_summary(state: SimulationState) -> dict:
 
 
 @st.cache_data(show_spinner=False)
-def load_catalog_df(exclude_raw: bool = False, catalog_path: str | None = None) -> pd.DataFrame:
+def load_catalog_df(catalog_path: str | None = None) -> pd.DataFrame:
     """Load cleaned menu catalog CSV for catalog explorer view; return empty DataFrame if unreadable."""
     path = Path(catalog_path) if catalog_path else DEFAULT_CATALOG_PATH
     if not path.exists():
@@ -509,8 +506,6 @@ def load_catalog_df(exclude_raw: bool = False, catalog_path: str | None = None) 
         df = pd.read_csv(path)
     except (OSError, pd.errors.EmptyDataError, pd.errors.ParserError):
         return pd.DataFrame()
-    if exclude_raw and "name" in df.columns:
-        df = df[~df["name"].astype(str).str.contains(RAW_PATTERN, case=False, regex=True)]
     return df.reset_index(drop=True)
 
 
