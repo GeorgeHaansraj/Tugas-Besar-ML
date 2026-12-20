@@ -4,3 +4,9 @@ __pycache__/
 *$py.class
 .pytest_cache/
 .DS_Store
+md-team/
+eval_ensemble.py
+run_ensemble.ps1
+models/ensemble-*
+ensemble_*
+eval_ensemble.py
