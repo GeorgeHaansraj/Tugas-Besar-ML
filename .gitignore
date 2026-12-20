@@ -10,3 +10,5 @@ run_ensemble.ps1
 models/ensemble-*
 ensemble_*
 eval_ensemble.py
+notebooks/README-eda_katalog_menu_kos.md
+tests/
