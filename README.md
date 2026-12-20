@@ -31,18 +31,21 @@ Aplikasi menyediakan empat tab:
 .
 ├── .streamlit/
 │   └── config.toml
+├── assets/
 ├── data/
 │   ├── menu_catalog_clean.csv
 │   └── raw_dataset.csv
-├── env.py
-├── models/                  # Bobot model dan hasil eksperimen yang tersedia
-├── notebooks/               # Notebook EDA dan dokumentasi katalog
+├── models/                  # Bobot model baseline dan hasil eksperimen
+├── notebooks/               # Notebook EDA dan katalog
 ├── src/
 │   ├── app.py               # Entry point aplikasi Streamlit
 │   ├── backend/             # Inference, integrasi environment, dan simulator
 │   └── ui/                  # Tampilan simulator, analitik, benchmark, katalog
-├── tests/
-├── train_baseline.py        # Pelatihan dan evaluasi PPO / Monte-Carlo
+├── train_baseline.py        # Pelatihan dan evaluasi model
+├── env.py                   # Env where's agen train
+├── README.md
+├── GUIDE.md                 # Guide sheet to apply our deployed app
+├── .gitignore               # ignore our privacy work
 └── requirements.txt
 ```
 
