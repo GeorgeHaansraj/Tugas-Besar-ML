@@ -1,67 +1,67 @@
 """
 Fresh Nutri-Bento (Yazio-Inspired Calm Wellness) design tokens and CSS helpers for Streamlit.
-"""
-from __future__ import annotations
+"""  # Mendokumentasikan modul token desain, gaya CSS global, dan helper pemformatan untuk UI Streamlit.
+from __future__ import annotations  # Mengaktifkan penundaan evaluasi anotasi tipe Python.
 
-import streamlit as st
+import streamlit as st  # Mengimpor Streamlit untuk menyuntikkan blok CSS kustom ke halaman aplikasi.
 
-PALETTE = {
-    "primary": "#1DB954",
-    "primary_hover": "#17A349",
-    "primary_action": "#12873E",
-    "primary_action_hover": "#0F7434",
-    "primary_soft": "#E8F8EE",
-    "primary_text": "#0F7434",
-    "forest": "#1B5E3A",
-    "secondary": "#FF7A45",
-    "secondary_soft": "#FFF1EA",
-    "teal": "#1F9EA8",
-    "bg": "#F7F8F6",
-    "surface": "#FFFFFF",
-    "surface_alt": "#F0F2EF",
-    "border": "#E4E7E3",
-    "text": "#1B2420",
-    "text_muted": "#66726B",
-    "text_on_primary": "#FFFFFF",
-    "success": "#1DB954",
-    "warning": "#F5A524",
-    "warning_soft": "#FFF4DC",
-    "error": "#E5484D",
-    "error_soft": "#FDECEC",
-    "info": "#3B82F6",
-    "info_soft": "#E8F0FE",
+PALETTE = {  # Mendefinisikan palet warna utama tema Fresh Nutri-Bento untuk seluruh komponen UI.
+    "primary": "#1DB954",  # Menetapkan warna hijau utama untuk aksen dan status positif.
+    "primary_hover": "#17A349",  # Menetapkan warna hijau saat kursor diarahkan ke elemen utama.
+    "primary_action": "#12873E",  # Menetapkan warna hijau gelap ber kontras tinggi untuk tombol aksi utama.
+    "primary_action_hover": "#0F7434",  # Menetapkan warna hover tombol aksi utama agar lebih gelap.
+    "primary_soft": "#E8F8EE",  # Menetapkan latar belakang hijau lembut untuk badge dan banner positif.
+    "primary_text": "#0F7434",  # Menetapkan warna teks hijau tua agar terbaca di atas latar hijau lembut.
+    "forest": "#1B5E3A",  # Menetapkan warna hijau hutan gelap untuk hero card simulator.
+    "secondary": "#FF7A45",  # Menetapkan warna aksen oranye hangat sekunder.
+    "secondary_soft": "#FFF1EA",  # Menetapkan latar belakang oranye lembut.
+    "teal": "#1F9EA8",  # Menetapkan warna biru-hijau teal untuk garis saldo dan seri pembanding.
+    "bg": "#F7F8F6",  # Menetapkan warna latar belakang kanvas aplikasi yang netral dan hangat.
+    "surface": "#FFFFFF",  # Menetapkan warna permukaan kartu putih bersih.
+    "surface_alt": "#F0F2EF",  # Menetapkan warna permukaan alternatif untuk chip, badge netral, dan track bar.
+    "border": "#E4E7E3",  # Menetapkan warna garis batas tipis antar elemen dan grid grafik.
+    "text": "#1B2420",  # Menetapkan warna teks utama gelap ber kontras tinggi.
+    "text_muted": "#66726B",  # Menetapkan warna teks sekunder untuk keterangan dan label pendamping.
+    "text_on_primary": "#FFFFFF",  # Menetapkan warna teks putih di atas latar primer atau hero gelap.
+    "success": "#1DB954",  # Menetapkan warna semantik untuk status berhasil.
+    "warning": "#F5A524",  # Menetapkan warna semantik kuning-amber untuk status waspada.
+    "warning_soft": "#FFF4DC",  # Menetapkan latar belakang lembut untuk notifikasi peringatan.
+    "error": "#E5484D",  # Menetapkan warna semantik merah untuk status kritis atau puasa.
+    "error_soft": "#FDECEC",  # Menetapkan latar belakang merah lembut untuk kartu atau badge peringatan kritis.
+    "info": "#3B82F6",  # Menetapkan warna semantik biru untuk pesan informatif.
+    "info_soft": "#E8F0FE",  # Menetapkan latar belakang biru lembut untuk kotak informasi.
 }
 
-MACROS = {
-    "carbs": "#FFB020",
-    "protein": "#4C8DFF",
-    "fat": "#FF6B6B",
+MACROS = {  # Mendefinisikan kode warna konsisten untuk tiga makronutrisi utama.
+    "carbs": "#FFB020",  # Menetapkan warna kuning keemasan untuk karbohidrat.
+    "protein": "#4C8DFF",  # Menetapkan warna biru untuk protein.
+    "fat": "#FF6B6B",  # Menetapkan warna merah koral untuk lemak.
 }
 
-TIER_STYLES = {
-    0: {
-        "label": "Mode Darurat",
-        "color": "#F5A524",
-        "text": "#92400E",
-        "bg": "#FFF4DC",
+TIER_STYLES = {  # Memetakan setiap kategori tier makan dan status puasa ke label serta skema warnanya.
+    0: {  # Menetapkan gaya visual untuk Tier 0 (Mode Darurat).
+        "label": "Mode Darurat",  # Memberikan label nama untuk Tier 0.
+        "color": "#F5A524",  # Menetapkan warna aksen amber untuk Mode Darurat.
+        "text": "#92400E",  # Menetapkan warna teks cokelat-amber kontras tinggi pada badge Tier 0.
+        "bg": "#FFF4DC",  # Menetapkan latar belakang lembut untuk badge dan sel kalender Mode Darurat.
     },
-    1: {
-        "label": "Mode Warteg",
-        "color": "#1DB954",
-        "text": "#0F7434",
-        "bg": "#E8F8EE",
+    1: {  # Menetapkan gaya visual untuk Tier 1 (Mode Warteg).
+        "label": "Mode Warteg",  # Memberikan label nama untuk Tier 1.
+        "color": "#1DB954",  # Menetapkan warna aksen hijau untuk Mode Warteg.
+        "text": "#0F7434",  # Menetapkan warna teks hijau tua pada badge Tier 1.
+        "bg": "#E8F8EE",  # Menetapkan latar belakang hijau lembut untuk badge Mode Warteg.
     },
-    2: {
-        "label": "Mode Sehat / Sultan",
-        "color": "#1B5E3A",
-        "text": "#1B5E3A",
-        "bg": "#E8F8EE",
+    2: {  # Menetapkan gaya visual untuk Tier 2 (Mode Sehat / Sultan).
+        "label": "Mode Sehat / Sultan",  # Memberikan label nama untuk Tier 2.
+        "color": "#1B5E3A",  # Menetapkan warna aksen hijau hutan tua untuk Mode Sehat / Sultan.
+        "text": "#1B5E3A",  # Menetapkan warna teks hijau hutan pada badge Tier 2.
+        "bg": "#E8F8EE",  # Menetapkan latar belakang hijau lembut untuk badge Mode Sehat / Sultan.
     },
-    "skip": {
-        "label": "Puasa (Saldo Habis)",
-        "color": "#E5484D",
-        "text": "#B91C1C",
-        "bg": "#FDECEC",
+    "skip": {  # Menetapkan gaya visual untuk status Puasa ketika saldo tidak mencukupi.
+        "label": "Puasa (Saldo Habis)",  # Memberikan label keterangan status puasa.
+        "color": "#E5484D",  # Menetapkan warna aksen merah untuk kondisi puasa.
+        "text": "#B91C1C",  # Menetapkan warna teks merah tua pada badge status puasa.
+        "bg": "#FDECEC",  # Menetapkan latar belakang merah lembut untuk badge dan sel puasa.
     },
 }
 
@@ -391,22 +391,22 @@ input:focus-visible {
     }
 }
 </style>
-"""
+"""  # Menyimpan blok gaya CSS global Fresh Nutri-Bento untuk disuntikkan ke halaman Streamlit.
 
 
-STATUS_TONES = {
-    "success": (PALETTE["primary_soft"], PALETTE["primary_text"]),
-    "warning": (PALETTE["warning_soft"], "#92400E"),
-    "error": (PALETTE["error_soft"], "#B91C1C"),
-    "info": (PALETTE["info_soft"], "#1D4ED8"),
+STATUS_TONES = {  # Memetakan kategori status notifikasi menjadi pasangan warna (latar, teks).
+    "success": (PALETTE["primary_soft"], PALETTE["primary_text"]),  # Menetapkan pasangan warna hijau untuk status sukses.
+    "warning": (PALETTE["warning_soft"], "#92400E"),  # Menetapkan pasangan warna kuning-amber untuk status peringatan.
+    "error": (PALETTE["error_soft"], "#B91C1C"),  # Menetapkan pasangan warna merah untuk status galat atau kritis.
+    "info": (PALETTE["info_soft"], "#1D4ED8"),  # Menetapkan pasangan warna biru untuk status informasi.
 }
 
 
-def fmt_idr(value: float) -> str:
+def fmt_idr(value: float) -> str:  # Mendefinisikan helper pemformat angka nominal menjadi string Rupiah Indonesia.
     """Format numeric currency in Indonesian Rupiah style without decimal clutter."""
-    return f"Rp{value:,.0f}".replace(",", ".")
+    return f"Rp{value:,.0f}".replace(",", ".")  # Memformat angka bulat dengan pemisah ribuan titik dan awalan Rp.
 
 
-def inject_styles() -> None:
+def inject_styles() -> None:  # Mendefinisikan fungsi penyuntik CSS global tema Fresh Nutri-Bento ke Streamlit.
     """Inject Fresh Nutri-Bento (Yazio-inspired) CSS tokens into the Streamlit app."""
-    st.markdown(_CUSTOM_CSS, unsafe_allow_html=True)
+    st.markdown(_CUSTOM_CSS, unsafe_allow_html=True)  # Merender blok <style> HTML secara langsung ke dokumen Streamlit.
